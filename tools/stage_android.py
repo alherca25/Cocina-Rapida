@@ -6,7 +6,7 @@ Uso:
 
 Crea build/android/<app>/ con:
     main.py                       <- client/mobile/recetario_app.py o manager/mobile/gestor_app.py
-    functions.py, mobile_ui.py, i18n.py, recipe_translation.py, updater.py  <- shared/
+    functions.py, ingredients.py, mobile_ui.py, i18n.py, recipe_translation.py, updater.py  <- shared/
     assets/icon_*.png, assets/presplash_*.png
     data/*.json                   (sólo cliente: BD y traducciones para arrancar sin conexión)
     build_hooks/p4a_hook.py       (sólo cliente: añade el FileProvider para actualizar la app)
@@ -27,7 +27,7 @@ APPS = {
     "manager": {"main": "manager/mobile/gestor_app.py", "logo": "edit", "data": False,
                 "hook": None},
 }
-SHARED_MODULES = ["functions.py", "mobile_ui.py", "i18n.py", "recipe_translation.py", "updater.py"]
+SHARED_MODULES = ["functions.py", "ingredients.py", "mobile_ui.py", "i18n.py", "recipe_translation.py", "updater.py"]
 
 
 def stage(app):

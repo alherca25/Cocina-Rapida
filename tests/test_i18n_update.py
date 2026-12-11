@@ -102,7 +102,7 @@ class RecipeTranslationTests(unittest.TestCase):
         en = functions.aggregate_ingredients(rt.translate_db(DB, TR)["Sopas"])
         self.assertEqual({functions.item_key(i) for i in es}, {functions.item_key(i) for i in en})
         # sin "_id" (menús guardados antes de los idiomas) la clave es la de siempre
-        self.assertEqual(functions.item_key({"nombre": "Tomate", "unidad": "g"}), "tomate|g")
+        self.assertEqual(functions.item_key({"nombre": "Tomate", "unidad": "g"}), "tomate")
 
     def test_stale_entries(self):
         recipes, ings = rt.stale_entries(DB, TR)

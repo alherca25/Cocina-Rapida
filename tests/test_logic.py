@@ -54,8 +54,7 @@ class FunctionsTests(unittest.TestCase):
     def test_aggregate(self):
         items = functions.aggregate_ingredients(DB["Sopas"] + DB["Postres"])
         as_map = {(i["nombre"].lower(), i["unidad"]): i["cantidad"] for i in items}
-        self.assertEqual(as_map[("cebolla", "uds")], "1.5")   # 1 + 0.5, sin distinguir mayúsculas
-        self.assertEqual(as_map[("cebolla", "g")], "2")       # otra unidad: línea aparte
+        self.assertEqual(as_map[("cebolla", "")], "1.5 uds + 2 g")   # una sola línea
         self.assertEqual(as_map[("sal", "")], "")
         self.assertEqual([i["nombre"] for i in items], sorted([i["nombre"] for i in items], key=str.lower))
 
@@ -64,7 +63,7 @@ class FunctionsTests(unittest.TestCase):
         self.assertEqual(functions.format_quantity("0,25"), "0.25")
         self.assertEqual(functions.format_quantity("nan"), "")
         self.assertEqual(functions.format_page("185.0"), "185")
-        self.assertEqual(functions.format_ingredient({"nombre": "Sal", "cantidad": "", "unidad": ""}), "Sal")
+        self.assertEqual(functions.format_ingredient({"nombre": "Sal", "cantidad": "", "unidad": ""}), "Sal (al gusto)")
         self.assertEqual(functions.format_ingredient({"nombre": "Ajo", "cantidad": "2.0", "unidad": "uds"}), "2 uds Ajo")
 
     def test_normalize_legacy(self):

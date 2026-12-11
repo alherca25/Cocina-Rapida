@@ -10,7 +10,7 @@ a = Analysis(
     [os.path.join(SPECPATH, "gestor_desktop.py")],
     pathex=[SHARED],
     datas=[(os.path.join(SHARED, "assets", "edit_logo.ico"), ".")],
-    hiddenimports=["functions", "desktop_theme"],
+    hiddenimports=["functions", "ingredients", "desktop_theme"],
     noarchive=False,
 )
 pyz = PYZ(a.pure)

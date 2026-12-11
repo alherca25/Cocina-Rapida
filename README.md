@@ -55,7 +55,7 @@ Las recetas se guardan en un repositorio aparte que solo contiene datos: [**Base
 - **Planificar:** cuántos platos quieres de cada categoría y filtros (vegetariano, sin gluten).
 - **Mi menú:**
   - *Platos:* puedes cambiar un plato por otro al azar de la misma categoría.
-  - *Compra:* la lista de la compra con los ingredientes sumados. Puedes marcar lo que ya tienes y las marcas se guardan.
+  - *Compra:* la lista de la compra con un renglón por ingrediente, en orden alfabético. Lo que marcas se tacha en su sitio y se puede ocultar con **Ocultar lo comprado**.
 - **Recetario:** la ficha de cada receta y un buscador por todo el recetario.
 - **Sin conexión:** usa la última copia descargada o, si no hay ninguna, la copia que va dentro de la app.
 - **Compartir:** en el móvil, el menú y la lista se envían con el menú *Compartir* de Android (WhatsApp, correo…). En escritorio se exportan a PDF.
@@ -82,8 +82,8 @@ Requiere Android 7.0 o superior en un móvil de 64 bits (arm64-v8a). Después, l
 Requisitos: Python 3.11 o superior y Git.
 
 ```powershell
-git clone https://github.com/alherca25/CocinaArguinyano.git
-cd CocinaArguinyano
+git clone https://github.com/alherca25/Cocina-Rapida.git
+cd Cocina-Rapida
 python -m venv venvArguinyano
 venvArguinyano\Scripts\activate
 pip install -r requirements_desktop.txt -r requirements_mobile.txt
@@ -132,8 +132,8 @@ Se compila con Buildozer en WSL. La guía completa, con los problemas conocidos 
 .\venvArguinyano\Scripts\python.exe tools\stage_android.py                 # Windows
 ```
 ```bash
-bash "/mnt/c/Disco D/GitHub/CocinaArguinyano/tools/wsl_build.sh" client release   # WSL (Ubuntu-22.04)
-bash "/mnt/c/Disco D/GitHub/CocinaArguinyano/tools/wsl_build.sh" manager          # WSL (Ubuntu-22.04)
+bash "/mnt/c/Disco D/GitHub/Cocina-Rapida/tools/wsl_build.sh" client release   # WSL (Ubuntu-22.04)
+bash "/mnt/c/Disco D/GitHub/Cocina-Rapida/tools/wsl_build.sh" manager          # WSL (Ubuntu-22.04)
 ```
 
 Los APK quedan en `apk/`. El Recetario que se publica se firma con una clave propia, que se crea una sola vez con `tools/create_keystore.sh`; si no, Android rechaza las actualizaciones.
@@ -173,6 +173,7 @@ La interfaz se traduce en `shared/i18n.py`. Las recetas se traducen en `BaseDato
 │   └── buildozer.spec
 ├── shared/                       código y recursos comunes
 │   ├── functions.py                datos, caché, filtros, menú, lista de la compra, API de GitHub
+│   ├── ingredients.py              nombres y unidades de los ingredientes
 │   ├── i18n.py                     textos de la interfaz (español / inglés)
 │   ├── recipe_translation.py       traducción de las recetas
 │   ├── updater.py                  actualización de la app desde GitHub Releases
@@ -182,7 +183,7 @@ La interfaz se traduce en `shared/i18n.py`. Las recetas se traducen en `BaseDato
 │   └── data/                       copia de la BD para arrancar sin conexión
 ├── tools/                        preparar/compilar/firmar APK, traducir recetas, iconos, capturas
 ├── tests/                        tests de la lógica
-├── docs/                         ANDROID.md · CHECKLIST.md · screenshots/
+├── docs/                         ANDROID.md · CHECKLIST.md · INGREDIENTES.md · screenshots/
 └── .github/workflows/            CI: client.yml · manager.yml · build-apk.yml
 ```
 

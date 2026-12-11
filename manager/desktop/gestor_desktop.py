@@ -18,7 +18,7 @@ T.apply_theme()
 def find_db_file():
     """Busca el clon local de BaseDatosRecetas junto a este repositorio (o junto al .exe).
 
-    Estructura esperada:  GitHub/CocinaArguinyano/...  y  GitHub/BaseDatosRecetas/CocinaArguinyano.json
+    Estructura esperada:  GitHub/Cocina-Rapida/...  y  GitHub/BaseDatosRecetas/CocinaArguinyano.json
     """
     start = os.path.dirname(sys.executable if getattr(sys, "frozen", False) else os.path.abspath(__file__))
     folder = start
@@ -331,8 +331,9 @@ class RecipeManager(ctk.CTk):
             if not data["nombre"]:
                 continue
             data["cantidad"] = data["cantidad"].replace(",", ".")
-            if data["cantidad"] and functions.parse_quantity(data["cantidad"]) is None:
-                errors.append(f"«{data['nombre']}»: la cantidad debe ser un número (ej. 2 o 0.5).")
+            if (data["cantidad"] and data["cantidad"].lower() != "al gusto"
+                    and functions.parse_quantity(data["cantidad"]) is None):
+                errors.append(f"«{data['nombre']}»: la cantidad debe ser un número (ej. 2 o 0.5) o «al gusto».")
             ings.append(data)
         if not ings:
             errors.append("Añade al menos un ingrediente.")
@@ -356,12 +357,14 @@ class RecipeManager(ctk.CTk):
 
         backup = json.loads(json.dumps(self.db))
         if self.mode == "add":
-            self.db.setdefault(cat, []).append(recipe)
+            self.db.setdefault(cat, []).append(functions.normalize_recipe(recipe))
         else:
             if self.current_edit_index < 0 or cat not in self.db:
                 messagebox.showerror("Error", "No hay una receta seleccionada para editar.")
                 return
-            self.db[cat][self.current_edit_index] = recipe
+            # La fuente no se ve en el formulario: se conserva la que tuviera la receta.
+            recipe["fuente"] = self.db[cat][self.current_edit_index].get("fuente", "")
+            self.db[cat][self.current_edit_index] = functions.normalize_recipe(recipe)
 
         if not self.save_db():
             self.db = backup          # no dejar en memoria un cambio que no se guardó

@@ -20,7 +20,7 @@ import threading
 import time
 from datetime import datetime
 
-__version__ = "1.3.0"
+__version__ = "1.4.0"
 
 from kivy.app import App
 from kivy.clock import Clock
@@ -72,6 +72,7 @@ class PlannerLogic:
         self.menu = []             # recetas elegidas (con clave "Tipo")
         self.menu_date = ""
         self.checked = set()       # claves de ingredientes ya comprados
+        self.hide_checked = False  # lista de la compra sin lo ya comprado
         self.language = ""         # "" = idioma del móvil
         self.update_checked = ""   # fecha (AAAA-MM-DD) de la última búsqueda de versión nueva
         self.load_state()
@@ -96,7 +97,8 @@ class PlannerLogic:
             self.selection = {k: int(v) for k, v in st.get("selection", {}).items()}
             self.menu = st.get("menu", [])
             self.menu_date = st.get("menu_date", "")
-            self.checked = set(st.get("checked", []))
+            self.checked = functions.migrate_checked(st.get("checked", []), self.menu)
+            self.hide_checked = bool(st.get("hide_checked", False))
             self.language = st.get("language", "")
             self.update_checked = st.get("update_checked", "")
         except (OSError, ValueError):
@@ -107,7 +109,8 @@ class PlannerLogic:
             with open(self.state_path, "w", encoding="utf-8") as f:
                 json.dump({"filter": self.active_filter, "selection": self.selection,
                            "menu": self.menu, "menu_date": self.menu_date,
-                           "checked": sorted(self.checked), "language": self.language,
+                           "checked": sorted(self.checked),
+                           "hide_checked": self.hide_checked, "language": self.language,
                            "update_checked": self.update_checked}, f, ensure_ascii=False)
         except OSError as exc:
             print(f"No se pudo guardar el estado: {exc}")
@@ -196,8 +199,7 @@ class PlannerLogic:
             raise ValueError(_("Elige al menos un plato."))
         self.menu = functions.build_menu(self.db, self.selection, self.active_filter)
         self.menu_date = datetime.now().strftime("%d/%m/%Y")
-        self.checked = set()
-        self.save_state()
+        self.uncheck_all()
 
     def reroll(self, index):
         """Cambia un plato del menú por otro de la misma categoría que no esté ya."""
@@ -220,6 +222,15 @@ class PlannerLogic:
 
     def toggle_checked(self, key, value):
         (self.checked.add if value else self.checked.discard)(key)
+        self.save_state()
+
+    def uncheck_all(self):
+        self.checked = set()
+        self.hide_checked = False
+        self.save_state()
+
+    def toggle_hide_checked(self):
+        self.hide_checked = not self.hide_checked
         self.save_state()
 
 
@@ -449,16 +460,24 @@ class MenuScreen(Screen):
     def _build_shopping(self):
         logic = self.app.logic
         items = logic.shopping_list()
-        pending = [i for i in items if functions.item_key(i) not in logic.checked]
         done = [i for i in items if functions.item_key(i) in logic.checked]
+        visible = [i for i in items if not (logic.hide_checked and i in done)]
         self.body.add_widget(muted_label(
             _("{pending} por comprar · {done} en el carro. Marca lo que ya tengas.").format(
-                pending=len(pending), done=len(done))))
-        card = Card(size_hint_y=None, spacing=dp(2), padding=[dp(14), dp(8)])
-        card.bind(minimum_height=card.setter("height"))
-        for it in pending + done:
-            card.add_widget(self._shopping_row(it))
-        self.body.add_widget(card)
+                pending=len(items) - len(done), done=len(done))))
+        if done:
+            text = _("Mostrar lo comprado") if logic.hide_checked else _("Ocultar lo comprado")
+            hide = RoundButton(text=text, variant="secondary", height=dp(42), font_size=sp(14))
+            hide.bind(on_release=lambda *a: self._toggle_hide())
+            self.body.add_widget(hide)
+        if visible:  # siempre en orden alfabético: lo marcado se tacha sin moverse
+            card = Card(size_hint_y=None, spacing=dp(2), padding=[dp(14), dp(8)])
+            card.bind(minimum_height=card.setter("height"))
+            for it in visible:
+                card.add_widget(self._shopping_row(it))
+            self.body.add_widget(card)
+        else:
+            self.body.add_widget(muted_label(_("Ya lo tienes todo.")))
         if done:
             clear = RoundButton(text=_("Desmarcar todo"), variant="flat", height=dp(42))
             clear.bind(on_release=lambda *a: self._uncheck_all())
@@ -470,7 +489,7 @@ class MenuScreen(Screen):
         row = BoxLayout(size_hint_y=None, height=dp(48), spacing=dp(12))
         box = TickBox(active=checked, pos_hint={"center_y": 0.5})
         name = item["nombre"]
-        qty = " ".join(p for p in (item["cantidad"], _(item["unidad"]) if item["unidad"] else "") if p)
+        qty = functions.amount_text(item)
         lbl = AutoLabel(text=f"[s]{name}[/s]" if checked else name, markup=True,
                         color=C.INK_SOFT if checked else C.INK, pos_hint={"center_y": 0.5})
         q = AutoLabel(text=qty, halign="right", bold=True, size_hint_x=0.38,
@@ -486,8 +505,11 @@ class MenuScreen(Screen):
         Clock.schedule_once(lambda *a: self.refresh(), 0.15)
 
     def _uncheck_all(self):
-        self.app.logic.checked = set()
-        self.app.logic.save_state()
+        self.app.logic.uncheck_all()
+        self.refresh()
+
+    def _toggle_hide(self):
+        self.app.logic.toggle_hide_checked()
         self.refresh()
 
     def share(self):
@@ -540,11 +562,8 @@ class RecipeScreen(Screen):
         ings.add_widget(title_label(_("Ingredientes"), size=17))
         for ing in recipe.get("ingredientes", []):
             row = BoxLayout(size_hint_y=None, height=dp(30), spacing=dp(8))
-            unit = ing.get("unidad", "")
-            qty = " ".join(p for p in (functions.format_quantity(ing.get("cantidad", "")),
-                                       _(unit) if unit else "") if p)
             row.add_widget(AutoLabel(text=ing["nombre"]))
-            row.add_widget(AutoLabel(text=qty, halign="right", bold=True, color=C.ACCENT,
+            row.add_widget(AutoLabel(text=functions.amount_text(ing), halign="right", bold=True, color=C.ACCENT,
                                      size_hint_x=0.4))
             ings.add_widget(row)
         b.add_widget(ings)
@@ -556,6 +575,8 @@ class RecipeScreen(Screen):
         for paragraph in (p for p in text.split("\n") if p.strip()):
             elab.add_widget(AutoLabel(text=paragraph.strip(), font_size=sp(15), line_height=1.25))
         b.add_widget(elab)
+        if recipe.get("fuente"):
+            b.add_widget(muted_label(_("Fuente: {url}").format(url=recipe["fuente"])))
         self.scroll.scroll_y = 1
 
     def share(self):

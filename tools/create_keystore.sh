@@ -1,7 +1,7 @@
 #!/bin/bash
 # Crea (una sola vez) la clave con la que se firman los APK «release» de una app.
 #
-# Uso (desde WSL):  bash "/mnt/c/Disco D/GitHub/CocinaArguinyano/tools/create_keystore.sh" client
+# Uso (desde WSL):  bash "/mnt/c/Disco D/GitHub/Cocina-Rapida/tools/create_keystore.sh" client
 #
 # IMPORTANTE: Android sólo instala una actualización si está firmada con la MISMA clave
 # que la app instalada. Si pierdes la clave o su contraseña, los usuarios tendrán que

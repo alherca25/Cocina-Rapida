@@ -1,4 +1,4 @@
-"""Actualización de la app desde GitHub Releases (repositorio CocinaArguinyano).
+"""Actualización de la app desde GitHub Releases (repositorio Cocina-Rapida).
 
 Flujo:
   1. check_latest()   consulta la última Release y compara su versión con la instalada.
@@ -17,7 +17,7 @@ import urllib.request
 
 import functions
 
-APP_REPO = "alherca25/CocinaArguinyano"
+APP_REPO = "alherca25/Cocina-Rapida"
 RELEASES_API = f"https://api.github.com/repos/{APP_REPO}/releases/latest"
 RELEASES_PAGE = f"https://github.com/{APP_REPO}/releases/latest"
 

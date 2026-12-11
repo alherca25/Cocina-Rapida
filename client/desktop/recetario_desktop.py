@@ -232,9 +232,9 @@ class CocinaArguinyano(ctk.CTk):
         styles = getSampleStyleSheet()
         title = ParagraphStyle("t", parent=styles["Heading1"], fontName=bold, fontSize=18,
                                textColor=colors.HexColor(T.INK))
-        rows = [["", "Ingrediente", "Cantidad", "Unidad"]] + \
-               [["", i["nombre"], i["cantidad"], i["unidad"]] for i in items]
-        table = Table(rows, colWidths=[24, 266, 90, 80], repeatRows=1)
+        rows = [["", "Ingrediente", "Cantidad"]] + \
+               [["", i["nombre"], functions.amount_text(i)] for i in items]
+        table = Table(rows, colWidths=[24, 296, 140], repeatRows=1)
         # Casilla para tachar: un recuadro pequeño en la primera columna.
         boxes = [("BOX", (0, r), (0, r), 0.8, colors.HexColor(T.INK_SOFT)) for r in range(1, len(rows))]
         table.setStyle(TableStyle(boxes + [

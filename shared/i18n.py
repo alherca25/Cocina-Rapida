@@ -36,6 +36,7 @@ EN = {
     "g": "g",
     "mL": "mL",
     "cuch": "tbsp",
+    "Al gusto": "To taste",
     # Comunes (mobile_ui / functions)
     "Aceptar": "OK",
     "Cancelar": "Cancel",
@@ -84,6 +85,10 @@ EN = {
     "{pending} por comprar · {done} en el carro. Marca lo que ya tengas.":
         "{pending} to buy · {done} in the cart. Tick what you already have.",
     "Desmarcar todo": "Untick all",
+    "Ocultar lo comprado": "Hide bought items",
+    "Mostrar lo comprado": "Show bought items",
+    "Ya lo tienes todo.": "You already have everything.",
+    "Fuente: {url}": "Source: {url}",
     "Menú {date}": "Menu {date}",
     "Compra {date}": "Shopping {date}",
     "No se pudo compartir": "Couldn't share",

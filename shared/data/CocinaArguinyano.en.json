@@ -19,9 +19,11 @@
         "Alioli": "Aioli",
         "Almejas": "Clams",
         "Almendra": "Almond",
+        "Almendra molida": "Ground almonds",
         "Almidón de tapioca": "Tapioca starch",
         "Alubias blancas": "White beans",
         "Alubias negras": "Black beans",
+        "Alubias rojas cocidas": "Cooked red beans",
         "Apio": "Celery",
         "Arroz": "Rice",
         "Arroz basmati": "Basmati rice",
@@ -29,6 +31,7 @@
         "Arroz largo": "Long-grain rice",
         "Arándanos": "Blueberries",
         "Atún": "Tuna",
+        "Atún en lata": "Canned tuna",
         "Azafrán": "Saffron",
         "Azúcar": "Sugar",
         "Azúcar glas": "Icing sugar",
@@ -55,7 +58,9 @@
         "Canelón": "Cannelloni sheet",
         "Canónigos": "Lamb's lettuce",
         "Carne de cordero picada": "Minced lamb",
+        "Carne de pimiento choricero": "Choricero pepper paste",
         "Carne picada": "Minced meat",
+        "Carne picada mixta": "Mixed minced meat",
         "Carne picada mixto": "Mixed minced meat (beef and pork)",
         "Carrilleras de ternera": "Beef cheeks",
         "Cayena": "Cayenne pepper",
@@ -70,6 +75,7 @@
         "Chalota": "Shallot",
         "Champiñones": "Button mushrooms",
         "Champiñón": "Button mushrooms",
+        "Chile en copos": "Chilli flakes",
         "Chocolate blanco de cobertura": "White cooking chocolate",
         "Chocolate de cobertura": "Cooking chocolate",
         "Chocolate negro de cobertura": "Dark cooking chocolate",
@@ -90,6 +96,7 @@
         "Cuscús precocido": "Instant couscous",
         "Cúrcuma": "Turmeric",
         "Diente de ajo": "Garlic clove",
+        "Dorada": "Sea bream",
         "Eneldo": "Dill",
         "Escarola": "Escarole (endive)",
         "Esencia de vainilla": "Vanilla extract",
@@ -144,21 +151,29 @@
         "Kétchup": "Ketchup",
         "Lacón": "Lacón (cured pork shoulder)",
         "Lagarto de cedo": "Pork lagarto (rib strip)",
+        "Lagarto de cerdo": "Iberian pork lagarto",
         "Lata atún": "Tinned tuna",
         "Laurel": "Bay leaf",
         "Leche": "Milk",
         "Leche condensada": "Condensed milk",
+        "Leche de coco": "Coconut milk",
         "Leche de oveja": "Sheep's milk",
         "Leche evaporada": "Evaporated milk",
         "Lechuga": "Lettuce",
         "Lentejas": "Lentils",
+        "Lentejas cocidas": "Cooked lentils",
         "Levadura": "Yeast",
         "Levadura fresca": "Fresh yeast",
+        "Levadura química": "Baking powder",
+        "Levadura seca de panadero": "Dried yeast",
+        "Lima": "Lime",
         "Limón": "Lemon",
         "Lomo adobado": "Marinated pork loin",
         "Lomo de cerdo": "Pork loin",
+        "Lonchas de panceta": "Pancetta slices",
         "Lonchas panceta": "Pork belly slices",
         "Lubina": "Sea bass",
+        "Lámina de hojaldre": "Puff pastry sheet",
         "Lámina hojaldre": "Puff pastry sheet",
         "Láminas de lasaña": "Lasagne sheets",
         "Láminas de pasta brick": "Brick pastry sheets",
@@ -177,6 +192,7 @@
         "Menta": "Mint",
         "Merluza": "Hake",
         "Mermelada de albaricoque": "Apricot jam",
+        "Mezcla para rebozar": "Batter mix",
         "Mezcla rebozar": "Batter mix",
         "Miel": "Honey",
         "Miga de pan": "Soft breadcrumbs",
@@ -192,14 +208,18 @@
         "Nata líquida": "Single cream",
         "Nata montada": "Whipped cream",
         "Nata para montar": "Whipping cream",
+        "Nueces": "Walnuts",
         "Nueces de macadamia": "Macadamia nuts",
         "Nuez moscada": "Nutmeg",
         "Orégano": "Oregano",
+        "Pan de hamburguesa": "Burger bun",
         "Pan del día anterior": "Day-old bread",
         "Pan hamburguesa": "Burger bun",
         "Pan rallado": "Breadcrumbs",
         "Panceta": "Pork belly",
         "Panceta gruesa": "Thick-cut pork belly",
+        "Pasas": "Raisins",
+        "Pasta corta": "Short pasta",
         "Pastilla de caldo de pollo": "Chicken stock cube",
         "Patata": "Potato",
         "Paté": "Pâté",
@@ -213,6 +233,7 @@
         "Picatostes": "Croutons",
         "Pimentón": "Paprika",
         "Pimentón dulce": "Sweet paprika",
+        "Pimentón picante": "Hot paprika",
         "Pimienta": "Pepper",
         "Pimienta en grano": "Peppercorns",
         "Pimienta negra": "Black pepper",
@@ -224,15 +245,18 @@
         "Pimieto morrón": "Red bell pepper",
         "Pipas de calabaza": "Pumpkin seeds",
         "Pistacho pelado": "Shelled pistachio",
+        "Piñones": "Pine nuts",
         "Plátano": "Banana",
         "Polenta": "Polenta",
         "Pollo": "Chicken",
         "Puerro": "Leek",
+        "Pulpo": "Octopus",
         "Queso": "Cheese",
         "Queso azul": "Blue cheese",
         "Queso crema": "Cream cheese",
         "Queso cremoso": "Soft cheese",
         "Queso curado de oveja": "Cured sheep's cheese",
+        "Queso de cabra": "Goat's cheese rounds",
         "Queso en polvo": "Powdered cheese",
         "Queso gratinar": "Cheese for gratin",
         "Queso mascarpone": "Mascarpone",
@@ -248,6 +272,7 @@
         "Romero": "Rosemary",
         "Sake": "Sake",
         "Sal": "Salt",
+        "Sal gruesa": "Coarse salt",
         "Salmonete": "Red mullet",
         "Salmón": "Salmon",
         "Salmón ahumado": "Smoked salmon",
@@ -259,21 +284,25 @@
         "Sofrito de tomate y cebolla": "Tomato and onion sofrito",
         "Solomillo de cerdo": "Pork tenderloin",
         "Tagliatelle": "Tagliatelle",
+        "Tahini": "Tahini",
         "Tallarines": "Tagliatelle",
         "Tapioca": "Tapioca",
         "Ternera": "Beef",
         "Tinta de calamar": "Squid ink",
         "Tomate": "Tomato",
+        "Tomate cherry": "Cherry tomato",
         "Tomate concentrado": "Tomato purée",
         "Tomate frito": "Tomate frito (fried tomato sauce)",
         "Tomate maduro": "Ripe tomato",
         "Tomate pera": "Plum tomato",
         "Tomate seco": "Sun-dried tomato",
         "Tomate triturado": "Crushed tomatoes",
+        "Tomate troceado": "Chopped tomatoes",
         "Tomates cherry": "Cherry tomatoes",
         "Tomates pera": "Plum tomato",
         "Tomillo": "Thyme",
         "Tomillo seco": "Dried thyme",
+        "Uvas verdes": "Green grapes",
         "Vainilla": "Vanilla",
         "Vermut blanco": "White vermouth",
         "Vinagre": "Vinegar",
@@ -281,6 +310,7 @@
         "Vinagre de jerez": "Sherry vinegar",
         "Vinagre de módena": "Balsamic vinegar",
         "Vino blanco": "White wine",
+        "Vino de jerez": "Sherry",
         "Vino de oporto": "Port wine",
         "Vino tinto": "Red wine",
         "Yema de huevo": "Egg yolk",
@@ -316,6 +346,16 @@
             "nombre": "Castilian garlic soup",
             "elaboracion": "Peel and slice the garlic cloves. Cut the day-old bread into thin slices and the ham into strips.\n\nHeat the oil in a casserole and brown the garlic over a low heat. Add the ham and the bread and fry gently for 2 minutes, stirring so that the bread soaks up the oil.\n\nTake the casserole off the heat, add the paprika and stir quickly so that it does not burn. Pour in the hot stock, season and simmer for 15 minutes over a low heat.\n\nBeat the eggs and pour them into the soup in a thin stream, stirring with a fork so that they set in strands. Serve straight away with chopped parsley."
         },
+        "Ajoblanco": {
+            "hash": "8399ed7eb075",
+            "nombre": "Ajoblanco (cold almond soup)",
+            "elaboracion": "Soak the bread in the cold water until it is very soft.\n\nPut it with the water in a blender and add the raw peeled almonds, the garlic, the vinegar and a pinch of salt.\n\nBlend while you pour in the oil in a thin stream, until you get a smooth soup. Taste and adjust the salt.\n\nChill it in the fridge. Serve with a few halved grapes and a drizzle of oil.\n\nServes 4."
+        },
+        "Sopa minestrone": {
+            "hash": "e9062c32dc22",
+            "nombre": "Minestrone soup",
+            "elaboracion": "The night before, put the beans to soak. The next day, cook them for 45 minutes starting in cold water, then drain.\n\nPeel and finely dice the leek, carrot, potato, garlic, onion, celery, tomato and courgette. Chop the green beans.\n\nHeat the oil in a pot and fry all the vegetables except the tomato and green beans for 10 minutes. Season.\n\nAdd the tomato, green beans and white beans, cover with the stock, put the lid on and simmer for 1 hour over a medium heat.\n\nAdd the pasta and cook for 10 more minutes. Serve with grated cheese and a few basil leaves.\n\nServes 4."
+        },
         "Crema de calabacín": {
             "hash": "7febc4b28bfe",
             "nombre": "Cream of courgette soup",
@@ -340,6 +380,11 @@
             "hash": "8c0a27041948",
             "nombre": "Cream of mushroom soup",
             "elaboracion": "Clean the mushrooms and slice them. Set a few aside for garnish. Peel the onion, garlic and potato and chop them.\n\nSoften the onion and garlic in a casserole with oil. Add the mushrooms and sauté over a high heat until they release their water.\n\nAdd the potato and the stock, season and cook for 20 minutes. Blend with the milk until you have a smooth soup.\n\nSauté the reserved mushrooms with a little oil and thyme and place them on top of each bowl."
+        },
+        "Crema de guisantes": {
+            "hash": "dae59f238fc3",
+            "nombre": "Cream of pea soup",
+            "elaboracion": "Chop the onion and soften it in the oil in a saucepan.\n\nAdd the peeled, chopped potato and then the peas. Fry for a moment.\n\nPour in the stock and simmer for 30 minutes.\n\nBlend, season and strain the soup to remove the skins. Serve hot with a few whole peas and a drizzle of oil.\n\nServes 4."
         },
         "Albóndigas de hortalizas": {
             "hash": "d60ffb8d9a98",
@@ -375,6 +420,31 @@
             "hash": "789f323f80e1",
             "nombre": "Sautéed green beans with ham",
             "elaboracion": "Top and tail the beans, remove the strings and cut them into pieces. Cook them in salted water for 10-12 minutes and drain.\n\nPeel the potatoes, dice them and cook them with the beans for the last 8 minutes, or separately if they are large.\n\nIn a frying pan with oil, brown the sliced garlic and the diced ham. Add the paprika and take off the heat.\n\nAdd the beans and potatoes to the frying pan, sauté for 2 minutes so that the flavours blend and serve."
+        },
+        "Espinacas con pasas y piñones": {
+            "hash": "fdf38eb2cada",
+            "nombre": "Spinach with raisins and pine nuts",
+            "elaboracion": "Soak the raisins in water for half an hour and drain them.\n\nWash the spinach well and leave it to drain.\n\nToast the pine nuts and raisins in a frying pan with the oil.\n\nWhen the pine nuts are golden, add the spinach and sauté until the water it releases has evaporated. Season with salt and serve hot.\n\nServes 2."
+        },
+        "Champiñones al ajillo": {
+            "hash": "5c0946818264",
+            "nombre": "Garlic mushrooms",
+            "elaboracion": "Trim the earthy base of the mushrooms, clean them one by one and slice them.\n\nSlice the garlic and brown it in a large frying pan with a splash of oil.\n\nAdd the mushrooms and cook for 6 to 8 minutes.\n\nPour in the wine and let it reduce. Season, sprinkle with chopped parsley and serve straight away.\n\nServes 4."
+        },
+        "Ratatouille": {
+            "hash": "b96d83fb432e",
+            "nombre": "Ratatouille",
+            "elaboracion": "Roast the peppers, peel them and chop them.\n\nChop the onion and fry it in 2 tablespoons of oil. Add most of the chopped garlic and, a minute later, the crushed ripe tomatoes. Cook until thickened.\n\nAdd the peppers, season and flavour with thyme and rosemary. Spread the sauce over the base of a baking dish.\n\nCut the plum tomatoes, courgette and aubergine into half-centimetre slices. Arrange them on top of the sauce, alternating them in circles from the edge to the centre.\n\nMix 2 tablespoons of oil with the remaining garlic, chopped thyme and rosemary, and brush the vegetables.\n\nCover with baking paper and foil and bake for 2 hours at 150 ºC. Uncover and brown for 30 more minutes at 180 ºC with top heat.\n\nServes 4."
+        },
+        "Piperrada": {
+            "hash": "3befca03d0c1",
+            "nombre": "Piperade",
+            "elaboracion": "Roast the peppers for 45 minutes in the oven at 160 ºC, turning them halfway through.\n\nCut the onion into strips, slice the garlic and soften them for 15 minutes in a frying pan with the oil.\n\nPeel the peppers, cut them into strips, add them to the pan and cook for 5 minutes.\n\nAdd the peeled, grated tomatoes, the paprika, salt and pepper. Cover and cook for 30 minutes over a medium-low heat. Check the salt before serving.\n\nServes 4."
+        },
+        "Patatas a la importancia": {
+            "hash": "2ac7a87cae6f",
+            "nombre": "Patatas a la importancia (battered potatoes in saffron sauce)",
+            "elaboracion": "Peel the potatoes, cut them into 1 cm slices, dry them and salt them.\n\nCoat them in flour and beaten egg and fry them in plenty of oil. Drain on kitchen paper.\n\nPound the garlic, saffron and a little salt in a mortar, and add the wine.\n\nSoften the chopped onion in a pan, add the mortar mixture and let it reduce.\n\nArrange the potatoes, cover with the stock and cook without stirring, so they don't break, until tender. Serve with chopped parsley.\n\nServes 4."
         },
         "Alubias blancas con butifarra": {
             "hash": "92453fa63db5",
@@ -436,6 +506,26 @@
             "nombre": "Asturian fabada",
             "elaboracion": "Soak the fabes in cold water the night before.\n\nDrain them and put them in a pot with the chorizo, morcilla, pancetta and lacón (cured pork shoulder). Cover with cold water and bring to the boil.\n\nSkim off the foam, turn the heat down to the minimum and add the saffron. Cook for 2 and a half hours, adding a little cold water from time to time to «shock» the fabes. Do not stir them: shake the pot instead.\n\nSeason at the end, leave to rest for 15 minutes and serve the fabes with the meats (compango) cut into pieces."
         },
+        "Hummus": {
+            "hash": "13381d2e6e1f",
+            "nombre": "Hummus",
+            "elaboracion": "Put the drained chickpeas, tahini and half a teaspoon of salt in a blender.\n\nAdd the garlic without its germ, the lemon juice, oil, half a teaspoon of cumin, half a teaspoon of paprika and the water.\n\nBlend to a silky paste.\n\nServe with a drizzle of oil and a little more paprika on top.\n\nServes 4."
+        },
+        "Curry de garbanzos": {
+            "hash": "40a5ef98f04a",
+            "nombre": "Chickpea curry",
+            "elaboracion": "Soften the chopped onion and garlic in the oil with a little salt.\n\nAdd the deseeded chilli and the grated ginger.\n\nStir in the curry powder, a teaspoon of cumin and another of turmeric, and toast them for a few seconds.\n\nAdd the tomato sauce and the chickpeas, pour in the coconut milk and simmer until the sauce thickens.\n\nFinish with a few drops of lime juice and chopped coriander. Goes very well with white rice.\n\nServes 4."
+        },
+        "Chili sin carne": {
+            "hash": "703960e45d0e",
+            "nombre": "Vegetarian chilli",
+            "elaboracion": "Finely chop the garlic and onion, and dice the carrot. Fry everything in the oil.\n\nAdd a teaspoon each of cumin, oregano, chilli flakes and sweet paprika, and half a teaspoon of hot paprika.\n\nAdd the chopped tomatoes, season with salt and cook for 15 minutes.\n\nStir in the drained beans and sweetcorn and heat for a few minutes. Serve with chopped coriander.\n\nServes 2."
+        },
+        "Ensalada de lentejas": {
+            "hash": "4ff2ae40becb",
+            "nombre": "Lentil salad",
+            "elaboracion": "Cut the apple, shallot, tomatoes (small ones are best) and goat's cheese rounds into small pieces. Chop the walnuts.\n\nRinse and drain the lentils, and mix them with everything else.\n\nMake the dressing: shake the oil, vinegar, a teaspoon of honey, another of mustard, salt and pepper in a jar with a lid until emulsified.\n\nDress and serve, or keep in the fridge until mealtime.\n\nServes 2."
+        },
         "Huevos escoceses": {
             "hash": "14b63a006a47",
             "nombre": "Scotch eggs",
@@ -470,6 +560,16 @@
             "hash": "1e40d5156651",
             "nombre": "Baked eggs with tomato and peppers",
             "elaboracion": "Chop the onion and peppers and soften them in a frying pan with oil for 15 minutes.\n\nAdd the crushed tomatoes, the cumin and the paprika, season and cook for 10 minutes until thickened.\n\nMake four hollows in the sauce and crack an egg into each one. Cover and cook over a low heat for 5-6 minutes, until the whites are set and the yolks still runny.\n\nSprinkle with chopped parsley and serve in the pan."
+        },
+        "Revuelto de setas": {
+            "hash": "adfd416c38ef",
+            "nombre": "Scrambled eggs with mushrooms",
+            "elaboracion": "Clean the mushrooms and chop them. Chop the garlic and beat the eggs with salt and pepper.\n\nMelt the butter in a frying pan and cook the mushrooms with the garlic until they release their water and brown.\n\nAdd the eggs and stir over a low heat until set to your liking. Sprinkle with the chopped parsley and serve immediately.\n\nServes 2."
+        },
+        "Tortilla de calabacín": {
+            "hash": "b7f1766205d7",
+            "nombre": "Courgette omelette",
+            "elaboracion": "Wash the courgettes and a piece of leek. Cut the leek into strips and the courgettes into thin slices.\n\nSoften the leek in a little oil and set aside. Sauté the courgette in the same pan, in two or three batches.\n\nBeat the eggs, season, mix with the vegetables and leave to rest for 15 minutes.\n\nHeat a 20 cm non-stick pan with a little oil, pour in the mixture and cook until the edges come away. Flip it with a plate and cook the other side.\n\nServes 4."
         },
         "Arroz al horno": {
             "hash": "ec678121b496",
@@ -546,6 +646,11 @@
             "nombre": "Rice with seasonal vegetables",
             "elaboracion": "Dice the courgette, aubergine, peppers and onion. Chop the trimmed artichokes and the mushrooms.\n\nFry the onion and peppers gently in a casserole with oil. Add the rest of the vegetables and sauté for 8 minutes.\n\nAdd the grated tomato and the paprika, stir and add the rice. Stir for a minute and pour in the hot stock with the saffron.\n\nCook for 18 minutes over a medium heat, without stirring. Leave to rest for 5 minutes before serving."
         },
+        "Arroz a la cubana": {
+            "hash": "6b57d8bc225e",
+            "nombre": "Cuban-style rice",
+            "elaboracion": "Fry one chopped garlic clove in a little oil, add the tomato and season. Add the sugar if the tomato is sharp and cook for 30 minutes.\n\nIn a saucepan, fry the other garlic clove and the bay leaf in oil. Add the rice, stir, pour in the water, add salt and cook for 18 to 20 minutes.\n\nFry the peeled bananas and then, in the same oil, the eggs one at a time.\n\nMould the rice with a cup and serve each plate with the tomato sauce, a banana and a fried egg.\n\nServes 4."
+        },
         "Canelones a la boloñesa": {
             "hash": "3abc521ea502",
             "nombre": "Bolognese cannelloni",
@@ -620,6 +725,11 @@
             "hash": "19c3ea9608a4",
             "nombre": "Fideuá (seafood noodle paella)",
             "elaboracion": "Brown the noodles in a paella pan with a little oil, stirring so they toast evenly. Set them aside.\n\nIn the same pan, brown the squid pieces and the peeled prawns. Remove the prawns and add the garlic and grated tomato; fry gently for 5 minutes with the paprika.\n\nAdd the noodles, pour in the hot fish stock with the saffron and season. Cook for about 10 minutes over a medium heat until the stock has been absorbed.\n\nArrange the prawns on top, leave to rest for 3 minutes and serve with alioli."
+        },
+        "Espaguetis al pesto": {
+            "hash": "cfee2f97dda7",
+            "nombre": "Spaghetti with pesto",
+            "elaboracion": "Toast the pine nuts in a dry frying pan, taking care not to burn them.\n\nBlend the pine nuts with the basil leaves, peeled garlic, grated cheese, oil and a pinch of salt.\n\nCook the spaghetti in salted water for the time on the packet and drain.\n\nToss with the pesto and serve straight away.\n\nServes 2."
         },
         "Albóndigas con tomate y puré de patata": {
             "hash": "58089d063fb2",
@@ -705,6 +815,16 @@
             "hash": "00889ad2d1b5",
             "nombre": "Beef and potato stew",
             "elaboracion": "Cut the beef into chunks, season and brown them in a pot with oil. Remove them.\n\nIn the same pot, soften the chopped onion, garlic, pepper and carrot for 10 minutes. Add the grated tomato and fry gently for a further 5 minutes.\n\nReturn the meat to the pot, pour in the red wine and let it reduce. Cover with the stock, add the bay leaf and thyme and simmer, covered, over a low heat for 1½ hours.\n\nAdd the potatoes in chunks and cook for a further 25 minutes, until tender. Check the seasoning and serve."
+        },
+        "Pollo al chilindrón": {
+            "hash": "689bd24125cb",
+            "nombre": "Chicken chilindrón (with peppers and tomato)",
+            "elaboracion": "Season the chicken pieces, brown them in a casserole with the oil and set aside.\n\nIn the same oil, fry the chopped onion and garlic. Add the chopped ham and then the peppers cut into strips.\n\nReturn the chicken to the casserole, pour in the wine and let it reduce.\n\nAdd the crushed tomatoes, cover and stew for 30 minutes. Serve with chopped parsley.\n\nServes 4."
+        },
+        "Conejo al ajillo": {
+            "hash": "f5fd4c8f7b64",
+            "nombre": "Garlic rabbit",
+            "elaboracion": "Season the rabbit pieces. Chop half of the garlic cloves and leave the rest whole.\n\nBrown the whole cloves in a casserole with the oil and remove them. In the same oil, brown the rabbit well.\n\nAdd the chopped garlic and, when it takes colour, the wine, the rosemary sprig and the whole cloves.\n\nCover and simmer gently once it boils, until the meat is tender.\n\nServes 2."
         },
         "Bacalao a la riojana con guindillas fritas": {
             "hash": "3936f10aba03",
@@ -796,6 +916,31 @@
             "nombre": "Mussels marinera style",
             "elaboracion": "Clean the mussels thoroughly and remove their beards. Steam them open in a covered pan with the bay leaf and a little water. Strain the cooking liquid and set it aside.\n\nChop the onion and garlic and soften them in a frying pan with oil. Add the paprika and the crushed tomato and cook for 10 minutes.\n\nPour in the white wine and a little of the mussel liquid and leave to reduce for 5 minutes.\n\nAdd the mussels, stir so they are coated in the sauce and serve with chopped parsley."
         },
+        "Marmitako de bonito": {
+            "hash": "b351c6f9b559",
+            "nombre": "Marmitako (Basque tuna and potato stew)",
+            "elaboracion": "Soften the chopped onion and garlic in the oil with a pinch of salt. Add the diced green pepper.\n\nStir in the tomato sauce, choricero pepper paste, cayenne chilli and bay leaf. Add a teaspoon of paprika and then the wine straight away. Let it evaporate a little.\n\nBreak the potatoes into chunks, add them, cover with the water, add salt and cook until tender.\n\nScatter the diced tuna on top, cook for 2 minutes and leave to rest off the heat for 5 minutes. Serve with parsley.\n\nServes 3."
+        },
+        "Bacalao al pil pil": {
+            "hash": "ed4736ebc2f8",
+            "nombre": "Cod pil pil",
+            "elaboracion": "Use two pieces of desalted cod loin with the skin on. Dry them well.\n\nSlice the garlic, chop the chilli, brown them in the oil and set aside.\n\nCook the cod in that oil for 5 or 6 minutes, skin side up. Turn it over and cook for 2 more minutes. Remove.\n\nLet the oil cool slightly and whisk it with a sieve, in circles, until the sauce thickens.\n\nReturn the cod to the pan, warm it a little and serve with the sauce, garlic, chilli and parsley.\n\nServes 2."
+        },
+        "Dorada a la sal": {
+            "hash": "840e0ac548b7",
+            "nombre": "Salt-baked sea bream",
+            "elaboracion": "Preheat the oven to 220 ºC. Dampen the coarse salt with a little water.\n\nSpread a layer of salt in a baking dish, place the sea bream (about 700 g) on top and cover it with the rest, pressing well.\n\nBake for 25 minutes.\n\nMeanwhile, mix the oil with the juice and zest of half a lemon and chopped parsley.\n\nBreak the crust, remove the salt, skin and bones, and serve the fillets with the dressing.\n\nServes 2."
+        },
+        "Atún encebollado": {
+            "hash": "d95cf0f4136c",
+            "nombre": "Tuna with onions",
+            "elaboracion": "Dice the tuna and season it. Chop the garlic and slice the onions.\n\nCook the onions with the garlic and oil over a low heat, without rushing, until very soft.\n\nAdd a splash of sherry and the bay leaf, and let it reduce. For more sauce, add half a glass of water.\n\nSeason with half a teaspoon of oregano and one of paprika, add the tuna and cook for a few minutes so it stays juicy.\n\nServes 2."
+        },
+        "Pulpo a la gallega": {
+            "hash": "f9193f9d4613",
+            "nombre": "Galician-style octopus",
+            "elaboracion": "Wash the octopus well. Bring a large pot of water to the boil and “scare” the octopus: dip it in and out three times.\n\nLeave it in and cook over a medium-high heat for about 24 minutes from when it boils again. Turn off the heat and let it rest in the water for 10 minutes.\n\nSeparately, cook the peeled whole potatoes for about 20 minutes and slice them.\n\nSlice the octopus and arrange it over the potatoes. Dress with coarse salt, both paprikas and a generous drizzle of oil.\n\nServes 4."
+        },
         "Flan de chocolate con nata": {
             "hash": "53515988573d",
             "nombre": "Chocolate flan with cream",
@@ -881,6 +1026,21 @@
             "nombre": "Yoghurt sponge cake",
             "elaboracion": "Preheat the oven to 180 ºC and grease a tin with a little oil.\n\nWhisk the eggs with the sugar until pale. Add the yoghurt, the oil and the lemon zest and mix well.\n\nGently fold in the flour sifted with the baking powder until there are no lumps.\n\nPour the batter into the tin and bake for about 40 minutes, until a cocktail stick inserted comes out clean. Leave to cool before turning out."
         },
+        "Tarta de Santiago": {
+            "hash": "09ecefaf691f",
+            "nombre": "Santiago almond cake",
+            "elaboracion": "Preheat the oven to 180 ºC.\n\nBeat the eggs with the sugar and lemon zest until pale.\n\nFold in the ground almonds and pour into a greased round tin.\n\nBake for 30 minutes and leave to cool.\n\nPlace a St James's cross stencil on top, dust with icing sugar and remove it carefully.\n\nServes 8."
+        },
+        "Crema catalana": {
+            "hash": "5be16a873b53",
+            "nombre": "Crema catalana",
+            "elaboracion": "Heat the milk with the cinnamon stick and the peel of half a lemon, and leave to infuse. Strain.\n\nMix the yolks with 50 g of the sugar and the cornflour, and add the milk, stirring constantly.\n\nCook over a medium heat, stirring, until it thickens. Divide between bowls and leave to cool.\n\nJust before serving, sprinkle with the remaining sugar and caramelise it with a blowtorch.\n\nServes 6."
+        },
+        "Manzanas asadas": {
+            "hash": "7db6575bcc89",
+            "nombre": "Baked apples",
+            "elaboracion": "Preheat the oven to 200 ºC. Core the apples without going all the way to the bottom.\n\nMix the brown sugar with two teaspoons of honey, the butter and a pinch of cinnamon.\n\nFill the apples with the mixture and bake for 30 minutes. Serve hot.\n\nServes 2."
+        },
         "Focaccia": {
             "hash": "c6d365290e4f",
             "nombre": "Focaccia",
@@ -920,6 +1080,16 @@
             "hash": "334039527354",
             "nombre": "Cheese bread rolls",
             "elaboracion": "Preheat the oven to 200 ºC. Heat the milk with the oil and salt until it boils.\n\nPour the liquid over the tapioca starch and mix with a spoon until it forms a sticky dough. Leave it to cool slightly.\n\nAdd the egg and the grated cheese and knead by hand until the dough is smooth.\n\nShape into walnut-sized balls, place them on a tray lined with baking paper and bake for 20-25 minutes, until golden."
+        },
+        "Pan de molde": {
+            "hash": "f2c48ef33eff",
+            "nombre": "Sandwich loaf",
+            "elaboracion": "Mix the flour with the crumbled yeast. Add the milk, the melted and cooled butter, the salt and the honey, and knead for 5 to 10 minutes, until the dough is smooth and elastic.\n\nShape into a ball and grease a loaf tin.\n\nStretch the dough with your hands, roll it up and place it in the tin. Leave to rise until it reaches the edge.\n\nBake for 30 minutes in a preheated oven at 180 ºC. Turn out, cover with a cloth and leave to cool."
+        },
+        "Pan naan": {
+            "hash": "5ea384121d50",
+            "nombre": "Naan bread",
+            "elaboracion": "Dissolve the yeast in some of the warm water.\n\nMix the flour, yoghurt, half a teaspoon of salt and the rest of the water in a bowl. Add the yeast and knead until the dough is elastic.\n\nCover and leave to rest for between 1 hour and 1 hour and a half.\n\nDivide into 6 portions and roll them out round and flat.\n\nCook each bread for about 2 minutes per side in a frying pan over a medium heat. Brush with melted butter and, if you like, chopped parsley. Serve hot."
         }
     }
 }

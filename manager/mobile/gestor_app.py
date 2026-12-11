@@ -116,6 +116,7 @@ class ManagerLogic:
 
     def add(self, category, recipe):
         self._require_loaded()
+        recipe = functions.normalize_recipe(recipe)
         new_db = copy.deepcopy(self.db)
         new_db.setdefault(category, []).append(recipe)
         self._commit(new_db, f"Añadir receta: {recipe['nombre']} ({category})")
@@ -123,6 +124,8 @@ class ManagerLogic:
     def update(self, old_category, index, new_category, recipe):
         self._require_loaded()
         new_db = copy.deepcopy(self.db)
+        source = new_db[old_category][index].get("fuente", "")   # el formulario no la muestra
+        recipe = functions.normalize_recipe(dict({"fuente": source}, **recipe))
         if new_category == old_category:
             new_db[old_category][index] = recipe
         else:
@@ -152,8 +155,8 @@ def validate_recipe(name, page, ingredients):
                 errors.append(f"Ingrediente {i}: falta el nombre.")
             continue
         qty = ing["cantidad"].replace(",", ".")
-        if qty and functions.parse_quantity(qty) is None:
-            errors.append(f"«{ing['nombre']}»: la cantidad debe ser un número (ej. 2 o 0.5).")
+        if qty and qty.lower() != "al gusto" and functions.parse_quantity(qty) is None:
+            errors.append(f"«{ing['nombre']}»: la cantidad debe ser un número (ej. 2 o 0.5) o «al gusto».")
         clean.append({"nombre": ing["nombre"], "cantidad": qty, "unidad": ing["unidad"]})
     if not clean and not errors:
         errors.append("Añade al menos un ingrediente.")

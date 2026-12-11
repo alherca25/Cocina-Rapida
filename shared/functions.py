@@ -14,6 +14,7 @@ import time
 import urllib.error
 import urllib.request
 
+import ingredients
 from i18n import _
 
 # ---------------------------------------------------------------------------
@@ -223,24 +224,27 @@ def github_put_json(token, data, sha, message, repo=DB_REPO, path=DB_PATH, branc
 # Recetas
 # ---------------------------------------------------------------------------
 def normalize_recipe(recipe):
-    """Devuelve una copia con el formato canónico (filtros anidados, strings)."""
+    """Devuelve una copia con el formato canónico (filtros anidados, strings, ingredientes
+    con nombre y unidad unificados). "fuente" (URL de origen) sólo aparece si la hay."""
     filtros = dict(recipe.get("filtros") or {})
     for key in ("vegetariano", "gluten_free"):  # formato antiguo del gestor móvil
         if key in recipe and key not in filtros:
             filtros[key] = bool(recipe[key])
-    return {
+    out = {
         "nombre": str(recipe.get("nombre", "")).strip(),
         "pagina": format_page(recipe.get("pagina", "")),
         "elaboracion": str(recipe.get("elaboracion", "")).strip(),
         "filtros": {"vegetariano": bool(filtros.get("vegetariano", False)),
                     "gluten_free": bool(filtros.get("gluten_free", False))},
         "ingredientes": [
-            {"nombre": str(i.get("nombre", "")).strip(),
-             "cantidad": str(i.get("cantidad", "")).strip(),
-             "unidad": str(i.get("unidad", "")).strip()}
+            ingredients.normalize_ingredient(i)
             for i in recipe.get("ingredientes", []) if str(i.get("nombre", "")).strip()
         ],
     }
+    source = str(recipe.get("fuente") or "").strip()
+    if source:
+        out["fuente"] = source
+    return out
 
 
 def filter_recipes(recipes_list, active_filter):
@@ -318,48 +322,76 @@ def format_page(value):
     return format_quantity(num) if num is not None else text
 
 
+def _original_name(ing):
+    """Nombre en español del ingrediente, aunque la receta esté traducida."""
+    return str(ing.get("_id") or ing.get("nombre", "")).strip()
+
+
+def _join_amount(qty, unit):
+    return " ".join(p for p in (qty, _(unit) if unit else "") if p)
+
+
+def amount_text(ing):
+    """Cantidad de un ingrediente tal como se muestra: "2 uds", "Al gusto" o ""."""
+    qty = format_quantity(ing.get("cantidad", ""))
+    if not qty and ingredients.is_to_taste(_original_name(ing)):
+        return _("Al gusto")
+    return _join_amount(qty, str(ing.get("unidad", "")).strip())
+
+
 def format_ingredient(ing):
     """{"nombre": "Tomate", "cantidad": "2", "unidad": "uds"} -> "2 uds Tomate"."""
     nombre = str(ing.get("nombre", "")).strip()
-    unidad = str(ing.get("unidad", "")).strip()
-    prefix = " ".join(p for p in (format_quantity(ing.get("cantidad", "")),
-                                  _(unidad) if unidad else "") if p and p != "nan")
-    return f"{prefix} {nombre}".strip() if prefix else nombre
+    amount = amount_text(ing)
+    if amount == _("Al gusto"):
+        return f"{nombre} ({amount.lower()})"
+    return f"{amount} {nombre}".strip()
 
 
 def aggregate_ingredients(dishes):
-    """Agrupa ingredientes repetidos (mismo nombre y unidad) sumando cantidades.
+    """Lista de la compra: una sola línea por ingrediente, en orden alfabético.
 
-    Devuelve una lista ordenada de dicts {"nombre", "cantidad", "unidad"} (strings).
-    Si un mismo ingrediente tiene cantidades no numéricas, se conservan aparte.
+    Devuelve dicts {"nombre", "cantidad", "unidad"} (strings):
+      - Las cantidades de la misma unidad se suman, y las convertibles (cucharadas de
+        harina a gramos) también. Si quedan unidades que no se pueden convertir con
+        seguridad, van juntas: cantidad "3 uds + 800 g" y unidad "".
+      - Las especias y básicos de despensa no llevan cantidad (ver amount_text).
     """
     grouped = {}
     for recipe in dishes:
-        for ing in recipe.get("ingredientes", []):
-            nombre = str(ing.get("nombre", "")).strip()
-            if not nombre:
+        for raw in recipe.get("ingredientes", []):
+            original = _original_name(raw)
+            if not original:
                 continue
-            unidad = str(ing.get("unidad", "")).strip()
-            qty = parse_quantity(ing.get("cantidad", ""))
-            key = (nombre.lower(), unidad.lower(), qty is None)
-            entry = grouped.setdefault(key, {"nombre": nombre, "unidad": unidad,
-                                             "total": 0.0, "texts": [],
-                                             "_id": ing.get("_id", "")})
-            if qty is None:
-                text = str(ing.get("cantidad", "")).strip()
-                if text and text.lower() != "nan" and text not in entry["texts"]:
-                    entry["texts"].append(text)
-            else:
-                entry["total"] += qty
+            ing = ingredients.normalize_ingredient(dict(raw, nombre=original))
+            name = ing["nombre"]
+            shown = str(raw.get("nombre", "")).strip()
+            entry = grouped.setdefault(item_key({"nombre": name}), {
+                "nombre": name if shown == original else shown, "totals": {}, "texts": [],
+                "_id": name if raw.get("_id") else ""})
+            if ingredients.is_pantry(name):
+                continue
+            qty = parse_quantity(ing["cantidad"])
+            if qty is not None:
+                qty, unit = ingredients.shopping_amount(name, qty, ing["unidad"])
+                entry["totals"][unit] = entry["totals"].get(unit, 0.0) + qty
+            elif ing["cantidad"] and ing["cantidad"] not in entry["texts"]:
+                entry["texts"].append(ing["cantidad"])
 
     result = []
-    for (_, _, is_text), e in grouped.items():
-        cantidad = ", ".join(e["texts"]) if is_text else format_quantity(e["total"])
-        item = {"nombre": e["nombre"], "cantidad": cantidad, "unidad": e["unidad"]}
+    for e in grouped.values():
+        amounts = [(format_quantity(q), u) for u, q in sorted(
+            e["totals"].items(), key=lambda kv: ingredients.unit_rank(kv[0]))]
+        amounts += [(text, "") for text in e["texts"]]
+        if len(amounts) == 1:
+            qty, unit = amounts[0]
+        else:
+            qty, unit = " + ".join(_join_amount(q, u) for q, u in amounts), ""
+        item = {"nombre": e["nombre"], "cantidad": qty, "unidad": unit}
         if e["_id"]:  # nombre original (español) si la receta estaba traducida
             item["_id"] = e["_id"]
         result.append(item)
-    result.sort(key=lambda x: (x["nombre"].lower(), x["unidad"]))
+    result.sort(key=lambda x: ingredients.sort_key(x["nombre"]))
     return result
 
 
@@ -389,8 +421,25 @@ def item_key(item):
     Usa el nombre original en español ("_id") si existe, para que lo marcado no se
     pierda al cambiar de idioma.
     """
-    name = item.get("_id") or item.get("nombre", "")
-    return f"{name.strip().lower()}|{item.get('unidad', '').strip()}"
+    return ingredients.canonical_name(_original_name(item)).lower()
+
+
+def migrate_checked(checked, dishes):
+    """Convierte las marcas antiguas ("sal|uds", "sal|g"...) en las actuales ("sal").
+
+    Un ingrediente que antes ocupaba varias líneas sólo queda marcado si lo estaban todas,
+    para no dar por comprado algo que falta.
+    """
+    if not any("|" in key for key in checked):
+        return set(checked)
+    old_keys = {}
+    for dish in dishes:
+        for ing in dish.get("ingredientes", []):
+            name = _original_name(ing)
+            if name:
+                old = f"{name.lower()}|{str(ing.get('unidad', '')).strip()}"
+                old_keys.setdefault(item_key(ing), set()).add(old)
+    return {key for key, olds in old_keys.items() if key in checked or olds <= set(checked)}
 
 
 def shopping_to_text(items, title="Lista de la compra", checked=()):
@@ -399,6 +448,6 @@ def shopping_to_text(items, title="Lista de la compra", checked=()):
     for it in items:
         if item_key(it) in checked:
             continue
-        qty = " ".join(p for p in (it.get("cantidad", ""), _(it.get("unidad", "")) if it.get("unidad") else "") if p)
+        qty = amount_text(it)
         lines.append(f"[ ] {it['nombre']}" + (f" — {qty}" if qty else ""))
     return "\n".join(lines).strip() + "\n"

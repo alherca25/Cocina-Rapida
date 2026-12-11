@@ -2,9 +2,9 @@
 # Compila un APK en Linux/WSL (Ubuntu-22.04).
 #
 # Uso (desde WSL):
-#   bash "/mnt/c/Disco D/GitHub/CocinaArguinyano/tools/wsl_build.sh" client release   # Recetario para publicar
-#   bash "/mnt/c/Disco D/GitHub/CocinaArguinyano/tools/wsl_build.sh" client           # Recetario de pruebas (debug)
-#   bash "/mnt/c/Disco D/GitHub/CocinaArguinyano/tools/wsl_build.sh" manager          # Gestor (debug)
+#   bash "/mnt/c/Disco D/GitHub/Cocina-Rapida/tools/wsl_build.sh" client release   # Recetario para publicar
+#   bash "/mnt/c/Disco D/GitHub/Cocina-Rapida/tools/wsl_build.sh" client           # Recetario de pruebas (debug)
+#   bash "/mnt/c/Disco D/GitHub/Cocina-Rapida/tools/wsl_build.sh" manager          # Gestor (debug)
 #
 # Antes, en Windows:  python tools/stage_android.py
 # «release» firma con la clave de ~/.cocina_keys/<app>.env (crearla una vez con

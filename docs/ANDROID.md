@@ -25,9 +25,9 @@ Crea `build/android/<app>` con:
 wsl -d Ubuntu-22.04
 ```
 ```bash
-bash "/mnt/c/Disco D/GitHub/CocinaArguinyano/tools/wsl_build.sh" client release   # Recetario para publicar
-bash "/mnt/c/Disco D/GitHub/CocinaArguinyano/tools/wsl_build.sh" client           # Recetario de pruebas (debug)
-bash "/mnt/c/Disco D/GitHub/CocinaArguinyano/tools/wsl_build.sh" manager          # Gestor (debug)
+bash "/mnt/c/Disco D/GitHub/Cocina-Rapida/tools/wsl_build.sh" client release   # Recetario para publicar
+bash "/mnt/c/Disco D/GitHub/Cocina-Rapida/tools/wsl_build.sh" client           # Recetario de pruebas (debug)
+bash "/mnt/c/Disco D/GitHub/Cocina-Rapida/tools/wsl_build.sh" manager          # Gestor (debug)
 ```
 El script compila en `~/cocina_build/<app>` (en el disco de Linux, mucho más rápido), guarda el log en `~/cocina_build/<app>.log` y copia el APK a `apk/` en el repo.
 
@@ -40,7 +40,7 @@ Android sólo instala una actualización si el APK nuevo está **firmado con la 
 
 Se crea **una sola vez**:
 ```bash
-bash "/mnt/c/Disco D/GitHub/CocinaArguinyano/tools/create_keystore.sh" client
+bash "/mnt/c/Disco D/GitHub/Cocina-Rapida/tools/create_keystore.sh" client
 ```
 - Pide una contraseña.
 - Guarda la clave en `~/.cocina_keys/client.jks` y los datos que necesita `wsl_build.sh` en `~/.cocina_keys/client.env`.
