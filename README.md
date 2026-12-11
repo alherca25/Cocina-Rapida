@@ -10,7 +10,7 @@
 ![Kivy](https://img.shields.io/badge/Kivy-2.3-1E5A8A)
 ![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-desktop-0078D6?logo=windows&logoColor=white)
-![Versión](https://img.shields.io/badge/versión-1.1.0-C8553D)
+![Versión](https://img.shields.io/badge/versión-1.4.1-C8553D)
 
 </div>
 
@@ -73,6 +73,8 @@ Las recetas se guardan en un repositorio aparte que solo contiene datos: [**Base
 ## Instalación
 
 ### Android
+Última versión: [v1.4.1](https://github.com/alherca25/Cocina-Rapida/releases/tag/v1.4.1) (`recetario-1.4.1-arm64-v8a-release.apk`). Se instala encima de la 1.4.0. [Cambios](CHANGELOG.md).
+
 Descarga el APK del **Recetario** desde [Releases](../../releases). Ábrelo en el móvil, permitiendo «instalar apps desconocidas».
 
 Requiere Android 7.0 o superior en un móvil de 64 bits (arm64-v8a). Después, la app avisa sola cuando hay una versión nueva.

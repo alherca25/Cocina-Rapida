@@ -20,7 +20,7 @@ import threading
 import time
 from datetime import datetime
 
-__version__ = "1.4.0"
+__version__ = "1.4.1"
 
 from kivy.app import App
 from kivy.clock import Clock
@@ -381,6 +381,35 @@ class PlannerScreen(Screen):
         self.btn_menu.disabled = total == 0
 
 
+def set_children(box, widgets):
+    """Deja en la caja esos widgets, en ese orden; si ya están, no la toca."""
+    if box.children[::-1] != widgets:
+        box.clear_widgets()
+        for w in widgets:
+            box.add_widget(w)
+
+
+class ShoppingRow(BoxLayout):
+    """Fila de la lista de la compra: casilla, ingrediente y cantidad."""
+
+    def __init__(self, item, on_check, **kwargs):
+        super().__init__(size_hint_y=None, height=dp(48), spacing=dp(12), **kwargs)
+        self.item_name = item["nombre"]
+        self.box = TickBox(pos_hint={"center_y": 0.5})
+        self.name_lbl = AutoLabel(text=self.item_name, markup=True, pos_hint={"center_y": 0.5})
+        self.qty_lbl = AutoLabel(text=functions.amount_text(item), halign="right", bold=True,
+                                 size_hint_x=0.38, color=C.ACCENT, pos_hint={"center_y": 0.5})
+        for w in (self.box, self.name_lbl, self.qty_lbl):
+            self.add_widget(w)
+        self.box.bind(active=lambda b, value: on_check(value))
+
+    def show_checked(self, checked):
+        self.box.active = checked
+        self.name_lbl.text = f"[s]{self.item_name}[/s]" if checked else self.item_name
+        self.name_lbl.color = C.INK_SOFT if checked else C.INK
+        self.qty_lbl.color = C.INK_SOFT if checked else C.ACCENT
+
+
 class MenuScreen(Screen):
     TABS = ["Platos", "Compra"]
 
@@ -458,59 +487,69 @@ class MenuScreen(Screen):
                       _("No hay más recetas de esta categoría con el filtro actual."))
 
     def _build_shopping(self):
+        """Crea la lista de la compra. Los cambios posteriores los aplica _update_shopping."""
         logic = self.app.logic
-        items = logic.shopping_list()
-        done = [i for i in items if functions.item_key(i) in logic.checked]
-        visible = [i for i in items if not (logic.hide_checked and i in done)]
-        self.body.add_widget(muted_label(
-            _("{pending} por comprar · {done} en el carro. Marca lo que ya tengas.").format(
-                pending=len(items) - len(done), done=len(done))))
-        if done:
-            text = _("Mostrar lo comprado") if logic.hide_checked else _("Ocultar lo comprado")
-            hide = RoundButton(text=text, variant="secondary", height=dp(42), font_size=sp(14))
-            hide.bind(on_release=lambda *a: self._toggle_hide())
-            self.body.add_widget(hide)
-        if visible:  # siempre en orden alfabético: lo marcado se tacha sin moverse
-            card = Card(size_hint_y=None, spacing=dp(2), padding=[dp(14), dp(8)])
-            card.bind(minimum_height=card.setter("height"))
-            for it in visible:
-                card.add_widget(self._shopping_row(it))
-            self.body.add_widget(card)
-        else:
-            self.body.add_widget(muted_label(_("Ya lo tienes todo.")))
-        if done:
-            clear = RoundButton(text=_("Desmarcar todo"), variant="flat", height=dp(42))
-            clear.bind(on_release=lambda *a: self._uncheck_all())
-            self.body.add_widget(clear)
+        self._shopping_menu = list(logic.menu)
+        self._items = {functions.item_key(i): i for i in logic.shopping_list()}
+        self._rows = {}  # clave -> ShoppingRow; las filas ocultas se crean al mostrarlas
+        self._summary = muted_label("")
+        self._btn_hide = RoundButton(variant="secondary", height=dp(42), font_size=sp(14))
+        self._btn_hide.bind(on_release=lambda *a: self._toggle_hide())
+        self._card = Card(size_hint_y=None, spacing=dp(2), padding=[dp(14), dp(8)])
+        self._card.bind(minimum_height=self._card.setter("height"))
+        self._all_done = muted_label(_("Ya lo tienes todo."))
+        self._btn_clear = RoundButton(text=_("Desmarcar todo"), variant="flat", height=dp(42))
+        self._btn_clear.bind(on_release=lambda *a: self._uncheck_all())
+        self._update_shopping()
 
-    def _shopping_row(self, item):
-        key = functions.item_key(item)
-        checked = key in self.app.logic.checked
-        row = BoxLayout(size_hint_y=None, height=dp(48), spacing=dp(12))
-        box = TickBox(active=checked, pos_hint={"center_y": 0.5})
-        name = item["nombre"]
-        qty = functions.amount_text(item)
-        lbl = AutoLabel(text=f"[s]{name}[/s]" if checked else name, markup=True,
-                        color=C.INK_SOFT if checked else C.INK, pos_hint={"center_y": 0.5})
-        q = AutoLabel(text=qty, halign="right", bold=True, size_hint_x=0.38,
-                      color=C.INK_SOFT if checked else C.ACCENT, pos_hint={"center_y": 0.5})
-        box.bind(active=lambda b, v, k=key: self._on_check(k, v))
-        row.add_widget(box)
-        row.add_widget(lbl)
-        row.add_widget(q)
-        return row
+    def _update_shopping(self):
+        """Refleja lo marcado y lo oculto reutilizando las filas.
+
+        Reconstruir la lista en cada marca bloqueaba la app un par de segundos en el móvil.
+        """
+        logic = self.app.logic
+        if self.tab != "Compra":
+            return
+        if logic.menu != self._shopping_menu:  # el recetario se ha recargado: otra lista
+            self.refresh()
+            return
+        done = {key for key in self._items if key in logic.checked}
+        visible = []  # siempre en orden alfabético: lo marcado se tacha sin moverse
+        for key, item in self._items.items():
+            if logic.hide_checked and key in done:
+                continue
+            if key not in self._rows:
+                self._rows[key] = ShoppingRow(item, lambda v, k=key: self._on_check(k, v))
+            self._rows[key].show_checked(key in done)
+            visible.append(self._rows[key])
+        self._summary.text = _(
+            "{pending} por comprar · {done} en el carro. Marca lo que ya tengas.").format(
+                pending=len(self._items) - len(done), done=len(done))
+        self._btn_hide.text = (_("Mostrar lo comprado") if logic.hide_checked
+                               else _("Ocultar lo comprado"))
+        set_children(self._card, visible)
+        set_children(self.body, [self._summary]
+                     + ([self._btn_hide] if done else [])
+                     + [self._card if visible else self._all_done]
+                     + ([self._btn_clear] if done else []))
 
     def _on_check(self, key, value):
-        self.app.logic.toggle_checked(key, value)
-        Clock.schedule_once(lambda *a: self.refresh(), 0.15)
+        logic = self.app.logic
+        if value == (key in logic.checked):  # la casilla sólo refleja lo ya guardado
+            return
+        logic.toggle_checked(key, value)
+        if logic.hide_checked:  # deja ver la marca antes de que la fila desaparezca
+            Clock.schedule_once(lambda *a: self._update_shopping(), 0.15)
+        else:
+            self._update_shopping()
 
     def _uncheck_all(self):
         self.app.logic.uncheck_all()
-        self.refresh()
+        self._update_shopping()
 
     def _toggle_hide(self):
         self.app.logic.toggle_hide_checked()
-        self.refresh()
+        self._update_shopping()
 
     def share(self):
         logic = self.app.logic
