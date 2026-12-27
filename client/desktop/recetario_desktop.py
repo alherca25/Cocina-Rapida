@@ -18,7 +18,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 # Desde el repositorio, los módulos comunes están en ../../shared; en el APK/.exe van junto a este archivo.
 _SHARED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "shared")
@@ -27,6 +27,7 @@ if os.path.isdir(_SHARED):
 
 import desktop_theme as T
 import functions
+import nutrition
 
 T.apply_theme()
 
@@ -113,10 +114,11 @@ class CocinaArguinyano(ctk.CTk):
         super().__init__()
         T.set_window_icon(self, "main_logo.ico")
         self.title("Recetario - Cocina Rápida")
-        self.geometry("620x760")
+        self.geometry("620x800")
         self.minsize(520, 600)
         self.actual_date = datetime.now().strftime("%Y-%m-%d")
-        self.menu = None          # menú generado; se invalida al cambiar la selección
+        self.menu = None          # menú generado; se invalida al cambiar la selección o los límites
+        self.limits = dict(nutrition.NO_LIMITS)   # kcal por día y por plato (0 = sin límite)
         self.recipes_table, self.source = {}, ""
         try:
             self.recipes_table = self.load_recipes()
@@ -128,7 +130,9 @@ class CocinaArguinyano(ctk.CTk):
     def load_recipes(self):
         cache = os.path.join(os.path.expanduser("~"), ".cocinarapida", "CocinaArguinyano.json")
         db, self.source = functions.load_recipes_with_cache(cache, [functions.LOCAL_DB])
-        return {cat: [functions.normalize_recipe(r) for r in recs] for cat, recs in db.items()}
+        db = functions.normalize_db(db)
+        functions.fill_nutrition(db)
+        return db
 
     @property
     def active_filter(self):
@@ -156,6 +160,20 @@ class CocinaArguinyano(ctk.CTk):
         self.filter_btn.set("Todo")
         self.filter_btn.pack(fill="x", pady=(6, 14))
 
+        ctk.CTkLabel(body, text="Límites de kcal", font=(T.FONT, 15, "bold")).pack(anchor="w")
+        limits = ctk.CTkFrame(body, fg_color="transparent")
+        limits.pack(fill="x", pady=(6, 14))
+        self.limit_entries = {}
+        for name, label in (("dia", "Por día"), ("plato", "Por plato")):
+            ctk.CTkLabel(limits, text=label, font=(T.FONT, 13)).pack(side="left", padx=(0, 8))
+            entry = ctk.CTkEntry(limits, width=96, height=34, placeholder_text="Sin límite")
+            entry.pack(side="left", padx=(0, 18))
+            entry.bind("<Return>", lambda _e: self.apply_limits())
+            entry.bind("<FocusOut>", lambda _e: self.apply_limits(warn=False))
+            self.limit_entries[name] = entry
+        ctk.CTkLabel(limits, text="El menú cuenta como un día", font=(T.FONT, 12),
+                     text_color=T.INK_SOFT).pack(side="left")
+
         ctk.CTkLabel(body, text="¿Cuántos platos de cada tipo?", font=(T.FONT, 15, "bold")).pack(anchor="w")
         scroll = ctk.CTkScrollableFrame(body, fg_color="transparent")
         scroll.pack(fill="both", expand=True, pady=(6, 0))
@@ -176,11 +194,11 @@ class CocinaArguinyano(ctk.CTk):
         self.btn_both.pack(side="right", padx=(6, 20), pady=14)
         self.btn_shop = T.secondary_button(bottom, text="Compra", height=40, width=96,
                                            font=(T.FONT, 14, "bold"),
-                                           command=lambda: self.export_shopping(self.get_menu()))
+                                           command=lambda: self.export_one(self.export_shopping))
         self.btn_shop.pack(side="right", padx=6)
         self.btn_rec = T.secondary_button(bottom, text="Recetas", height=40, width=96,
                                           font=(T.FONT, 14, "bold"),
-                                          command=lambda: self.export_recipes(self.get_menu()))
+                                          command=lambda: self.export_one(self.export_recipes))
         self.btn_rec.pack(side="right", padx=6)
         self.on_selection_change()
 
@@ -188,32 +206,81 @@ class CocinaArguinyano(ctk.CTk):
         messagebox.showinfo("Ayuda / Soporte",
                             "Elige cuántos platos quieres de cada tipo y pulsa un botón de exportar.\n"
                             "Los PDF se guardan en Documentos\\Cocina Rápida.\n\n"
+                            "Límites de kcal (opcionales): el menú cuenta como un día y de cada plato "
+                            f"se come una ración.\n{nutrition.NOTE}\n{nutrition.SOURCE}\n\n"
                             "Ayuda o sugerencias: alherca25@gmail.com")
 
     def on_filter_change(self):
         for cat, row in self.rows.items():
-            row.set_maximum(functions.count_available(self.recipes_table, cat, self.active_filter))
+            row.set_maximum(functions.count_available(self.recipes_table, cat, self.active_filter, self.limits))
         self.on_selection_change()
+
+    def apply_limits(self, warn=True):
+        """Lee los límites escritos. Devuelve False si alguno no vale (y avisa si `warn`)."""
+        limits, error = {}, ""
+        for name, entry in self.limit_entries.items():
+            try:
+                limits[name] = nutrition.parse_limit(entry.get(), name)
+                entry.configure(border_color=T.BORDER)
+            except ValueError as exc:
+                error = error or str(exc)
+                entry.configure(border_color=T.DANGER)
+        if error:
+            if warn:
+                messagebox.showwarning("Límites de kcal", error)
+            return False
+        if limits != self.limits:
+            self.limits = limits
+            self.on_filter_change()
+        return True
 
     def on_selection_change(self):
         self.menu = None
         if not hasattr(self, "total_lbl"):
             return
         total = sum(self.selected_dishes.values())
-        self.total_lbl.configure(text=f"{total} plato{'s' if total != 1 else ''}")
+        self.show_total()
         state = "normal" if total else "disabled"
         for b in (self.btn_both, self.btn_shop, self.btn_rec):
             b.configure(state=state)
 
+    def show_total(self):
+        """Platos elegidos y, si ya hay menú, sus kcal."""
+        n = sum(self.selected_dishes.values())
+        text = f"{n} plato{'s' if n != 1 else ''}"
+        total = nutrition.menu_total(self.menu)[0] if self.menu else None
+        self.total_lbl.configure(text=f"{text}\n≈ {total['kcal']} kcal" if total else text)
+
     # --- menú y PDF ---------------------------------------------------------------
     def get_menu(self):
-        """El mismo menú para «Recetas» y «Compra» hasta que cambie la selección."""
+        """El mismo menú para «Recetas» y «Compra» hasta que cambie la selección.
+
+        Vacío si no hay nada que exportar (y ya se ha avisado)."""
+        if not self.apply_limits():
+            return []
         if self.menu is None:
-            self.menu = functions.build_menu(self.recipes_table, self.selected_dishes, self.active_filter)
+            self.menu = functions.build_menu(self.recipes_table, self.selected_dishes,
+                                             self.active_filter, self.limits)
+            self.show_total()
+            if nutrition.over_limit(self.menu, self.limits):
+                messagebox.showwarning(
+                    "No cabe en el límite",
+                    f"Ninguna combinación de los platos que has pedido cabe en {self.limits['dia']} kcal. "
+                    f"Este es el menú con menos: {nutrition.menu_total(self.menu)[0]['kcal']} kcal. "
+                    "Pide menos platos o sube el límite.")
+        if not self.menu:   # al aplicar un límite nuevo puede no quedar ningún plato
+            messagebox.showwarning("Aviso", "No hay platos seleccionados.")
         return self.menu
+
+    def export_one(self, export):
+        menu = self.get_menu()
+        if menu:
+            export(menu)
 
     def generate_list(self):
         menu = self.get_menu()
+        if not menu:
+            return
         recipes = self.export_recipes(menu, open_after=False)
         shopping = self.export_shopping(menu, open_after=False)
         if recipes and shopping:
@@ -268,6 +335,8 @@ class CocinaArguinyano(ctk.CTk):
                             textColor=ink, spaceBefore=10)
         body = ParagraphStyle("b", parent=styles["BodyText"], fontName=regular, fontSize=12,
                               leading=16, textColor=ink)
+        small = ParagraphStyle("s", parent=body, fontSize=10, leading=13,
+                               textColor=colors.HexColor(T.INK_SOFT))
         story = []
         for i, r in enumerate(menu):
             url = functions.recipe_origin(r)[1]
@@ -275,8 +344,12 @@ class CocinaArguinyano(ctk.CTk):
             if url:
                 link = escape(url, {'"': "&quot;"})
                 info += f'<br/><link href="{link}"><u>{link}</u></link>'
-            story += [Paragraph(escape(r["nombre"]), h1), Paragraph(info, meta),
-                      Paragraph("Ingredientes", h2)]
+            story += [Paragraph(escape(r["nombre"]), h1), Paragraph(info, meta)]
+            values = nutrition.serving(r)
+            if values:
+                story += [Paragraph(f"Por ración: {nutrition.values_text(values)}", body),
+                          Paragraph(nutrition.servings_text(r), small)]
+            story.append(Paragraph("Ingredientes", h2))
             ings = "<br/>".join("• " + escape(functions.format_ingredient(x)) for x in r["ingredientes"])
             story.append(Paragraph(ings or "Sin ingredientes.", body))
             story.append(Paragraph("Elaboración", h2))
@@ -285,6 +358,17 @@ class CocinaArguinyano(ctk.CTk):
                     story += [Paragraph(escape(para.strip()), body), Spacer(1, 6)]
             if i < len(menu) - 1:
                 story.append(PageBreak())
+        total, missing = nutrition.menu_total(menu)
+        if total:
+            lines = [f"{nutrition.NOTE} {nutrition.SOURCE}"]
+            if missing:
+                lines.insert(0, nutrition.missing_text(missing))
+            summary = [Paragraph(line, small) for line in lines]
+            if len(menu) > 1:
+                summary = [Paragraph("Total del menú", h2),
+                           Paragraph(f"Una ración de cada plato: {nutrition.values_text(total)}", body),
+                           Paragraph(nutrition.limit_text(menu, self.limits), small)] + summary
+            story.append(KeepTogether([Spacer(1, 10)] + summary))
         SimpleDocTemplate(path, pagesize=A4, leftMargin=50, rightMargin=50, topMargin=50,
                           bottomMargin=50, title="Recetas").build(story)
         if open_after:

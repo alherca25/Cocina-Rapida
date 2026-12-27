@@ -1,6 +1,6 @@
 # Datos nutricionales
 
-kcal, proteínas, grasas e hidratos por ración de cada receta. Los calcula `tools/nutricion.py` con las tablas de `tools/nutricion/`. **Las apps todavía no los muestran y la base de recetas todavía no los lleva.**
+kcal, proteínas, grasas e hidratos por ración de cada receta. Los calcula `tools/nutricion.py` con las tablas de `tools/nutricion/` y los muestra el Recetario desde la 1.6.0.
 
 Son valores **aproximados**: sirven para comparar recetas y orientarse, no como dato médico.
 
@@ -28,6 +28,17 @@ No se usan BEDCA ni Open Food Facts, por sus condiciones de uso. CIQUAL (Francia
 
 Lo que más puede desviar el resultado es el aceite de freír, el tamaño de las piezas y el número de raciones.
 
+## En la app
+
+- Las kcal se redondean a decenas, y así se muestran, se suman y se comparan con los límites.
+- **Total del menú:** una ración de cada plato. La lista de la compra, en cambio, es para la receta entera.
+- **Límite por día** (de 1200 a 6000 kcal): el menú cuenta como un día. Se eligen platos al azar que quepan; si ninguna combinación cabe, se avisa y se propone la de menos kcal.
+- **Tope por plato** (de 200 a 2000 kcal): las recetas que lo superan no entran en el menú.
+- Con un límite puesto, las recetas sin datos no entran en el menú. Sin límite sí, y el total avisa de que no están sumadas.
+- Si la base descargada no trae estos datos, se toman de la copia incluida en la app, siempre que la receta tenga los mismos ingredientes.
+
+La lógica está en `shared/nutrition.py`.
+
 ## Tablas
 
 Texto separado por `;`, en UTF-8.
@@ -40,9 +51,10 @@ Texto separado por `;`, en UTF-8.
 
 ## Confirmar las raciones
 
-1. Revisa [RACIONES.md](RACIONES.md).
-2. En `recetas.csv`, corrige `raciones` si hace falta y escribe `sí` en `confirmada`.
-3. Rehaz la lista y comprueba el resultado:
+Todas están confirmadas ([RACIONES.md](RACIONES.md)). Para cambiar una o confirmar una nueva:
+
+1. En `recetas.csv`, corrige `raciones` si hace falta y escribe `sí` en `confirmada`.
+2. Rehaz la lista, comprueba el resultado y vuelve a pasar los datos a la base:
 
 ```powershell
 python tools\nutricion.py lista
@@ -59,6 +71,8 @@ Añade `raciones` y `nutricion` solo a las recetas confirmadas y en un archivo n
 
 > [!WARNING]
 > Todas las apps instaladas descargan la base publicada. Antes de publicarla con estos campos hay que tener el Gestor 1.3.0: los anteriores los borran al guardar una receta.
+
+Los tests comprueban que `shared/data/CocinaArguinyano.json` coincide con las tablas.
 
 Si se cambian los ingredientes de una receta en el Gestor, sus datos nutricionales se quitan, porque ya no valen: hay que volver a calcularlos.
 

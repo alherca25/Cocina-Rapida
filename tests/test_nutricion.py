@@ -7,6 +7,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 for sub in ("shared", "tools"):
@@ -78,9 +79,34 @@ class NutritionTests(unittest.TestCase):
         for category, recipes in result.items():
             for old, new in zip(self.source[category], recipes, strict=True):
                 row = self.data.servings[(category, functions.normalize_recipe(old)["nombre"])]
-                extra = {k: new.pop(k) for k in ("raciones", "nutricion") if k in new and k not in old}
-                self.assertEqual(bool(extra), row["confirmada"] in nutricion.CONFIRMED)
-                self.assertEqual(old, new)
+                self.assertEqual("nutricion" in new, row["confirmada"] in nutricion.CONFIRMED)
+                self.assertEqual(*({k: v for k, v in r.items() if k not in ("raciones", "nutricion")}
+                                   for r in (old, new)))
+
+    def test_unconfirmed_recipes_are_skipped(self):
+        rows = nutricion.read_table("recetas.csv")
+        rows[0]["confirmada"] = ""
+        tables = {"recetas.csv": rows}
+        read = nutricion.read_table
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(nutricion, "read_table", lambda name: tables.get(name) or read(name)), \
+                contextlib.redirect_stdout(io.StringIO()):
+            source, out = (os.path.join(folder, n) for n in ("bd.json", "salida.json"))
+            clean = {c: [{k: v for k, v in r.items() if k not in ("raciones", "nutricion")} for r in recipes]
+                     for c, recipes in self.source.items()}
+            with open(source, "w", encoding="utf-8") as f:
+                json.dump(clean, f)
+            nutricion.apply(argparse.Namespace(bd=source, salida=out))
+            result = nutricion.load_db(out)
+        without = [r["nombre"] for recipes in result.values() for r in recipes if "nutricion" not in r]
+        self.assertEqual(without, [rows[0]["receta"]])
+
+    def test_bundled_db_is_up_to_date(self):
+        """La copia incluida en la app lleva los datos de las tablas actuales."""
+        for key, recipe in self.recipes.items():
+            with self.subTest(receta=key[1]):
+                self.assertEqual(recipe["raciones"], int(self.data.servings[key]["raciones"]))
+                self.assertEqual(recipe["nutricion"], self.data.per_serving(key, recipe))
 
     def test_apply_refuses_to_overwrite_the_input(self):
         with self.assertRaises(SystemExit):
@@ -91,7 +117,7 @@ class NutritionTests(unittest.TestCase):
             text = f.read()
         for (_category, name), row in self.data.servings.items():
             with self.subTest(receta=name):
-                self.assertRegex(text, rf"\| {nutricion.re.escape(name)} \| [^|]+ \| \**{row['raciones']}\** \|")
+                self.assertRegex(text, rf"\| {nutricion.re.escape(name)} \| [^|]+ \| {row['raciones']} \|")
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ a = Analysis(
     pathex=[SHARED],
     datas=[(os.path.join(SHARED, "assets", "main_logo.ico"), "."),
            (os.path.join(SHARED, "data", "CocinaArguinyano.json"), "data")],
-    hiddenimports=["functions", "ingredients", "desktop_theme"],
+    hiddenimports=["functions", "ingredients", "nutrition", "desktop_theme"],
     noarchive=False,
 )
 pyz = PYZ(a.pure)

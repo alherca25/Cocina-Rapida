@@ -47,6 +47,48 @@ EN = {
     "Personales": "Personal",
     "Ingredientes": "Ingredients",
     "Elaboración": "Method",
+    # Nutrición (nutrition / functions)
+    "Valores estimados. No son consejo médico.": "Estimated values. Not medical advice.",
+    "Datos: U.S. Department of Agriculture, FoodData Central (fdc.nal.usda.gov).":
+        "Data: U.S. Department of Agriculture, FoodData Central (fdc.nal.usda.gov).",
+    "≈ {kcal} kcal · proteínas {p} g · grasas {g} g · hidratos {h} g":
+        "≈ {kcal} kcal · protein {p} g · fat {g} g · carbs {h} g",
+    "La receta es para 1 ración.": "The recipe makes 1 serving.",
+    "La receta es para {n} raciones.": "The recipe makes {n} servings.",
+    "1 plato sin datos: no está sumado.": "1 dish without data: not included.",
+    "{n} platos sin datos: no están sumados.": "{n} dishes without data: not included.",
+    "Límite de {limit} kcal al día: quedan {n}.": "Limit of {limit} kcal a day: {n} left.",
+    "Límite de {limit} kcal al día: te pasas {n}.": "Limit of {limit} kcal a day: {n} over.",
+    "El límite por día debe estar entre {low} y {high} kcal.":
+        "The daily limit must be between {low} and {high} kcal.",
+    "El tope por plato debe estar entre {low} y {high} kcal.":
+        "The limit per dish must be between {low} and {high} kcal.",
+    "Por ración: {values}": "Per serving: {values}",
+    "Total del menú, una ración de cada plato: {values}": "Menu total, one serving of each dish: {values}",
+    "kcal": "kcal",
+    "proteínas": "protein",
+    "grasas": "fat",
+    "hidratos": "carbs",
+    "Por ración": "Per serving",
+    "Sin datos de kcal para esta receta.": "No kcal data for this recipe.",
+    "Total: una ración de cada plato": "Total: one serving of each dish",
+    "Límites de kcal": "kcal limits",
+    "Límite por día (kcal)": "Limit per day (kcal)",
+    "Tope por plato (kcal)": "Limit per dish (kcal)",
+    "Sin límite": "No limit",
+    "sin límite": "no limit",
+    "Por día: {value}": "Per day: {value}",
+    "Por plato: {value}": "Per dish: {value}",
+    "Guardar": "Save",
+    "El menú cuenta como un día y de cada plato se come una ración. Lo que comas aparte no está "
+    "incluido. Déjalo vacío para no poner límite.":
+        "The menu counts as one day, with one serving of each dish. Anything else you eat is not "
+        "included. Leave it empty for no limit.",
+    "No cabe en el límite": "Over the limit",
+    "Ninguna combinación de los platos que has pedido cabe en {limit} kcal. Este es el menú con "
+    "menos: {total} kcal. Pide menos platos o sube el límite.":
+        "No combination of the dishes you asked for fits in {limit} kcal. This is the lowest one: "
+        "{total} kcal. Ask for fewer dishes or raise the limit.",
     # Planificar
     "Recetario": "Recipes",
     "Cargando recetas...": "Loading recipes...",
@@ -80,8 +122,8 @@ EN = {
     "Ver receta": "View recipe",
     "Plato cambiado": "Dish swapped",
     "Sin alternativas": "No alternatives",
-    "No hay más recetas de esta categoría con el filtro actual.":
-        "There are no more recipes in this category with the current filter.",
+    "No hay más recetas de esta categoría con el filtro y los límites actuales.":
+        "There are no more recipes in this category with the current filter and limits.",
     "{pending} por comprar · {done} en el carro. Marca lo que ya tengas.":
         "{pending} to buy · {done} in the cart. Tick what you already have.",
     "Desmarcar todo": "Untick all",

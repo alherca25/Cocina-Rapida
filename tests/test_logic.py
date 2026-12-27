@@ -39,11 +39,9 @@ class FunctionsTests(unittest.TestCase):
         legacy = [{"nombre": "X", "vegetariano": True}]
         self.assertEqual(len(functions.filter_recipes(legacy, "Vegetariano")), 1)
 
-    def test_select_limited(self):
-        dishes, limited = functions.select_random_dishes(DB, "Sopas", 5, "Vegetariano")
-        self.assertEqual(len(dishes), 2)
-        self.assertTrue(limited)
-        self.assertEqual(functions.select_random_dishes(DB, "Nope", 2, "Todo"), ([], False))
+    def test_menu_with_fewer_recipes_than_asked(self):
+        self.assertEqual(len(functions.build_menu(DB, {"Sopas": 5}, "Vegetariano")), 2)
+        self.assertEqual(functions.build_menu(DB, {"Nope": 2}, "Todo"), [])
 
     def test_build_menu_unique(self):
         menu = functions.build_menu(DB, {"Sopas": 3, "Postres": 1}, "Todo")

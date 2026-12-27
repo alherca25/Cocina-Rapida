@@ -161,37 +161,32 @@ def apply(args):
 
 def report(_args):
     data = Nutrition(load_db(functions.LOCAL_DB))
-    groups = {"1": [], "2": [], "texto": []}
+    groups = {"": [], "sí": [], "texto": []}
     for key, recipe in data.recipes():
         row = data.servings[key]
-        v = data.per_serving(key, recipe)
-        other = int(row["alternativa"]) if row["alternativa"] else None
+        kcal = data.per_serving(key, recipe)["kcal"]
+        other = int(row["alternativa"]) if row["alternativa"] else ""
         kcal_other = data.per_serving(key, recipe, other)["kcal"] if other else ""
-        done = row["confirmada"] in CONFIRMED
-        groups["texto" if done else row["revisar"]].append(
-            (recipe["nombre"], key[0], row["raciones"], v, other or "", kcal_other, row["motivo"]))
+        groups[row["confirmada"]].append(
+            f"| {recipe['nombre']} | {key[0]} | {row['raciones']} | {kcal} | {other} | {kcal_other} | {row['motivo']} |")
     lines = [
-        "# Raciones de las recetas: para confirmar", "",
+        "# Raciones de las recetas", "",
         "Generado con `python tools/nutricion.py lista`; no editar a mano. Las raciones se cambian en "
         "`tools/nutricion/recetas.csv`.", "",
         "Las kcal son por ración y aproximadas. Cambiar las raciones cambia las kcal en proporción: "
-        "con el doble de raciones, la mitad de kcal.", "",
-        f"- **{len(groups['1'])} por revisar primero:** hay dos lecturas posibles o el resultado llama la atención.",
-        f"- **{len(groups['2'])} con propuesta razonable:** la receta no lo dice, pero las cantidades encajan.",
-        f"- **{len(groups['texto'])} ya resueltas:** el texto de la receta dice cuántas raciones son.", ""]
-    for number_, group, title in ((1, "1", "Revisar primero"), (2, "2", "Propuesta razonable")):
-        lines += [f"## {number_}. {title}", "",
-                  "| N.º | Receta | Tipo | Propuesta | kcal | Otra opción | kcal | Por qué |",
-                  "|--:|---|---|--:|--:|--:|--:|---|"]
-        lines += [f"| {n} | {name} | {cat} | **{s}** | {v['kcal']} | {o} | {ko} | {why} |"
-                  for n, (name, cat, s, v, o, ko, why) in enumerate(
-                      groups[group], 1 if group == "1" else len(groups["1"]) + 1)]
-        lines.append("")
-    lines += ["## 3. Ya resueltas por el texto", "", "| Receta | Tipo | Raciones | kcal |", "|---|---|--:|--:|"]
-    lines += [f"| {name} | {cat} | {s} | {v['kcal']} |" for name, cat, s, v, *_rest in groups["texto"]]
+        "con el doble de raciones, la mitad de kcal.", ""]
+    titles = (("", "Sin confirmar", "No entran en la base hasta confirmarlas."),
+              ("sí", "Aprobadas", "La receta no dice cuántas raciones son: son una propuesta aprobada por el "
+                                  "propietario. «Otra opción» es la otra lectura posible."),
+              ("texto", "Según la receta", "Lo dice el texto de la receta."))
+    for group, title, note in titles:
+        if groups[group]:
+            lines += [f"## {title} ({len(groups[group])})", "", note, "",
+                      "| Receta | Tipo | Raciones | kcal | Otra opción | kcal | Por qué |",
+                      "|---|---|--:|--:|--:|--:|---|", *groups[group], ""]
     with open(REPORT, "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(lines) + "\n")
-    print(f"{os.path.relpath(REPORT, ROOT)}: " + ", ".join(f"{k}={len(v)}" for k, v in groups.items()))
+        f.write("\n".join(lines))
+    print(f"{os.path.relpath(REPORT, ROOT)}: " + ", ".join(f"{k or 'sin confirmar'}={len(v)}" for k, v in groups.items()))
 
 
 def parse_mix(expression):

@@ -27,7 +27,8 @@ APPS = {
     "manager": {"main": "manager/mobile/gestor_app.py", "logo": "edit", "data": False,
                 "hook": None},
 }
-SHARED_MODULES = ["functions.py", "ingredients.py", "mobile_ui.py", "i18n.py", "recipe_translation.py", "updater.py"]
+SHARED_MODULES = ["functions.py", "ingredients.py", "nutrition.py", "mobile_ui.py", "i18n.py",
+                  "recipe_translation.py", "updater.py"]
 
 
 def stage(app):

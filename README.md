@@ -10,7 +10,7 @@
 ![Kivy](https://img.shields.io/badge/Kivy-2.3-1E5A8A)
 ![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-desktop-0078D6?logo=windows&logoColor=white)
-![Versión](https://img.shields.io/badge/versión-1.5.0-C8553D)
+![Versión](https://img.shields.io/badge/versión-1.6.0-C8553D)
 
 </div>
 
@@ -53,10 +53,12 @@ Las recetas se guardan en un repositorio aparte que solo contiene datos: [**Base
 
 ### Recetario
 - **Planificar:** cuántos platos quieres de cada categoría y filtros (vegetariano, sin gluten).
+- **Límites de kcal** (opcionales): uno por día, que cuenta el menú como un día, y un tope por plato. Si ningún menú cabe, la app lo dice y propone el de menos kcal.
 - **Mi menú:**
   - *Platos:* puedes cambiar un plato por otro al azar de la misma categoría.
+    Arriba, el total de kcal y macros contando una ración de cada plato.
   - *Compra:* la lista de la compra con un renglón por ingrediente, en orden alfabético. Lo que marcas se tacha en su sitio y se puede ocultar con **Ocultar lo comprado**.
-- **Recetario:** la ficha de cada receta, con su origen (y el enlace, si es de una web), y un buscador por todo el recetario.
+- **Recetario:** la ficha de cada receta, con su origen (y el enlace, si es de una web) y sus kcal y macros por ración, y un buscador por todo el recetario.
 - **Sin conexión:** usa la última copia descargada o, si no hay ninguna, la copia que va dentro de la app.
 - **Compartir:** en el móvil, el menú y la lista se envían con el menú *Compartir* de Android (WhatsApp, correo…). En escritorio se exportan a PDF.
 - **Idiomas:** español e inglés, tanto la interfaz como las recetas. Usa el idioma del móvil y se puede cambiar en la app.
@@ -74,7 +76,7 @@ Las recetas se guardan en un repositorio aparte que solo contiene datos: [**Base
 ## Instalación
 
 ### Android
-Última versión: [v1.5.0](https://github.com/alherca25/Cocina-Rapida/releases/tag/v1.5.0) (`recetario-1.5.0-arm64-v8a-release.apk`). Se instala encima de la 1.4.0 y la 1.4.1. [Cambios](CHANGELOG.md).
+Última versión: [v1.6.0](https://github.com/alherca25/Cocina-Rapida/releases/tag/v1.6.0) (`recetario-1.6.0-arm64-v8a-release.apk`). Se instala encima de la 1.5.0. [Cambios](CHANGELOG.md).
 
 Descarga el APK del **Recetario** desde [Releases](../../releases). Ábrelo en el móvil, permitiendo «instalar apps desconocidas».
 
@@ -163,7 +165,7 @@ Las apps instaladas la detectan y se ofrecen a actualizarse. Más detalles en [d
 La interfaz se traduce en `shared/i18n.py`. Las recetas se traducen en `BaseDatosRecetas/CocinaArguinyano.<idioma>.json`, que se mantiene con `tools/translate_db.py` (ver [docs/ANDROID.md](docs/ANDROID.md#traducciones)).
 
 ### Datos nutricionales
-kcal y macronutrientes por ración, en preparación: se calculan con `tools/nutricion.py` y aún no aparecen en las apps ([docs/NUTRICION.md](docs/NUTRICION.md)). Fuente: USDA FoodData Central.
+kcal y macronutrientes por ración, calculados con `tools/nutricion.py` ([docs/NUTRICION.md](docs/NUTRICION.md)). Son estimaciones, no consejo médico. Fuente: U.S. Department of Agriculture, FoodData Central.
 
 ## Estructura del proyecto
 
@@ -179,6 +181,7 @@ kcal y macronutrientes por ración, en preparación: se calculan con `tools/nutr
 │   └── buildozer.spec
 ├── shared/                       código y recursos comunes
 │   ├── functions.py                datos, caché, filtros, menú, lista de la compra, API de GitHub
+│   ├── nutrition.py                kcal y macros, total del menú y límites
 │   ├── ingredients.py              nombres y unidades de los ingredientes
 │   ├── i18n.py                     textos de la interfaz (español / inglés)
 │   ├── recipe_translation.py       traducción de las recetas

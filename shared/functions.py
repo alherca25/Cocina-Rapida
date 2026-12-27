@@ -16,6 +16,7 @@ import urllib.parse
 import urllib.request
 
 import ingredients
+import nutrition
 from i18n import _
 
 # ---------------------------------------------------------------------------
@@ -266,6 +267,18 @@ def normalize_recipe(recipe):
     return out
 
 
+def normalize_db(db):
+    return {category: [normalize_recipe(r) for r in recipes] for category, recipes in db.items()}
+
+
+def fill_nutrition(db):
+    """Completa los datos nutricionales que falten en `db` (normalizada) con la copia incluida."""
+    try:
+        nutrition.fill_missing(db, normalize_db(load_recipes(LOCAL_DB, is_local=True)))
+    except (OSError, ValueError) as exc:
+        print(f"Sin datos nutricionales incluidos: {exc}")
+
+
 def is_web_url(url):
     """True si es una dirección http(s) completa, la única que se abre en el navegador."""
     try:
@@ -331,35 +344,41 @@ def filter_recipes(recipes_list, active_filter):
     return [r for r in recipes_list if (r.get("filtros") or {}).get(key, r.get(key, False))]
 
 
-def count_available(recipes_db, category, active_filter):
-    return len(filter_recipes(recipes_db.get(category, []), active_filter))
+def menu_options(recipes_db, category, active_filter, limits=nutrition.NO_LIMITS):
+    """Recetas de la categoría que pueden entrar en el menú, por filtro y por kcal."""
+    return nutrition.within_limits(filter_recipes(recipes_db.get(category, []), active_filter), limits)
 
 
-def select_random_dishes(recipes_db, category, amount, active_filter):
-    """Selecciona `amount` recetas al azar sin repetición.
+def count_available(recipes_db, category, active_filter, limits=nutrition.NO_LIMITS):
+    return len(menu_options(recipes_db, category, active_filter, limits))
 
-    Devuelve (lista, limitado) donde limitado indica que había menos de las pedidas.
+
+def build_menu(recipes_db, selection, active_filter, limits=nutrition.NO_LIMITS):
+    """Menú al azar, sin repetir: lista de recetas con clave "Tipo". selection = {categoría: cantidad}.
+
+    Si hay menos recetas de las pedidas, pone las que haya. Si no hay forma de cumplir el límite
+    del día, devuelve el menú de menos kcal: se comprueba con nutrition.over_limit().
     """
-    if category not in recipes_db:
-        return [], False
-    valid = filter_recipes(recipes_db[category], active_filter)
-    limited = len(valid) < amount
-    amount = min(amount, len(valid))
-    if amount <= 0:
-        return [], limited
-    return random.sample(valid, amount), limited
+    options = {c: menu_options(recipes_db, c, active_filter, limits) for c in selection}
+    amounts = {c: int(qty) for c, qty in selection.items()}
+    if limits["dia"]:
+        chosen = nutrition.pick_dishes(options, amounts, limits["dia"])
+    else:
+        chosen = {c: random.sample(o, min(amounts[c], len(o))) for c, o in options.items()}
+    return [dict(d, Tipo=c) for c, dishes in chosen.items() for d in dishes]
 
 
-def build_menu(recipes_db, selection, active_filter):
-    """selection = {categoría: cantidad}. Devuelve lista de recetas con clave "Tipo"."""
-    menu = []
-    for category, qty in selection.items():
-        dishes, _ = select_random_dishes(recipes_db, category, int(qty), active_filter)
-        for d in dishes:
-            item = dict(d)
-            item["Tipo"] = category
-            menu.append(item)
-    return menu
+def swap_options(recipes_db, menu, index, active_filter, limits=nutrition.NO_LIMITS):
+    """Recetas por las que se puede cambiar menu[index]: misma categoría, que no estén ya en el
+    menú y que no hagan pasar del límite del día."""
+    category = menu[index].get("Tipo", "")
+    used = {d.get("_id") or d["nombre"] for d in menu if d.get("Tipo") == category}
+    options = [r for r in menu_options(recipes_db, category, active_filter, limits)
+               if (r.get("_id") or r["nombre"]) not in used]
+    if limits["dia"]:
+        others = sum(nutrition.kcal(d) or 0 for i, d in enumerate(menu) if i != index)
+        options = [r for r in options if others + nutrition.kcal(r) <= limits["dia"]]
+    return options
 
 
 # ---------------------------------------------------------------------------
@@ -479,12 +498,23 @@ def menu_to_text(dishes, title="Menú"):
         url = recipe_origin(d)[1]
         if url:
             lines.append(f"  {url}")
+        values = nutrition.serving(d)
+        if values:
+            lines.append("  " + _("Por ración: {values}").format(values=nutrition.values_text(values)))
+            lines += ["  " + text for text in [nutrition.servings_text(d)] if text]
         lines.append("  " + _("Ingredientes") + ":")
         lines += [f"   - {format_ingredient(i)}" for i in d.get("ingredientes", [])]
         elab = str(d.get("elaboracion", "")).strip()
         if elab:
             lines += ["  " + _("Elaboración") + ":", "  " + elab.replace("\n", "\n  ")]
         lines.append("")
+    total, missing = nutrition.menu_total(dishes)
+    if total:
+        if len(dishes) > 1:
+            lines.append(_("Total del menú, una ración de cada plato: {values}").format(
+                values=nutrition.values_text(total)))
+            lines += [nutrition.missing_text(missing)] if missing else []
+        lines += [_(nutrition.NOTE), _(nutrition.SOURCE)]
     return "\n".join(lines).strip() + "\n"
 
 

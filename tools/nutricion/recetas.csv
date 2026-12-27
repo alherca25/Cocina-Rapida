@@ -1,155 +1,155 @@
 categoria;receta;raciones;confirmada;revisar;alternativa;motivo
 Sopas;Salmorejo con guindillas fritas;4;texto;;;
 Sopas;Sopa de cocido con tapioca;4;texto;;;
-Sopas;Sopa de udon con pollo;4;;2;;Lleva 150 g de fideos udon, 125 g de pechuga de pollo, 135 g de cebolla
-Sopas;Gazpacho andaluz;4;;2;;Lleva 950 g de tomate pera, 212 g de pepino, 82 g de pimiento verde
-Sopas;Sopa de ajo castellana;4;;2;;Lleva 150 g de pan del día anterior, 111 g de huevo, 80 g de jamón serrano
+Sopas;Sopa de udon con pollo;4;sí;2;;Lleva 150 g de fideos udon, 125 g de pechuga de pollo, 135 g de cebolla
+Sopas;Gazpacho andaluz;4;sí;2;;Lleva 950 g de tomate pera, 212 g de pepino, 82 g de pimiento verde
+Sopas;Sopa de ajo castellana;4;sí;2;;Lleva 150 g de pan del día anterior, 111 g de huevo, 80 g de jamón serrano
 Sopas;Ajoblanco;4;texto;;;
 Sopas;Sopa minestrone;4;texto;;;
 Cremas;Crema de calabacín;4;texto;;;
 Cremas;Sopa fría de zanahoria;4;texto;;;
-Cremas;Crema de calabaza y zanahoria;4;;2;;Lleva 560 g de calabaza, 100 g de nata líquida, 30 g de pipas de calabaza
-Cremas;Vichyssoise;4;;2;;Lleva 200 g de nata líquida, 504 g de puerro, 40 g de mantequilla
-Cremas;Crema de champiñones;4;;2;;Lleva 170 g de patata, 475 g de champiñones, 154 g de leche
+Cremas;Crema de calabaza y zanahoria;4;sí;2;;Lleva 560 g de calabaza, 100 g de nata líquida, 30 g de pipas de calabaza
+Cremas;Vichyssoise;4;sí;2;;Lleva 200 g de nata líquida, 504 g de puerro, 40 g de mantequilla
+Cremas;Crema de champiñones;4;sí;2;;Lleva 170 g de patata, 475 g de champiñones, 154 g de leche
 Cremas;Crema de guisantes;4;texto;;;
-Verduras;Albóndigas de hortalizas;4;;2;;Lleva 340 g de patata, 50 g de pan rallado, 40 g de harina
+Verduras;Albóndigas de hortalizas;4;sí;2;;Lleva 340 g de patata, 50 g de pan rallado, 40 g de harina
 Verduras;Berenjenas rellenas con bechamel de queso azul;4;texto;;;
-Verduras;Pastel de patatas, jamón cocido y panceta;6;;1;4;Lleva 150 g de panceta, 680 g de patata, 277 g de huevo
-Verduras;Pastel de calabacín al horno;4;;2;;Lleva 100 g de queso rallado, 100 g de nata líquida, 250 g de tomate frito
-Verduras;Pisto con huevo frito;4;;2;;4 huevos fritos, uno por ración
-Verduras;Escalivada;4;;2;;Lleva 552 g de berenjena, 492 g de pimiento rojo, 270 g de cebolla
-Verduras;Judías verdes rehogadas con jamón;4;;2;;Lleva 340 g de patata, 100 g de jamón serrano, 570 g de judías verdes
+Verduras;Pastel de patatas, jamón cocido y panceta;6;sí;1;4;Lleva 150 g de panceta, 680 g de patata, 277 g de huevo
+Verduras;Pastel de calabacín al horno;4;sí;2;;Lleva 100 g de queso rallado, 100 g de nata líquida, 250 g de tomate frito
+Verduras;Pisto con huevo frito;4;sí;2;;4 huevos fritos, uno por ración
+Verduras;Escalivada;4;sí;2;;Lleva 552 g de berenjena, 492 g de pimiento rojo, 270 g de cebolla
+Verduras;Judías verdes rehogadas con jamón;4;sí;2;;Lleva 340 g de patata, 100 g de jamón serrano, 570 g de judías verdes
 Verduras;Espinacas con pasas y piñones;2;texto;;;
 Verduras;Champiñones al ajillo;4;texto;;;
 Verduras;Ratatouille;4;texto;;;
 Verduras;Piperrada;4;texto;;;
 Verduras;Patatas a la importancia;4;texto;;;
-Legumbres;Alubias blancas con butifarra;4;;2;;4 butifarras, una por ración
+Legumbres;Alubias blancas con butifarra;4;sí;2;;4 butifarras, una por ración
 Legumbres;Chícaros con codillo;6;texto;;;
 Legumbres;Lentejas con chorizo y panceta;4;texto;;;
 Legumbres;Alubias con panceta asada;4;texto;;;
 Legumbres;Alubias con chorizo y arroz integral;4;texto;;;
 Legumbres;Garbanzos con panceta ibérica;4;texto;;;
 Legumbres;Lentejas con zanahorias y cúrcuma;4;texto;;;
-Legumbres;Falafel con salsa de yogur;4;;2;;Lleva 300 g de garbanzos, 100 g de harina de garbanzo, 125 g de yogur griego natural
-Legumbres;Guiso del maestro;6;;1;4;Lleva 300 g de fideos, 250 g de garbanzos, 200 g de jamón
-Legumbres;Lentejas estofadas con verduras;4;;2;;Lleva 300 g de lentejas, 170 g de patata, 1500 g de caldo de verduras
-Legumbres;Garbanzos con espinacas;4;;2;;Lleva 800 g de garbanzos cocidos, 400 g de espinacas, 30 g de rebanada de pan
-Legumbres;Fabada asturiana;6;;1;4;Lleva 500 g de fabes, 250 g de morcilla, 150 g de panceta
+Legumbres;Falafel con salsa de yogur;4;sí;2;;Lleva 300 g de garbanzos, 100 g de harina de garbanzo, 125 g de yogur griego natural
+Legumbres;Guiso del maestro;6;sí;1;4;Lleva 300 g de fideos, 250 g de garbanzos, 200 g de jamón
+Legumbres;Lentejas estofadas con verduras;4;sí;2;;Lleva 300 g de lentejas, 170 g de patata, 1500 g de caldo de verduras
+Legumbres;Garbanzos con espinacas;4;sí;2;;Lleva 800 g de garbanzos cocidos, 400 g de espinacas, 30 g de rebanada de pan
+Legumbres;Fabada asturiana;6;sí;1;4;Lleva 500 g de fabes, 250 g de morcilla, 150 g de panceta
 Legumbres;Hummus;4;texto;;;
 Legumbres;Curry de garbanzos;4;texto;;;
 Legumbres;Chili sin carne;2;texto;;;
 Legumbres;Ensalada de lentejas;2;texto;;;
-Huevos;Huevos escoceses;4;;2;;8 huevos, 2 por plato
+Huevos;Huevos escoceses;4;sí;2;;8 huevos, 2 por plato
 Huevos;Huevos napoleón;4;texto;;;
 Huevos;Rollitos de tortilla, queso y panceta;4;texto;;;
 Huevos;Huevos teresita;4;texto;;;
-Huevos;Tortilla de patatas;4;;1;6;Lleva 680 g de patata, 333 g de huevo, 135 g de cebolla
-Huevos;Huevos rotos con jamón;2;;1;4;Lleva 680 g de patata, 222 g de huevo, 100 g de jamón serrano
-Huevos;Huevos al plato con tomate y pimientos;2;;1;4;Un huevo o dos por persona. Lleva 222 g de huevo, 400 g de tomate triturado, 135 g de cebolla
+Huevos;Tortilla de patatas;4;sí;1;6;Lleva 680 g de patata, 333 g de huevo, 135 g de cebolla
+Huevos;Huevos rotos con jamón;2;sí;1;4;Lleva 680 g de patata, 222 g de huevo, 100 g de jamón serrano
+Huevos;Huevos al plato con tomate y pimientos;2;sí;1;4;Un huevo o dos por persona. Lleva 222 g de huevo, 400 g de tomate triturado, 135 g de cebolla
 Huevos;Revuelto de setas;2;texto;;;
 Huevos;Tortilla de calabacín;4;texto;;;
-Arroces;Arroz al horno;4;;2;;Lleva 300 g de arroz, 150 g de garbanzos, 340 g de patata
-Arroces;Arroz con costilla de cerdo;4;;2;;Lleva 420 g de costilla de cerdo, 300 g de arroz, 126 g de puerro
+Arroces;Arroz al horno;4;sí;2;;Lleva 300 g de arroz, 150 g de garbanzos, 340 g de patata
+Arroces;Arroz con costilla de cerdo;4;sí;2;;Lleva 420 g de costilla de cerdo, 300 g de arroz, 126 g de puerro
 Arroces;Pasteles de arroz, zanahorias y panceta;4;texto;;;
-Arroces;Croquetas de arroz con pollo y espinacas;4;;1;3;5 croquetas por plato, pero no dice cuántas salen
-Arroces;Arroz con lomo, panceta y jamón cocido;4;;2;;Lleva 300 g de arroz, 360 g de lomo adobado, 100 g de panceta
+Arroces;Croquetas de arroz con pollo y espinacas;4;sí;1;3;5 croquetas por plato, pero no dice cuántas salen
+Arroces;Arroz con lomo, panceta y jamón cocido;4;sí;2;;Lleva 300 g de arroz, 360 g de lomo adobado, 100 g de panceta
 Arroces;Ensalada de arroz al curry;4;texto;;;
 Arroces;Arroz cuatro delicias;4;texto;;;
 Arroces;Arroz con chorizo y jamón;4;texto;;;
-Arroces;Arroz con tortilla y panceta;4;;2;;Lleva 180 g de panceta gruesa, 250 g de arroz basmati, 222 g de huevo
-Arroces;Risotto con panceta y pollo;4;;2;;Lleva 300 g de arroz, 280 g de muslo de pollo, 100 g de panceta
+Arroces;Arroz con tortilla y panceta;4;sí;2;;Lleva 180 g de panceta gruesa, 250 g de arroz basmati, 222 g de huevo
+Arroces;Risotto con panceta y pollo;4;sí;2;;Lleva 300 g de arroz, 280 g de muslo de pollo, 100 g de panceta
 Arroces;Risotto de champiñones con solomillo de cerdo;4;texto;;;
-Arroces;Arroz familiar;4;;1;6;Lleva 612 g de pollo, 300 g de arroz, 100 g de chorizo
-Arroces;Paella valenciana;6;;1;4;Lleva 400 g de arroz, 408 g de pollo, 150 g de garrofón
-Arroces;Arroz negro con sepia;4;;2;;Lleva 400 g de arroz, 56 g de alioli, 400 g de sepia
-Arroces;Arroz con verduras de temporada;4;;2;;Lleva 350 g de arroz, 240 g de alcachofa, 276 g de berenjena
+Arroces;Arroz familiar;4;sí;1;6;Lleva 612 g de pollo, 300 g de arroz, 100 g de chorizo
+Arroces;Paella valenciana;6;sí;1;4;Lleva 400 g de arroz, 408 g de pollo, 150 g de garrofón
+Arroces;Arroz negro con sepia;4;sí;2;;Lleva 400 g de arroz, 56 g de alioli, 400 g de sepia
+Arroces;Arroz con verduras de temporada;4;sí;2;;Lleva 350 g de arroz, 240 g de alcachofa, 276 g de berenjena
 Arroces;Arroz a la cubana;4;texto;;;
 Pastas;Canelones a la boloñesa;4;texto;;;
 Pastas;Cintas con tomate y queso;4;texto;;;
 Pastas;Espirales con sofrito y anchoas;4;texto;;;
-Pastas;Lasaña de hortalizas con queso;6;;1;4;9 láminas en 3 capas: fuente mediana. Lleva 162 g de láminas de lasaña, 125 g de queso curado de oveja, 721 g de leche
+Pastas;Lasaña de hortalizas con queso;6;sí;1;4;9 láminas en 3 capas: fuente mediana. Lleva 162 g de láminas de lasaña, 125 g de queso curado de oveja, 721 g de leche
 Pastas;Fettuccini alfredo con salmón;4;texto;;;
-Pastas;Rigatoni con setas y pollo;4;;2;;Lleva 320 g de rigatoni, 60 g de queso rallado, 125 g de pechuga de pollo
-Pastas;Pastel de macarrones y pollo;6;;1;4;Lleva 250 g de macarrones, 200 g de nata líquida, 100 g de queso rallado
-Pastas;Fideos a la cazuela con costilla;4;;1;6;Lleva 400 g de fideos, 420 g de costilla de cerdo, 40 g de paté
-Pastas;Tallarines con panceta y queso;6;;1;4;Lleva 400 g de panceta, 400 g de tallarines, 100 g de queso curado de oveja
+Pastas;Rigatoni con setas y pollo;4;sí;2;;Lleva 320 g de rigatoni, 60 g de queso rallado, 125 g de pechuga de pollo
+Pastas;Pastel de macarrones y pollo;6;sí;1;4;Lleva 250 g de macarrones, 200 g de nata líquida, 100 g de queso rallado
+Pastas;Fideos a la cazuela con costilla;4;sí;1;6;Lleva 400 g de fideos, 420 g de costilla de cerdo, 40 g de paté
+Pastas;Tallarines con panceta y queso;6;sí;1;4;Lleva 400 g de panceta, 400 g de tallarines, 100 g de queso curado de oveja
 Pastas;Tagliatelle a la carbonara;4;texto;;;
 Pastas;Canelones de pescado y hortalizas;4;texto;;;
-Pastas;Tallarines con jamón y panceta;4;;2;;Lleva 300 g de tallarines, 100 g de panceta, 100 g de jamón serrano
-Pastas;Espaguetis con tomate y albahaca;4;;2;;Lleva 400 g de espaguetis, 60 g de queso parmesano, 500 g de tomate cherry
-Pastas;Macarrones con chorizo gratinados;6;;1;4;Lleva 400 g de macarrones, 200 g de carne picada, 150 g de chorizo
-Pastas;Fideuá;4;;2;;Lleva 400 g de fideos, 56 g de alioli, 225 g de calamar
+Pastas;Tallarines con jamón y panceta;4;sí;2;;Lleva 300 g de tallarines, 100 g de panceta, 100 g de jamón serrano
+Pastas;Espaguetis con tomate y albahaca;4;sí;2;;Lleva 400 g de espaguetis, 60 g de queso parmesano, 500 g de tomate cherry
+Pastas;Macarrones con chorizo gratinados;6;sí;1;4;Lleva 400 g de macarrones, 200 g de carne picada, 150 g de chorizo
+Pastas;Fideuá;4;sí;2;;Lleva 400 g de fideos, 56 g de alioli, 225 g de calamar
 Pastas;Espaguetis al pesto;2;texto;;;
-Carnes;Albóndigas con tomate y puré de patata;4;;1;6;Lleva 700 g de carne picada mixta, 700 g de sofrito de tomate y cebolla, 680 g de patata
-Carnes;Albóndigas en salsa de almendras;6;;1;4;Lleva 700 g de carne picada mixta, 150 g de almendra, 100 g de miga de pan
-Carnes;Aleta rellena de pimientos y tortilla;6;;2;4;24 coles, 4 por plato
-Carnes;Brochetas de pollo con salsa teriyaki;4;;2;;12 brochetas
+Carnes;Albóndigas con tomate y puré de patata;4;sí;1;6;Lleva 700 g de carne picada mixta, 700 g de sofrito de tomate y cebolla, 680 g de patata
+Carnes;Albóndigas en salsa de almendras;6;sí;1;4;Lleva 700 g de carne picada mixta, 150 g de almendra, 100 g de miga de pan
+Carnes;Aleta rellena de pimientos y tortilla;6;sí;2;4;24 coles, 4 por plato
+Carnes;Brochetas de pollo con salsa teriyaki;4;sí;2;;12 brochetas
 Carnes;Carrilleras de ternera con pastel de patata;4;texto;;;
-Carnes;Crepes de pavo, puerro y queso;4;;2;;2 crepes por plato
-Carnes;Guiso de pollo y costillas con patatas y tortilla de arroz;6;;1;4;Lleva 1190 g de patata, 280 g de costilla de cerdo, 238 g de pollo
-Carnes;Guiso de jarretes de cordero con arroz;4;;2;;4 jarretes, uno por plato
-Carnes;Moussaka de cordero;6;;1;4;Lleva 600 g de carne de cordero picada, 618 g de leche, 100 g de queso rallado
+Carnes;Crepes de pavo, puerro y queso;4;sí;2;;2 crepes por plato
+Carnes;Guiso de pollo y costillas con patatas y tortilla de arroz;6;sí;1;4;Lleva 1190 g de patata, 280 g de costilla de cerdo, 238 g de pollo
+Carnes;Guiso de jarretes de cordero con arroz;4;sí;2;;4 jarretes, uno por plato
+Carnes;Moussaka de cordero;6;sí;1;4;Lleva 600 g de carne de cordero picada, 618 g de leche, 100 g de queso rallado
 Carnes;Pavo en salsa con patatas fritas;4;texto;;;
 Carnes;Sarmale;6;texto;;;
 Carnes;Ternera guisada con setas;6;texto;;;
-Carnes;Lagarto con patatas hasselback;4;;2;;4 patatas, una por plato
-Carnes;Albóndigas de pollo con salsa de mango y curry;4;;1;6;Lleva 500 g de nata líquida, 750 g de pechuga de pollo, 100 g de harina
-Carnes;Pollo al ajillo;4;;2;;Lleva 816 g de pollo, 36 g de diente de ajo, 150 g de vino blanco
-Carnes;Solomillo de cerdo a la pimienta;4;;1;3;Lleva 600 g de solomillo de cerdo, 200 g de nata líquida, 48 g de brandy
-Carnes;Estofado de ternera con patatas;4;;2;;Lleva 800 g de ternera, 680 g de patata, 200 g de vino tinto
+Carnes;Lagarto con patatas hasselback;4;sí;2;;4 patatas, una por plato
+Carnes;Albóndigas de pollo con salsa de mango y curry;4;sí;1;6;Lleva 500 g de nata líquida, 750 g de pechuga de pollo, 100 g de harina
+Carnes;Pollo al ajillo;4;sí;2;;Lleva 816 g de pollo, 36 g de diente de ajo, 150 g de vino blanco
+Carnes;Solomillo de cerdo a la pimienta;4;sí;1;3;Lleva 600 g de solomillo de cerdo, 200 g de nata líquida, 48 g de brandy
+Carnes;Estofado de ternera con patatas;4;sí;2;;Lleva 800 g de ternera, 680 g de patata, 200 g de vino tinto
 Carnes;Pollo al chilindrón;4;texto;;;
 Carnes;Conejo al ajillo;2;texto;;;
-Pescados;Bacalao a la riojana con guindillas fritas;4;;2;;Lomos cortados en dos, un trozo por plato
-Pescados;Bacalao gratinado con mayonesa de ajo fresco;4;;1;6;"4 rebanadas, una por plato; muchas kcal por los 250 ml de aceite de la mayonesa"
-Pescados;Brocheta de salmón con salsa de yogur;4;;2;;4 brochetas, una por ración
+Pescados;Bacalao a la riojana con guindillas fritas;4;sí;2;;Lomos cortados en dos, un trozo por plato
+Pescados;Bacalao gratinado con mayonesa de ajo fresco;4;sí;1;6;"4 rebanadas, una por plato; muchas kcal por los 250 ml de aceite de la mayonesa"
+Pescados;Brocheta de salmón con salsa de yogur;4;sí;2;;4 brochetas, una por ración
 Pescados;Bacalao fresco con cuscús;4;texto;;;
-Pescados;Hamburguesa de salmón;4;;2;;4 hamburguesas
+Pescados;Hamburguesa de salmón;4;sí;2;;4 hamburguesas
 Pescados;Gulas al ajillo con huevo flor;4;texto;;;
-Pescados;Salmonete en costra de hojaldre con espárragos;4;;1;6;"8 salmonetes, 2 por plato; muchas kcal por el hojaldre"
+Pescados;Salmonete en costra de hojaldre con espárragos;4;sí;1;6;"8 salmonetes, 2 por plato; muchas kcal por el hojaldre"
 Pescados;Merluza a la sidra con patatas;4;texto;;;
-Pescados;Rape al vapor con crema de calabaza;4;;2;;8 medallones, 2 por plato
+Pescados;Rape al vapor con crema de calabaza;4;sí;2;;8 medallones, 2 por plato
 Pescados;Salmón al limón con borraja;4;texto;;;
 Pescados;Salmón cajún al horno;4;texto;;;
-Pescados;Bacalao a la tranca;4;;2;;Un lomo de bacalao por plato
-Pescados;Atún con puré de patata y cebolla;4;;2;;12 pimientos, 3 por plato
+Pescados;Bacalao a la tranca;4;sí;2;;Un lomo de bacalao por plato
+Pescados;Atún con puré de patata y cebolla;4;sí;2;;12 pimientos, 3 por plato
 Pescados;Brocheta de bonito con salsa teriyaki y guindillas;4;texto;;;
-Pescados;Calamares a la romana;4;;2;;Lleva 170 g de harina, 525 g de calamar, 111 g de huevo
-Pescados;Merluza en salsa verde;4;;2;;Lleva 800 g de merluza, 62 g de almejas, 250 g de caldo de pescado
-Pescados;Lubina al horno con patatas panaderas;2;;1;4;Una lubina por persona o media. Lleva 680 g de patata, 500 g de lubina, 135 g de cebolla
-Pescados;Mejillones a la marinera;4;;1;2;Ración principal (2) o de aperitivo (4). Lleva 450 g de mejillones, 200 g de tomate triturado, 135 g de cebolla
+Pescados;Calamares a la romana;4;sí;2;;Lleva 170 g de harina, 525 g de calamar, 111 g de huevo
+Pescados;Merluza en salsa verde;4;sí;2;;Lleva 800 g de merluza, 62 g de almejas, 250 g de caldo de pescado
+Pescados;Lubina al horno con patatas panaderas;2;sí;1;4;Una lubina por persona o media. Lleva 680 g de patata, 500 g de lubina, 135 g de cebolla
+Pescados;Mejillones a la marinera;4;sí;1;2;Ración principal (2) o de aperitivo (4). Lleva 450 g de mejillones, 200 g de tomate triturado, 135 g de cebolla
 Pescados;Marmitako de bonito;3;texto;;;
 Pescados;Bacalao al pil pil;2;texto;;;
 Pescados;Dorada a la sal;2;texto;;;
 Pescados;Atún encebollado;2;texto;;;
 Pescados;Pulpo a la gallega;4;texto;;;
-Postres;Flan de chocolate con nata;6;;2;4;Lleva 150 g de nata para montar, 100 g de azúcar, 222 g de huevo
-Postres;Tarta de galletas y chocolate con macadamia;8;;2;10;Lleva 340 g de chocolate de cobertura, 210 g de galletas rectangulares, 200 g de queso crema
-Postres;Palmeritas de chocolate;8;;2;6;Lleva 230 g de lámina de hojaldre, 125 g de chocolate negro de cobertura, 125 g de chocolate blanco de cobertura
+Postres;Flan de chocolate con nata;6;sí;2;4;Lleva 150 g de nata para montar, 100 g de azúcar, 222 g de huevo
+Postres;Tarta de galletas y chocolate con macadamia;8;sí;2;10;Lleva 340 g de chocolate de cobertura, 210 g de galletas rectangulares, 200 g de queso crema
+Postres;Palmeritas de chocolate;8;sí;2;6;Lleva 230 g de lámina de hojaldre, 125 g de chocolate negro de cobertura, 125 g de chocolate blanco de cobertura
 Postres;Mousse de fresa;4;texto;;;
-Postres;Peras al vino con yogur;4;;2;;4 peras, una por plato
-Postres;Tarta de arándanos;10;;2;8;Lleva 430 g de harina, 180 g de mantequilla, 200 g de azúcar
-Postres;Tarta de cerezas;10;;2;12;Lleva 450 g de harina, 180 g de mantequilla, 300 g de azúcar
-Postres;Tarta de chocolate del diablo;12;;2;10;Lleva 205 g de mantequilla, 265 g de azúcar glas, 234 g de azúcar
+Postres;Peras al vino con yogur;4;sí;2;;4 peras, una por plato
+Postres;Tarta de arándanos;10;sí;2;8;Lleva 430 g de harina, 180 g de mantequilla, 200 g de azúcar
+Postres;Tarta de cerezas;10;sí;2;12;Lleva 450 g de harina, 180 g de mantequilla, 300 g de azúcar
+Postres;Tarta de chocolate del diablo;12;sí;2;10;Lleva 205 g de mantequilla, 265 g de azúcar glas, 234 g de azúcar
 Postres;Cuajada con salsa de fresa;4;texto;;;
-Postres;Tarta de manzana clásica;8;;2;6;Lleva 275 g de harina, 125 g de mantequilla, 634 g de manzana
-Postres;Torrija caramelizada con helado;4;;2;;4 medias rebanadas, una por plato
+Postres;Tarta de manzana clásica;8;sí;2;6;Lleva 275 g de harina, 125 g de mantequilla, 634 g de manzana
+Postres;Torrija caramelizada con helado;4;sí;2;;4 medias rebanadas, una por plato
 Postres;Pastelitos de queso con mermelada;4;texto;;;
-Postres;Tortilla de chocolate con chantillí;4;;2;;2 tortillas, media por plato
-Postres;Sándwich helado;4;;1;8;"La receta pone 2 sándwiches por plato (salen 8); con 8 raciones sería uno"
-Postres;Arroz con leche;6;;2;4;Lleva 1030 g de leche, 150 g de arroz, 120 g de azúcar
-Postres;Natillas caseras;6;;2;4;Lleva 1030 g de leche, 150 g de azúcar, 108 g de yema de huevo
-Postres;Bizcocho de yogur;10;;2;8;Lleva 250 g de azúcar, 250 g de harina, 166 g de huevo
+Postres;Tortilla de chocolate con chantillí;4;sí;2;;2 tortillas, media por plato
+Postres;Sándwich helado;4;sí;1;8;"La receta pone 2 sándwiches por plato (salen 8); con 8 raciones sería uno"
+Postres;Arroz con leche;6;sí;2;4;Lleva 1030 g de leche, 150 g de arroz, 120 g de azúcar
+Postres;Natillas caseras;6;sí;2;4;Lleva 1030 g de leche, 150 g de azúcar, 108 g de yema de huevo
+Postres;Bizcocho de yogur;10;sí;2;8;Lleva 250 g de azúcar, 250 g de harina, 166 g de huevo
 Postres;Tarta de Santiago;8;texto;;;
 Postres;Crema catalana;6;texto;;;
 Postres;Manzanas asadas;2;texto;;;
-Panes;Focaccia;6;;2;8;Lleva 275 g de harina, 35 g de mantequilla, 129 g de leche
-Panes;Pan de chocolate;12;;2;10;Lleva 500 g de harina, 60 g de gotas de chocolate, 125 g de masa madre
-Panes;Coca de trampó con atún;6;;2;8;Lleva 375 g de harina, 60 g de manteca de cerdo, 150 g de atún en lata
-Panes;Tartaletas de avena rellenas de pisto y lomo;4;;2;;4 tartaletas
-Panes;Quiche de panceta y queso;6;;1;8;Lleva 200 g de panceta, 200 g de harina, 100 g de mantequilla
-Panes;Bollos de pan integral;10;;1;5;"5 bollos; medio bollo por ración"
-Panes;Pan casero;10;;2;8;Pan: unos 75 g por ración. Lleva 500 g de harina de fuerza, 10 g de levadura fresca
-Panes;Panecillos de queso;6;;2;4;Lleva 250 g de almidón de tapioca, 120 g de queso rallado, 55 g de huevo
-Panes;Pan de molde;10;;2;8;Pan: una o dos rebanadas por ración. Lleva 300 g de harina de fuerza, 50 g de mantequilla, 175 g de leche
-Panes;Pan naan;6;;2;;6 panes, uno por ración
+Panes;Focaccia;6;sí;2;8;Lleva 275 g de harina, 35 g de mantequilla, 129 g de leche
+Panes;Pan de chocolate;12;sí;2;10;Lleva 500 g de harina, 60 g de gotas de chocolate, 125 g de masa madre
+Panes;Coca de trampó con atún;6;sí;2;8;Lleva 375 g de harina, 60 g de manteca de cerdo, 150 g de atún en lata
+Panes;Tartaletas de avena rellenas de pisto y lomo;4;sí;2;;4 tartaletas
+Panes;Quiche de panceta y queso;6;sí;1;8;Lleva 200 g de panceta, 200 g de harina, 100 g de mantequilla
+Panes;Bollos de pan integral;10;sí;1;5;"5 bollos; medio bollo por ración"
+Panes;Pan casero;10;sí;2;8;Pan: unos 75 g por ración. Lleva 500 g de harina de fuerza, 10 g de levadura fresca
+Panes;Panecillos de queso;6;sí;2;4;Lleva 250 g de almidón de tapioca, 120 g de queso rallado, 55 g de huevo
+Panes;Pan de molde;10;sí;2;8;Pan: una o dos rebanadas por ración. Lleva 300 g de harina de fuerza, 50 g de mantequilla, 175 g de leche
+Panes;Pan naan;6;sí;2;;6 panes, uno por ración

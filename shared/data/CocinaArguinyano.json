@@ -44,7 +44,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 393,
+                "proteinas": 6.2,
+                "grasas": 30.0,
+                "hidratos": 24.5
+            }
         },
         {
             "nombre": "Sopa de cocido con tapioca",
@@ -110,7 +117,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 451,
+                "proteinas": 27.4,
+                "grasas": 19.0,
+                "hidratos": 37.6
+            }
         },
         {
             "nombre": "Sopa de udon con pollo",
@@ -211,7 +225,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 335,
+                "proteinas": 14.1,
+                "grasas": 13.5,
+                "hidratos": 35.2
+            }
         },
         {
             "nombre": "Gazpacho andaluz",
@@ -262,7 +283,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 258,
+                "proteinas": 2.7,
+                "grasas": 23.6,
+                "hidratos": 8.1
+            }
         },
         {
             "nombre": "Sopa de ajo castellana",
@@ -318,7 +346,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 332,
+                "proteinas": 15.7,
+                "grasas": 19.7,
+                "hidratos": 22.1
+            }
         },
         {
             "nombre": "Ajoblanco",
@@ -370,7 +405,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/ajoblanco-casero"
+            "fuente": "https://bonviveur.com/es/recetas/ajoblanco-casero",
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 414,
+                "proteinas": 9.5,
+                "grasas": 30.7,
+                "hidratos": 24.6
+            }
         },
         {
             "nombre": "Sopa minestrone",
@@ -467,7 +509,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/sopa-minestrone-casera"
+            "fuente": "https://bonviveur.com/es/recetas/sopa-minestrone-casera",
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 297,
+                "proteinas": 11.4,
+                "grasas": 9.3,
+                "hidratos": 37.4
+            }
         }
     ],
     "Cremas": [
@@ -540,7 +589,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 387,
+                "proteinas": 12.4,
+                "grasas": 24.4,
+                "hidratos": 29.4
+            }
         },
         {
             "nombre": "Sopa fría de zanahoria",
@@ -606,7 +662,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 252,
+                "proteinas": 9.1,
+                "grasas": 14.0,
+                "hidratos": 18.4
+            }
         },
         {
             "nombre": "Crema de calabaza y zanahoria",
@@ -667,7 +730,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 327,
+                "proteinas": 6.7,
+                "grasas": 19.3,
+                "hidratos": 30.1
+            }
         },
         {
             "nombre": "Vichyssoise",
@@ -718,7 +788,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 322,
+                "proteinas": 5.6,
+                "grasas": 18.3,
+                "hidratos": 32.3
+            }
         },
         {
             "nombre": "Crema de champiñones",
@@ -779,7 +856,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 197,
+                "proteinas": 6.5,
+                "grasas": 12.1,
+                "hidratos": 15.7
+            }
         },
         {
             "nombre": "Crema de guisantes",
@@ -826,7 +910,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/crema-de-guisantes"
+            "fuente": "https://bonviveur.com/es/recetas/crema-de-guisantes",
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 223,
+                "proteinas": 7.4,
+                "grasas": 9.9,
+                "hidratos": 20.9
+            }
         }
     ],
     "Verduras": [
@@ -904,7 +995,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 497,
+                "proteinas": 6.8,
+                "grasas": 31.2,
+                "hidratos": 42.2
+            }
         },
         {
             "nombre": "Berenjenas rellenas con bechamel de queso azul",
@@ -985,7 +1083,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 459,
+                "proteinas": 28.6,
+                "grasas": 28.9,
+                "hidratos": 17.2
+            }
         },
         {
             "nombre": "Pastel de patatas, jamón cocido y panceta",
@@ -1056,7 +1161,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 412,
+                "proteinas": 16.2,
+                "grasas": 27.0,
+                "hidratos": 23.0
+            }
         },
         {
             "nombre": "Pastel de calabacín al horno",
@@ -1127,7 +1239,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 457,
+                "proteinas": 14.4,
+                "grasas": 36.0,
+                "hidratos": 18.0
+            }
         },
         {
             "nombre": "Pisto con huevo frito",
@@ -1188,7 +1307,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 397,
+                "proteinas": 11.1,
+                "grasas": 30.3,
+                "hidratos": 17.8
+            }
         },
         {
             "nombre": "Escalivada",
@@ -1229,7 +1355,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 276,
+                "proteinas": 3.4,
+                "grasas": 21.3,
+                "hidratos": 14.2
+            }
         },
         {
             "nombre": "Judías verdes rehogadas con jamón",
@@ -1275,7 +1408,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 282,
+                "proteinas": 11.3,
+                "grasas": 16.2,
+                "hidratos": 19.9
+            }
         },
         {
             "nombre": "Espinacas con pasas y piñones",
@@ -1312,7 +1452,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/espinacas-con-pasas-y-pinones"
+            "fuente": "https://bonviveur.com/es/recetas/espinacas-con-pasas-y-pinones",
+            "raciones": 2,
+            "nutricion": {
+                "kcal": 400,
+                "proteinas": 10.1,
+                "grasas": 22.5,
+                "hidratos": 43.2
+            }
         },
         {
             "nombre": "Champiñones al ajillo",
@@ -1359,7 +1506,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/champinones-ajillo"
+            "fuente": "https://bonviveur.com/es/recetas/champinones-ajillo",
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 133,
+                "proteinas": 7.8,
+                "grasas": 7.6,
+                "hidratos": 8.3
+            }
         },
         {
             "nombre": "Ratatouille",
@@ -1436,7 +1590,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/ratatouille-casero"
+            "fuente": "https://bonviveur.com/es/recetas/ratatouille-casero",
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 287,
+                "proteinas": 5.9,
+                "grasas": 18.4,
+                "hidratos": 20.9
+            }
         },
         {
             "nombre": "Piperrada",
@@ -1493,7 +1654,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/piperrada"
+            "fuente": "https://bonviveur.com/es/recetas/piperrada",
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 116,
+                "proteinas": 2.3,
+                "grasas": 7.3,
+                "hidratos": 9.1
+            }
         },
         {
             "nombre": "Patatas a la importancia",
@@ -1560,7 +1728,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/patatas-importancia"
+            "fuente": "https://bonviveur.com/es/recetas/patatas-importancia",
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 478,
+                "proteinas": 10.2,
+                "grasas": 25.1,
+                "hidratos": 48.6
+            }
         }
     ],
     "Legumbres": [
@@ -1613,7 +1788,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 877,
+                "proteinas": 40.7,
+                "grasas": 48.6,
+                "hidratos": 55.0
+            }
         },
         {
             "nombre": "Chícaros con codillo",
@@ -1704,7 +1886,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 719,
+                "proteinas": 39.1,
+                "grasas": 36.5,
+                "hidratos": 43.1
+            }
         },
         {
             "nombre": "Lentejas con chorizo y panceta",
@@ -1765,7 +1954,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 713,
+                "proteinas": 27.5,
+                "grasas": 42.3,
+                "hidratos": 48.2
+            }
         },
         {
             "nombre": "Alubias con panceta asada",
@@ -1826,7 +2022,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 845,
+                "proteinas": 28.4,
+                "grasas": 54.5,
+                "hidratos": 48.2
+            }
         },
         {
             "nombre": "Alubias con chorizo y arroz integral",
@@ -1877,7 +2080,14 @@
                     "cantidad": "0.5",
                     "unidad": "cuch"
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 640,
+                "proteinas": 24.8,
+                "grasas": 20.6,
+                "hidratos": 76.4
+            }
         },
         {
             "nombre": "Garbanzos con panceta ibérica",
@@ -1928,7 +2138,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 789,
+                "proteinas": 22.0,
+                "grasas": 55.0,
+                "hidratos": 43.8
+            }
         },
         {
             "nombre": "Lentejas con zanahorias y cúrcuma",
@@ -1994,7 +2211,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 491,
+                "proteinas": 26.3,
+                "grasas": 9.9,
+                "hidratos": 64.3
+            }
         },
         {
             "nombre": "Falafel con salsa de yogur",
@@ -2085,7 +2309,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 677,
+                "proteinas": 24.2,
+                "grasas": 36.5,
+                "hidratos": 53.6
+            }
         },
         {
             "nombre": "Guiso del maestro",
@@ -2151,7 +2382,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 506,
+                "proteinas": 25.2,
+                "grasas": 13.7,
+                "hidratos": 62.4
+            }
         },
         {
             "nombre": "Lentejas estofadas con verduras",
@@ -2222,7 +2460,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 449,
+                "proteinas": 21.4,
+                "grasas": 11.7,
+                "hidratos": 56.7
+            }
         },
         {
             "nombre": "Garbanzos con espinacas",
@@ -2278,7 +2523,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 477,
+                "proteinas": 17.9,
+                "grasas": 23.3,
+                "hidratos": 38.2
+            }
         },
         {
             "nombre": "Fabada asturiana",
@@ -2324,7 +2576,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 721,
+                "proteinas": 37.5,
+                "grasas": 40.7,
+                "hidratos": 39.1
+            }
         },
         {
             "nombre": "Hummus",
@@ -2381,7 +2640,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/hummus"
+            "fuente": "https://bonviveur.com/es/recetas/hummus",
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 285,
+                "proteinas": 7.7,
+                "grasas": 18.5,
+                "hidratos": 17.1
+            }
         },
         {
             "nombre": "Curry de garbanzos",
@@ -2463,7 +2729,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/curry-de-garbanzos"
+            "fuente": "https://bonviveur.com/es/recetas/curry-de-garbanzos",
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 417,
+                "proteinas": 9.7,
+                "grasas": 30.6,
+                "hidratos": 23.7
+            }
         },
         {
             "nombre": "Chili sin carne",
@@ -2545,7 +2818,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/chili-sin-carne"
+            "fuente": "https://bonviveur.com/es/recetas/chili-sin-carne",
+            "raciones": 2,
+            "nutricion": {
+                "kcal": 346,
+                "proteinas": 13.4,
+                "grasas": 12.2,
+                "hidratos": 39.5
+            }
         },
         {
             "nombre": "Ensalada de lentejas",
@@ -2617,7 +2897,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/ensalada-de-lentejas-casera"
+            "fuente": "https://bonviveur.com/es/recetas/ensalada-de-lentejas-casera",
+            "raciones": 2,
+            "nutricion": {
+                "kcal": 569,
+                "proteinas": 20.9,
+                "grasas": 35.4,
+                "hidratos": 34.3
+            }
         }
     ],
     "Huevos": [
@@ -2700,7 +2987,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 754,
+                "proteinas": 33.9,
+                "grasas": 57.9,
+                "hidratos": 21.8
+            }
         },
         {
             "nombre": "Huevos napoleón",
@@ -2756,7 +3050,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 624,
+                "proteinas": 32.5,
+                "grasas": 36.4,
+                "hidratos": 38.7
+            }
         },
         {
             "nombre": "Rollitos de tortilla, queso y panceta",
@@ -2812,7 +3113,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 690,
+                "proteinas": 33.5,
+                "grasas": 57.6,
+                "hidratos": 7.4
+            }
         },
         {
             "nombre": "Huevos teresita",
@@ -2878,7 +3186,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 538,
+                "proteinas": 26.3,
+                "grasas": 37.8,
+                "hidratos": 20.7
+            }
         },
         {
             "nombre": "Tortilla de patatas",
@@ -2914,7 +3229,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 395,
+                "proteinas": 14.2,
+                "grasas": 23.1,
+                "hidratos": 29.3
+            }
         },
         {
             "nombre": "Huevos rotos con jamón",
@@ -2950,7 +3272,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 2,
+            "nutricion": {
+                "kcal": 843,
+                "proteinas": 34.7,
+                "grasas": 51.8,
+                "hidratos": 53.3
+            }
         },
         {
             "nombre": "Huevos al plato con tomate y pimientos",
@@ -3011,7 +3340,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 2,
+            "nutricion": {
+                "kcal": 461,
+                "proteinas": 19.1,
+                "grasas": 32.1,
+                "hidratos": 21.1
+            }
         },
         {
             "nombre": "Revuelto de setas",
@@ -3058,7 +3394,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/revuelto-de-setas"
+            "fuente": "https://bonviveur.com/es/recetas/revuelto-de-setas",
+            "raciones": 2,
+            "nutricion": {
+                "kcal": 217,
+                "proteinas": 13.0,
+                "grasas": 16.3,
+                "hidratos": 3.9
+            }
         },
         {
             "nombre": "Tortilla de calabacín",
@@ -3100,7 +3443,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/tortilla-de-calabacin"
+            "fuente": "https://bonviveur.com/es/recetas/tortilla-de-calabacin",
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 190,
+                "proteinas": 10.6,
+                "grasas": 13.9,
+                "hidratos": 4.6
+            }
         }
     ],
     "Arroces": [
@@ -3168,7 +3518,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 614,
+                "proteinas": 16.4,
+                "grasas": 13.6,
+                "hidratos": 99.7
+            }
         },
         {
             "nombre": "Arroz con costilla de cerdo",
@@ -3234,7 +3591,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 706,
+                "proteinas": 22.3,
+                "grasas": 37.1,
+                "hidratos": 67.2
+            }
         },
         {
             "nombre": "Pasteles de arroz, zanahorias y panceta",
@@ -3295,7 +3659,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 587,
+                "proteinas": 12.7,
+                "grasas": 34.4,
+                "hidratos": 52.3
+            }
         },
         {
             "nombre": "Croquetas de arroz con pollo y espinacas",
@@ -3361,7 +3732,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 694,
+                "proteinas": 15.6,
+                "grasas": 35.8,
+                "hidratos": 75.4
+            }
         },
         {
             "nombre": "Arroz con lomo, panceta y jamón cocido",
@@ -3432,7 +3810,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 751,
+                "proteinas": 34.6,
+                "grasas": 36.9,
+                "hidratos": 65.1
+            }
         },
         {
             "nombre": "Ensalada de arroz al curry",
@@ -3508,7 +3893,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 611,
+                "proteinas": 15.2,
+                "grasas": 33.9,
+                "hidratos": 59.2
+            }
         },
         {
             "nombre": "Arroz cuatro delicias",
@@ -3564,7 +3956,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 484,
+                "proteinas": 29.9,
+                "grasas": 10.2,
+                "hidratos": 63.8
+            }
         },
         {
             "nombre": "Arroz con chorizo y jamón",
@@ -3615,7 +4014,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 542,
+                "proteinas": 19.2,
+                "grasas": 23.0,
+                "hidratos": 61.9
+            }
         },
         {
             "nombre": "Arroz con tortilla y panceta",
@@ -3676,7 +4082,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 738,
+                "proteinas": 16.9,
+                "grasas": 49.2,
+                "hidratos": 53.6
+            }
         },
         {
             "nombre": "Risotto con panceta y pollo",
@@ -3747,7 +4160,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 757,
+                "proteinas": 24.7,
+                "grasas": 43.5,
+                "hidratos": 63.5
+            }
         },
         {
             "nombre": "Risotto de champiñones con solomillo de cerdo",
@@ -3818,7 +4238,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 662,
+                "proteinas": 31.9,
+                "grasas": 25.7,
+                "hidratos": 71.1
+            }
         },
         {
             "nombre": "Arroz familiar",
@@ -3889,7 +4316,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 788,
+                "proteinas": 37.7,
+                "grasas": 40.3,
+                "hidratos": 64.5
+            }
         },
         {
             "nombre": "Paella valenciana",
@@ -3960,7 +4394,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 691,
+                "proteinas": 33.7,
+                "grasas": 29.1,
+                "hidratos": 65.9
+            }
         },
         {
             "nombre": "Arroz negro con sepia",
@@ -4026,7 +4467,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 758,
+                "proteinas": 30.7,
+                "grasas": 31.4,
+                "hidratos": 84.8
+            }
         },
         {
             "nombre": "Arroz con verduras de temporada",
@@ -4107,7 +4555,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 578,
+                "proteinas": 12.2,
+                "grasas": 18.6,
+                "hidratos": 84.9
+            }
         },
         {
             "nombre": "Arroz a la cubana",
@@ -4174,7 +4629,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/arroz-cubana"
+            "fuente": "https://bonviveur.com/es/recetas/arroz-cubana",
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 765,
+                "proteinas": 18.1,
+                "grasas": 22.8,
+                "hidratos": 118.3
+            }
         }
     ],
     "Pastas": [
@@ -4287,7 +4749,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 926,
+                "proteinas": 36.5,
+                "grasas": 57.4,
+                "hidratos": 59.5
+            }
         },
         {
             "nombre": "Cintas con tomate y queso",
@@ -4343,7 +4812,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 476,
+                "proteinas": 18.8,
+                "grasas": 16.4,
+                "hidratos": 58.7
+            }
         },
         {
             "nombre": "Espirales con sofrito y anchoas",
@@ -4404,7 +4880,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 687,
+                "proteinas": 20.8,
+                "grasas": 26.8,
+                "hidratos": 85.5
+            }
         },
         {
             "nombre": "Lasaña de hortalizas con queso",
@@ -4510,7 +4993,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 524,
+                "proteinas": 18.0,
+                "grasas": 31.3,
+                "hidratos": 40.3
+            }
         },
         {
             "nombre": "Fettuccini alfredo con salmón",
@@ -4571,7 +5061,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 1174,
+                "proteinas": 54.7,
+                "grasas": 70.1,
+                "hidratos": 75.5
+            }
         },
         {
             "nombre": "Rigatoni con setas y pollo",
@@ -4642,7 +5139,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 623,
+                "proteinas": 24.9,
+                "grasas": 27.0,
+                "hidratos": 65.0
+            }
         },
         {
             "nombre": "Pastel de macarrones y pollo",
@@ -4723,7 +5227,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 532,
+                "proteinas": 25.0,
+                "grasas": 30.4,
+                "hidratos": 37.0
+            }
         },
         {
             "nombre": "Fideos a la cazuela con costilla",
@@ -4789,7 +5300,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 866,
+                "proteinas": 32.6,
+                "grasas": 43.0,
+                "hidratos": 80.5
+            }
         },
         {
             "nombre": "Tallarines con panceta y queso",
@@ -4855,7 +5373,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 861,
+                "proteinas": 23.9,
+                "grasas": 57.2,
+                "hidratos": 57.3
+            }
         },
         {
             "nombre": "Tagliatelle a la carbonara",
@@ -4916,7 +5441,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 830,
+                "proteinas": 25.0,
+                "grasas": 46.1,
+                "hidratos": 73.9
+            }
         },
         {
             "nombre": "Canelones de pescado y hortalizas",
@@ -4987,7 +5519,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 668,
+                "proteinas": 34.4,
+                "grasas": 36.1,
+                "hidratos": 47.6
+            }
         },
         {
             "nombre": "Tallarines con jamón y panceta",
@@ -5038,7 +5577,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 551,
+                "proteinas": 19.1,
+                "grasas": 26.8,
+                "hidratos": 54.3
+            }
         },
         {
             "nombre": "Espaguetis con tomate y albahaca",
@@ -5084,7 +5630,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 576,
+                "proteinas": 19.6,
+                "grasas": 19.2,
+                "hidratos": 75.9
+            }
         },
         {
             "nombre": "Macarrones con chorizo gratinados",
@@ -5140,7 +5693,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 554,
+                "proteinas": 22.6,
+                "grasas": 25.7,
+                "hidratos": 54.2
+            }
         },
         {
             "nombre": "Fideuá",
@@ -5206,7 +5766,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 753,
+                "proteinas": 36.4,
+                "grasas": 32.2,
+                "hidratos": 74.8
+            }
         },
         {
             "nombre": "Espaguetis al pesto",
@@ -5253,7 +5820,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/espaguetis-al-pesto"
+            "fuente": "https://bonviveur.com/es/recetas/espaguetis-al-pesto",
+            "raciones": 2,
+            "nutricion": {
+                "kcal": 738,
+                "proteinas": 16.7,
+                "grasas": 47.4,
+                "hidratos": 59.3
+            }
         }
     ],
     "Carnes": [
@@ -5331,7 +5905,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 947,
+                "proteinas": 39.6,
+                "grasas": 61.2,
+                "hidratos": 51.3
+            }
         },
         {
             "nombre": "Albóndigas en salsa de almendras",
@@ -5447,7 +6028,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 791,
+                "proteinas": 30.3,
+                "grasas": 62.8,
+                "hidratos": 22.9
+            }
         },
         {
             "nombre": "Aleta rellena de pimientos y tortilla",
@@ -5518,7 +6106,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 526,
+                "proteinas": 49.1,
+                "grasas": 29.9,
+                "hidratos": 9.0
+            }
         },
         {
             "nombre": "Brochetas de pollo con salsa teriyaki",
@@ -5619,7 +6214,14 @@
                     "cantidad": "2.0",
                     "unidad": "uds"
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 495,
+                "proteinas": 47.4,
+                "grasas": 15.7,
+                "hidratos": 32.9
+            }
         },
         {
             "nombre": "Carrilleras de ternera con pastel de patata",
@@ -5715,7 +6317,14 @@
                     "cantidad": "100.0",
                     "unidad": "g"
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 832,
+                "proteinas": 54.3,
+                "grasas": 46.9,
+                "hidratos": 35.3
+            }
         },
         {
             "nombre": "Crepes de pavo, puerro y queso",
@@ -5796,7 +6405,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 545,
+                "proteinas": 34.6,
+                "grasas": 29.7,
+                "hidratos": 31.0
+            }
         },
         {
             "nombre": "Guiso de pollo y costillas con patatas y tortilla de arroz",
@@ -5897,7 +6513,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 528,
+                "proteinas": 22.1,
+                "grasas": 29.8,
+                "hidratos": 37.7
+            }
         },
         {
             "nombre": "Guiso de jarretes de cordero con arroz",
@@ -5978,7 +6601,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 1108,
+                "proteinas": 54.1,
+                "grasas": 73.4,
+                "hidratos": 50.6
+            }
         },
         {
             "nombre": "Moussaka de cordero",
@@ -6079,7 +6709,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 795,
+                "proteinas": 27.1,
+                "grasas": 63.6,
+                "hidratos": 25.1
+            }
         },
         {
             "nombre": "Pavo en salsa con patatas fritas",
@@ -6155,7 +6792,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 606,
+                "proteinas": 50.5,
+                "grasas": 33.3,
+                "hidratos": 19.3
+            }
         },
         {
             "nombre": "Sarmale",
@@ -6226,7 +6870,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 732,
+                "proteinas": 34.5,
+                "grasas": 39.9,
+                "hidratos": 52.2
+            }
         },
         {
             "nombre": "Ternera guisada con setas",
@@ -6317,7 +6968,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 619,
+                "proteinas": 58.3,
+                "grasas": 33.2,
+                "hidratos": 19.7
+            }
         },
         {
             "nombre": "Lagarto con patatas hasselback",
@@ -6398,7 +7056,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 781,
+                "proteinas": 39.2,
+                "grasas": 49.8,
+                "hidratos": 36.8
+            }
         },
         {
             "nombre": "Albóndigas de pollo con salsa de mango y curry",
@@ -6484,7 +7149,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 925,
+                "proteinas": 54.7,
+                "grasas": 58.3,
+                "hidratos": 42.6
+            }
         },
         {
             "nombre": "Pollo al ajillo",
@@ -6535,7 +7207,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 617,
+                "proteinas": 38.6,
+                "grasas": 48.0,
+                "hidratos": 3.8
+            }
         },
         {
             "nombre": "Solomillo de cerdo a la pimienta",
@@ -6581,7 +7260,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 352,
+                "proteinas": 32.6,
+                "grasas": 21.7,
+                "hidratos": 2.8
+            }
         },
         {
             "nombre": "Estofado de ternera con patatas",
@@ -6657,7 +7343,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 582,
+                "proteinas": 50.4,
+                "grasas": 23.5,
+                "hidratos": 35.2
+            }
         },
         {
             "nombre": "Pollo al chilindrón",
@@ -6729,7 +7422,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/pollo-chilindron"
+            "fuente": "https://bonviveur.com/es/recetas/pollo-chilindron",
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 551,
+                "proteinas": 37.2,
+                "grasas": 38.6,
+                "hidratos": 9.1
+            }
         },
         {
             "nombre": "Conejo al ajillo",
@@ -6776,7 +7476,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/conejo-ajillo"
+            "fuente": "https://bonviveur.com/es/recetas/conejo-ajillo",
+            "raciones": 2,
+            "nutricion": {
+                "kcal": 637,
+                "proteinas": 60.6,
+                "grasas": 36.4,
+                "hidratos": 7.1
+            }
         }
     ],
     "Pescados": [
@@ -6834,7 +7541,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 417,
+                "proteinas": 39.6,
+                "grasas": 19.9,
+                "hidratos": 16.4
+            }
         },
         {
             "nombre": "Bacalao gratinado con mayonesa de ajo fresco",
@@ -6900,7 +7614,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 1003,
+                "proteinas": 47.2,
+                "grasas": 62.7,
+                "hidratos": 59.4
+            }
         },
         {
             "nombre": "Brocheta de salmón con salsa de yogur",
@@ -6986,7 +7707,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 543,
+                "proteinas": 42.5,
+                "grasas": 38.5,
+                "hidratos": 3.8
+            }
         },
         {
             "nombre": "Bacalao fresco con cuscús",
@@ -7042,7 +7770,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 404,
+                "proteinas": 40.0,
+                "grasas": 14.3,
+                "hidratos": 24.1
+            }
         },
         {
             "nombre": "Hamburguesa de salmón",
@@ -7118,7 +7853,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 700,
+                "proteinas": 29.9,
+                "grasas": 47.9,
+                "hidratos": 33.8
+            }
         },
         {
             "nombre": "Gulas al ajillo con huevo flor",
@@ -7164,7 +7906,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 306,
+                "proteinas": 22.4,
+                "grasas": 20.0,
+                "hidratos": 8.3
+            }
         },
         {
             "nombre": "Salmonete en costra de hojaldre con espárragos",
@@ -7250,7 +7999,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 1015,
+                "proteinas": 36.0,
+                "grasas": 68.3,
+                "hidratos": 58.4
+            }
         },
         {
             "nombre": "Merluza a la sidra con patatas",
@@ -7331,7 +8087,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 532,
+                "proteinas": 32.5,
+                "grasas": 27.0,
+                "hidratos": 33.9
+            }
         },
         {
             "nombre": "Rape al vapor con crema de calabaza",
@@ -7412,7 +8175,14 @@
                     "cantidad": "1.0",
                     "unidad": "cuch"
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 455,
+                "proteinas": 33.8,
+                "grasas": 27.1,
+                "hidratos": 15.5
+            }
         },
         {
             "nombre": "Salmón al limón con borraja",
@@ -7503,7 +8273,14 @@
                     "cantidad": "1.0",
                     "unidad": "uds"
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 626,
+                "proteinas": 38.7,
+                "grasas": 46.9,
+                "hidratos": 9.5
+            }
         },
         {
             "nombre": "Salmón cajún al horno",
@@ -7599,7 +8376,14 @@
                     "cantidad": "1.0",
                     "unidad": "cuch"
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 595,
+                "proteinas": 41.6,
+                "grasas": 44.3,
+                "hidratos": 5.5
+            }
         },
         {
             "nombre": "Bacalao a la tranca",
@@ -7670,7 +8454,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 428,
+                "proteinas": 41.0,
+                "grasas": 22.4,
+                "hidratos": 12.8
+            }
         },
         {
             "nombre": "Atún con puré de patata y cebolla",
@@ -7736,7 +8527,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 605,
+                "proteinas": 39.4,
+                "grasas": 34.9,
+                "hidratos": 28.5
+            }
         },
         {
             "nombre": "Brocheta de bonito con salsa teriyaki y guindillas",
@@ -7812,7 +8610,14 @@
                     "cantidad": "1.0",
                     "unidad": "uds"
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 314,
+                "proteinas": 35.6,
+                "grasas": 9.8,
+                "hidratos": 16.5
+            }
         },
         {
             "nombre": "Calamares a la romana",
@@ -7868,7 +8673,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 549,
+                "proteinas": 28.7,
+                "grasas": 30.3,
+                "hidratos": 38.0
+            }
         },
         {
             "nombre": "Merluza en salsa verde",
@@ -7924,7 +8736,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 377,
+                "proteinas": 40.8,
+                "grasas": 20.4,
+                "hidratos": 3.9
+            }
         },
         {
             "nombre": "Lubina al horno con patatas panaderas",
@@ -7985,7 +8804,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 2,
+            "nutricion": {
+                "kcal": 981,
+                "proteinas": 54.6,
+                "grasas": 51.6,
+                "hidratos": 63.6
+            }
         },
         {
             "nombre": "Mejillones a la marinera",
@@ -8041,7 +8867,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 229,
+                "proteinas": 14.7,
+                "grasas": 12.9,
+                "hidratos": 10.6
+            }
         },
         {
             "nombre": "Marmitako de bonito",
@@ -8128,7 +8961,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/marmitako-bonito"
+            "fuente": "https://bonviveur.com/es/recetas/marmitako-bonito",
+            "raciones": 3,
+            "nutricion": {
+                "kcal": 353,
+                "proteinas": 32.7,
+                "grasas": 11.2,
+                "hidratos": 24.0
+            }
         },
         {
             "nombre": "Bacalao al pil pil",
@@ -8165,7 +9005,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/bacalao-pil-pil"
+            "fuente": "https://bonviveur.com/es/recetas/bacalao-pil-pil",
+            "raciones": 2,
+            "nutricion": {
+                "kcal": 747,
+                "proteinas": 27.3,
+                "grasas": 70.1,
+                "hidratos": 3.0
+            }
         },
         {
             "nombre": "Dorada a la sal",
@@ -8202,7 +9049,14 @@
                     "unidad": "mL"
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/dorada-a-la-sal"
+            "fuente": "https://bonviveur.com/es/recetas/dorada-a-la-sal",
+            "raciones": 2,
+            "nutricion": {
+                "kcal": 326,
+                "proteinas": 41.2,
+                "grasas": 16.4,
+                "hidratos": 1.0
+            }
         },
         {
             "nombre": "Atún encebollado",
@@ -8264,7 +9118,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/atun-encebollado-casero"
+            "fuente": "https://bonviveur.com/es/recetas/atun-encebollado-casero",
+            "raciones": 2,
+            "nutricion": {
+                "kcal": 629,
+                "proteinas": 49.1,
+                "grasas": 37.4,
+                "hidratos": 18.3
+            }
         },
         {
             "nombre": "Pulpo a la gallega",
@@ -8306,7 +9167,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/pulpo-gallega"
+            "fuente": "https://bonviveur.com/es/recetas/pulpo-gallega",
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 356,
+                "proteinas": 39.7,
+                "grasas": 11.8,
+                "hidratos": 18.7
+            }
         }
     ],
     "Postres": [
@@ -8359,7 +9227,14 @@
                     "cantidad": "1.0",
                     "unidad": "uds"
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 320,
+                "proteinas": 10.8,
+                "grasas": 17.6,
+                "hidratos": 30.9
+            }
         },
         {
             "nombre": "Tarta de galletas y chocolate con macadamia",
@@ -8410,7 +9285,14 @@
                     "cantidad": "1.0",
                     "unidad": "uds"
                 }
-            ]
+            ],
+            "raciones": 8,
+            "nutricion": {
+                "kcal": 502,
+                "proteinas": 6.2,
+                "grasas": 34.0,
+                "hidratos": 47.1
+            }
         },
         {
             "nombre": "Palmeritas de chocolate",
@@ -8446,7 +9328,14 @@
                     "cantidad": "1.0",
                     "unidad": "uds"
                 }
-            ]
+            ],
+            "raciones": 8,
+            "nutricion": {
+                "kcal": 352,
+                "proteinas": 3.8,
+                "grasas": 20.9,
+                "hidratos": 36.5
+            }
         },
         {
             "nombre": "Mousse de fresa",
@@ -8482,7 +9371,14 @@
                     "cantidad": "1.0",
                     "unidad": "uds"
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 315,
+                "proteinas": 3.2,
+                "grasas": 24.2,
+                "hidratos": 21.5
+            }
         },
         {
             "nombre": "Peras al vino con yogur",
@@ -8523,7 +9419,14 @@
                     "cantidad": "1.0",
                     "unidad": "uds"
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 251,
+                "proteinas": 3.0,
+                "grasas": 2.2,
+                "hidratos": 43.7
+            }
         },
         {
             "nombre": "Tarta de arándanos",
@@ -8609,7 +9512,14 @@
                     "cantidad": "1.0",
                     "unidad": "uds"
                 }
-            ]
+            ],
+            "raciones": 10,
+            "nutricion": {
+                "kcal": 425,
+                "proteinas": 5.9,
+                "grasas": 16.2,
+                "hidratos": 62.8
+            }
         },
         {
             "nombre": "Tarta de cerezas",
@@ -8675,7 +9585,14 @@
                     "cantidad": "30.0",
                     "unidad": "g"
                 }
-            ]
+            ],
+            "raciones": 10,
+            "nutricion": {
+                "kcal": 493,
+                "proteinas": 7.2,
+                "grasas": 16.3,
+                "hidratos": 78.5
+            }
         },
         {
             "nombre": "Tarta de chocolate del diablo",
@@ -8761,7 +9678,14 @@
                     "cantidad": "95.0",
                     "unidad": "g"
                 }
-            ]
+            ],
+            "raciones": 12,
+            "nutricion": {
+                "kcal": 395,
+                "proteinas": 5.0,
+                "grasas": 18.5,
+                "hidratos": 54.4
+            }
         },
         {
             "nombre": "Cuajada con salsa de fresa",
@@ -8797,7 +9721,14 @@
                     "cantidad": "1.0",
                     "unidad": "uds"
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 204,
+                "proteinas": 9.8,
+                "grasas": 11.1,
+                "hidratos": 15.8
+            }
         },
         {
             "nombre": "Tarta de manzana clásica",
@@ -8873,7 +9804,14 @@
                     "cantidad": "1.0",
                     "unidad": "cuch"
                 }
-            ]
+            ],
+            "raciones": 8,
+            "nutricion": {
+                "kcal": 364,
+                "proteinas": 6.2,
+                "grasas": 15.4,
+                "hidratos": 49.4
+            }
         },
         {
             "nombre": "Torrija caramelizada con helado",
@@ -8924,7 +9862,14 @@
                     "cantidad": "1.0",
                     "unidad": "uds"
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 257,
+                "proteinas": 5.7,
+                "grasas": 8.3,
+                "hidratos": 39.6
+            }
         },
         {
             "nombre": "Pastelitos de queso con mermelada",
@@ -8965,7 +9910,14 @@
                     "cantidad": "4.0",
                     "unidad": "cuch"
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 517,
+                "proteinas": 9.5,
+                "grasas": 34.5,
+                "hidratos": 45.1
+            }
         },
         {
             "nombre": "Tortilla de chocolate con chantillí",
@@ -9026,7 +9978,14 @@
                     "cantidad": "1.0",
                     "unidad": "cuch"
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 681,
+                "proteinas": 14.1,
+                "grasas": 36.2,
+                "hidratos": 72.7
+            }
         },
         {
             "nombre": "Sándwich helado",
@@ -9057,7 +10016,14 @@
                     "cantidad": "200.0",
                     "unidad": "g"
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 981,
+                "proteinas": 13.1,
+                "grasas": 48.7,
+                "hidratos": 116.1
+            }
         },
         {
             "nombre": "Arroz con leche",
@@ -9093,7 +10059,14 @@
                     "cantidad": "1",
                     "unidad": "uds"
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 272,
+                "proteinas": 6.9,
+                "grasas": 5.6,
+                "hidratos": 48.0
+            }
         },
         {
             "nombre": "Natillas caseras",
@@ -9134,7 +10107,14 @@
                     "cantidad": "1",
                     "unidad": "uds"
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 272,
+                "proteinas": 8.2,
+                "grasas": 10.3,
+                "hidratos": 36.9
+            }
         },
         {
             "nombre": "Bizcocho de yogur",
@@ -9180,7 +10160,14 @@
                     "cantidad": "1",
                     "unidad": "uds"
                 }
-            ]
+            ],
+            "raciones": 10,
+            "nutricion": {
+                "kcal": 322,
+                "proteinas": 5.1,
+                "grasas": 13.7,
+                "hidratos": 44.5
+            }
         },
         {
             "nombre": "Tarta de Santiago",
@@ -9217,7 +10204,14 @@
                     "unidad": "g"
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/tarta-de-santiago"
+            "fuente": "https://bonviveur.com/es/recetas/tarta-de-santiago",
+            "raciones": 8,
+            "nutricion": {
+                "kcal": 379,
+                "proteinas": 11.1,
+                "grasas": 19.7,
+                "hidratos": 40.5
+            }
         },
         {
             "nombre": "Crema catalana",
@@ -9259,7 +10253,14 @@
                     "unidad": "uds"
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/crema-catalana-casera"
+            "fuente": "https://bonviveur.com/es/recetas/crema-catalana-casera",
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 159,
+                "proteinas": 5.1,
+                "grasas": 6.5,
+                "hidratos": 20.2
+            }
         },
         {
             "nombre": "Manzanas asadas",
@@ -9296,7 +10297,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/manzanas-asadas"
+            "fuente": "https://bonviveur.com/es/recetas/manzanas-asadas",
+            "raciones": 2,
+            "nutricion": {
+                "kcal": 198,
+                "proteinas": 0.6,
+                "grasas": 8.3,
+                "hidratos": 31.4
+            }
         }
     ],
     "Panes": [
@@ -9379,7 +10387,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 298,
+                "proteinas": 6.2,
+                "grasas": 13.1,
+                "hidratos": 37.1
+            }
         },
         {
             "nombre": "Pan de chocolate",
@@ -9430,7 +10445,14 @@
                     "cantidad": "60.0",
                     "unidad": "g"
                 }
-            ]
+            ],
+            "raciones": 12,
+            "nutricion": {
+                "kcal": 217,
+                "proteinas": 6.0,
+                "grasas": 3.9,
+                "hidratos": 38.4
+            }
         },
         {
             "nombre": "Coca de trampó con atún",
@@ -9521,7 +10543,14 @@
                     "cantidad": "25.0",
                     "unidad": "g"
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 524,
+                "proteinas": 15.5,
+                "grasas": 26.9,
+                "hidratos": 50.9
+            }
         },
         {
             "nombre": "Tartaletas de avena rellenas de pisto y lomo",
@@ -9607,7 +10636,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 4,
+            "nutricion": {
+                "kcal": 514,
+                "proteinas": 18.7,
+                "grasas": 29.9,
+                "hidratos": 38.2
+            }
         },
         {
             "nombre": "Quiche de panceta y queso",
@@ -9683,7 +10719,14 @@
                     "cantidad": "1.0",
                     "unidad": "cuch"
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 703,
+                "proteinas": 19.7,
+                "grasas": 56.6,
+                "hidratos": 27.5
+            }
         },
         {
             "nombre": "Bollos de pan integral",
@@ -9719,7 +10762,14 @@
                     "cantidad": "11.0",
                     "unidad": "g"
                 }
-            ]
+            ],
+            "raciones": 10,
+            "nutricion": {
+                "kcal": 194,
+                "proteinas": 7.4,
+                "grasas": 1.4,
+                "hidratos": 35.2
+            }
         },
         {
             "nombre": "Pan casero",
@@ -9750,7 +10800,14 @@
                     "cantidad": "10",
                     "unidad": "g"
                 }
-            ]
+            ],
+            "raciones": 10,
+            "nutricion": {
+                "kcal": 182,
+                "proteinas": 6.1,
+                "grasas": 0.9,
+                "hidratos": 35.1
+            }
         },
         {
             "nombre": "Panecillos de queso",
@@ -9791,7 +10848,14 @@
                     "cantidad": "",
                     "unidad": ""
                 }
-            ]
+            ],
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 320,
+                "proteinas": 6.2,
+                "grasas": 15.7,
+                "hidratos": 38.2
+            }
         },
         {
             "nombre": "Pan de molde",
@@ -9833,7 +10897,14 @@
                     "unidad": "g"
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/pan-de-molde"
+            "fuente": "https://bonviveur.com/es/recetas/pan-de-molde",
+            "raciones": 10,
+            "nutricion": {
+                "kcal": 164,
+                "proteinas": 4.4,
+                "grasas": 5.2,
+                "hidratos": 23.8
+            }
         },
         {
             "nombre": "Pan naan",
@@ -9880,7 +10951,14 @@
                     "unidad": ""
                 }
             ],
-            "fuente": "https://bonviveur.com/es/recetas/pan-naan-indio"
+            "fuente": "https://bonviveur.com/es/recetas/pan-naan-indio",
+            "raciones": 6,
+            "nutricion": {
+                "kcal": 285,
+                "proteinas": 8.3,
+                "grasas": 4.2,
+                "hidratos": 50.3
+            }
         }
     ]
 }

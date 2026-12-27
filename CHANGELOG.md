@@ -1,8 +1,12 @@
 # Cambios
 
-## Sin publicar
+## 1.6.0
 
-- Datos nutricionales calculados para las 154 recetas, aún sin mostrar en las apps ([docs/NUTRICION.md](docs/NUTRICION.md)).
+[v1.6.0](https://github.com/alherca25/Cocina-Rapida/releases/tag/v1.6.0) · `recetario-1.6.0-arm64-v8a-release.apk` · se instala encima de la 1.5.0 · sin probar en móvil.
+
+- kcal, proteínas, grasas e hidratos por ración en cada receta, y el total del menú contando una ración de cada plato. Son estimaciones, no consejo médico ([docs/NUTRICION.md](docs/NUTRICION.md)).
+- Límite de kcal por día y tope por plato, los dos opcionales: se aplican al generar el menú y al cambiar un plato.
+- El texto compartido y el PDF incluyen estos datos.
 
 ## 1.5.0
 

@@ -26,6 +26,7 @@ Leyenda: `[x]` hecho y probado · `[ ]` pendiente
 - [x] **Idiomas (v1.3.0):** interfaz y recetas en español e inglés. Por defecto el idioma del móvil, y se puede cambiar en la app. Las recetas en inglés están en `BaseDatosRecetas/CocinaArguinyano.en.json` (`tools/translate_db.py`).
 - [x] **Autoactualización (v1.3.0):** busca la última GitHub Release (una vez al día y con «Buscar actualizaciones»), descarga el APK comprobando el SHA‑256 y abre el instalador de Android.
 - [x] **Lista de la compra (v1.4.0, sin publicar):** una línea por ingrediente, orden alfabético fijo, lo marcado se tacha en su sitio y «Ocultar lo comprado».
+- [x] **kcal y límites (v1.6.0, sin publicar):** kcal y macros por ración, total del menú, límite por día y tope por plato. Sin probar en móvil.
 - [ ] Crear la clave de firma (`tools/create_keystore.sh client`), compilar 1.3.0 en `release`, desinstalar la versión debug e instalar la nueva.
 - [ ] Publicar la Release `v1.3.0` y probar la actualización real con una `v1.3.1`.
 
@@ -41,7 +42,8 @@ Leyenda: `[x]` hecho y probado · `[ ]` pendiente
 - [x] 31 recetas nuevas (sin página: no son del libro). Total: 126 recetas, 43 vegetarianas, 59 sin gluten.
 - [x] Ingredientes y unidades unificados, etiquetas revisadas y 28 recetas más: 154 recetas, 64 vegetarianas, 35 sin gluten ([INGREDIENTES.md](INGREDIENTES.md)).
 - [ ] Publicar en `BaseDatosRecetas` los dos JSON de `shared/data/`, que van por delante de la BD.
-- [ ] Confirmar las raciones de 90 recetas ([RACIONES.md](RACIONES.md)) y pasar los datos nutricionales a la base ([NUTRICION.md](NUTRICION.md)). Antes, actualizar el Gestor.
+- [x] Raciones de las 154 recetas confirmadas ([RACIONES.md](RACIONES.md)) y datos nutricionales en `shared/data/` ([NUTRICION.md](NUTRICION.md)).
+- [ ] Publicar la base con `raciones` y `nutricion`. Antes, dejar de usar los Gestores anteriores al 1.3.0.
 
 ## Pendiente
 - [x] Probar ambos APK en un móvil real: instalados y funcionando.

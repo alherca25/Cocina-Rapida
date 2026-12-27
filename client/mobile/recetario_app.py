@@ -15,12 +15,13 @@ Nota: en este archivo `_` es la función de traducción; no usarlo como variable
 """
 import json
 import os
+import random
 import sys
 import threading
 import time
 from datetime import datetime
 
-__version__ = "1.5.0"
+__version__ = "1.6.0"
 
 from kivy.app import App
 from kivy.clock import Clock
@@ -37,6 +38,7 @@ if os.path.isdir(_SHARED):
 
 import functions  # noqa: E402
 import i18n  # noqa: E402
+import nutrition  # noqa: E402
 import recipe_translation  # noqa: E402
 import updater  # noqa: E402
 from i18n import _  # noqa: E402
@@ -68,6 +70,7 @@ class PlannerLogic:
         self.db = {}               # BD que se muestra (traducida si hace falta)
         self.source = ""
         self.active_filter = "Todo"
+        self.limits = dict(nutrition.NO_LIMITS)   # kcal por día y por plato (0 = sin límite)
         self.selection = {}        # {categoría: cantidad}
         self.menu = []             # recetas elegidas (con clave "Tipo")
         self.menu_date = ""
@@ -94,6 +97,7 @@ class PlannerLogic:
             with open(self.state_path, "r", encoding="utf-8") as f:
                 st = json.load(f)
             self.active_filter = st.get("filter", "Todo")
+            self.limits = nutrition.saved_limits(st.get("limits"))
             self.selection = {k: int(v) for k, v in st.get("selection", {}).items()}
             self.menu = st.get("menu", [])
             self.menu_date = st.get("menu_date", "")
@@ -107,7 +111,8 @@ class PlannerLogic:
     def save_state(self):
         try:
             with open(self.state_path, "w", encoding="utf-8") as f:
-                json.dump({"filter": self.active_filter, "selection": self.selection,
+                json.dump({"filter": self.active_filter, "limits": self.limits,
+                           "selection": self.selection,
                            "menu": self.menu, "menu_date": self.menu_date,
                            "checked": sorted(self.checked),
                            "hide_checked": self.hide_checked, "language": self.language,
@@ -118,8 +123,8 @@ class PlannerLogic:
     # --- recetas ----------------------------------------------------------
     def load_recipes(self):
         db, self.source = functions.load_recipes_with_cache(self.cache_path, [functions.LOCAL_DB])
-        self.db_es = {cat: [functions.normalize_recipe(r) for r in recipes]
-                      for cat, recipes in db.items()}
+        self.db_es = functions.normalize_db(db)
+        functions.fill_nutrition(self.db_es)
         self.load_translation()
         self.apply_language()
 
@@ -162,14 +167,18 @@ class PlannerLogic:
         return sum(len(v) for v in self.db.values())
 
     def available(self, category):
-        return functions.count_available(self.db, category, self.active_filter)
+        return functions.count_available(self.db, category, self.active_filter, self.limits)
 
     def set_filter(self, value):
         self.active_filter = value
         return self.clamp_selection()
 
+    def set_limits(self, limits):
+        self.limits = dict(limits)
+        return self.clamp_selection()
+
     def clamp_selection(self):
-        """Ajusta las cantidades al máximo disponible con el filtro. Devuelve lo ajustado."""
+        """Ajusta las cantidades a lo disponible con el filtro y los límites. Devuelve lo ajustado."""
         adjusted = []
         for cat in list(self.selection):
             if cat not in self.db:
@@ -197,23 +206,16 @@ class PlannerLogic:
     def generate_menu(self):
         if not self.selection:
             raise ValueError(_("Elige al menos un plato."))
-        self.menu = functions.build_menu(self.db, self.selection, self.active_filter)
+        self.menu = functions.build_menu(self.db, self.selection, self.active_filter, self.limits)
         self.menu_date = datetime.now().strftime("%d/%m/%Y")
         self.uncheck_all()
 
     def reroll(self, index):
-        """Cambia un plato del menú por otro de la misma categoría que no esté ya."""
-        dish = self.menu[index]
-        cat = dish.get("Tipo", "")
-        used = {d.get("_id") or d["nombre"] for d in self.menu if d.get("Tipo") == cat}
-        options = [r for r in functions.filter_recipes(self.db.get(cat, []), self.active_filter)
-                   if r["_id"] not in used]
+        """Cambia un plato del menú por otro de la misma categoría que no esté ya y quepa en los límites."""
+        options = functions.swap_options(self.db, self.menu, index, self.active_filter, self.limits)
         if not options:
             return False
-        import random
-        new = dict(random.choice(options))
-        new["Tipo"] = cat
-        self.menu[index] = new
+        self.menu[index] = dict(random.choice(options), Tipo=self.menu[index].get("Tipo", ""))
         self.save_state()
         return True
 
@@ -266,6 +268,69 @@ def bottom_bar(*widgets):
 
 def plural(n, one, many):
     return (one if n == 1 else many).format(n=n)
+
+
+def dish_tags(recipe):
+    """Etiquetas de una receta en las listas: primero las kcal por ración, si se conocen."""
+    kcal = nutrition.kcal(recipe)
+    return ([(f"≈ {kcal} kcal", "peach")] if kcal is not None else []) + recipe_tags(recipe)
+
+
+def auto_card(**kwargs):
+    """Tarjeta tan alta como su contenido."""
+    card = Card(size_hint_y=None, **kwargs)
+    card.bind(minimum_height=card.setter("height"))
+    return card
+
+
+def macro_row(values):
+    """kcal y macros en cuatro columnas."""
+    row = BoxLayout(size_hint_y=None, height=dp(44))
+    for text, label in ((f"≈ {values['kcal']}", _("kcal")),
+                        (f"{values['proteinas']} g", _("proteínas")),
+                        (f"{values['grasas']} g", _("grasas")),
+                        (f"{values['hidratos']} g", _("hidratos"))):
+        column = BoxLayout(orientation="vertical", spacing=dp(2))
+        column.add_widget(AutoLabel(text=text, bold=True, font_size=sp(17), halign="center", color=C.ACCENT))
+        column.add_widget(muted_label(label, size=12, halign="center"))
+        row.add_widget(column)
+    return row
+
+
+class LimitsDialog(Dialog):
+    """Pide el límite de kcal por día y el tope por plato. on_save({"dia", "plato"})."""
+
+    def __init__(self, limits, on_save):
+        self.on_save = on_save
+        self.fields = {}
+        box = BoxLayout(orientation="vertical", size_hint_y=None, spacing=dp(6))
+        box.bind(minimum_height=box.setter("height"))
+        for name, label in (("dia", _("Límite por día (kcal)")), ("plato", _("Tope por plato (kcal)"))):
+            box.add_widget(AutoLabel(text=label, bold=True))
+            field = Field(text=str(limits[name] or ""), hint_text=_("Sin límite"),
+                          input_filter="int", input_type="number")
+            self.fields[name] = field
+            box.add_widget(field)
+        self.error = AutoLabel(text="", height=dp(18), color=C.DANGER, font_size=sp(13))
+        box.add_widget(self.error)
+        super().__init__(_("Límites de kcal"),
+                         _("El menú cuenta como un día y de cada plato se come una ración. "
+                           "Lo que comas aparte no está incluido. Déjalo vacío para no poner límite."),
+                         content=box,
+                         buttons=((_("Cancelar"), "ghost", None), (_("Guardar"), "primary", self.save)))
+
+    def _press(self, callback):
+        if callback is None or callback():   # con un valor que no vale, sigue abierto
+            self.dismiss()
+
+    def save(self):
+        try:
+            limits = {name: nutrition.parse_limit(field.text, name) for name, field in self.fields.items()}
+        except ValueError as exc:
+            self.error.text = str(exc)
+            return False
+        self.on_save(limits)
+        return True
 
 
 class PlannerScreen(Screen):
@@ -333,6 +398,24 @@ class PlannerScreen(Screen):
             chip.bind(on_release=lambda c, v=value: self.app.change_filter(v))
             chips.add_widget(chip)
         self.body.add_widget(chips)
+
+        # Límites de kcal
+        self.body.add_widget(spacer(dp(4)))
+        self.body.add_widget(title_label(_("Límites de kcal"), size=17))
+        card = Card(orientation="horizontal", size_hint_y=None, height=dp(74), padding=[dp(16), dp(10)])
+        texts = BoxLayout(orientation="vertical", spacing=dp(4))
+        texts.add_widget(Widget())
+        for text, value in ((_("Por día: {value}"), logic.limits["dia"]),
+                            (_("Por plato: {value}"), logic.limits["plato"])):
+            texts.add_widget(AutoLabel(bold=bool(value), color=C.INK if value else C.INK_SOFT,
+                                       text=text.format(value=f"{value} kcal" if value else _("sin límite"))))
+        texts.add_widget(Widget())
+        card.add_widget(texts)
+        btn = RoundButton(text=_("Cambiar"), variant="secondary", size_hint_x=None, width=dp(92),
+                          height=dp(42), font_size=sp(14), pos_hint={"center_y": 0.5})
+        btn.bind(on_release=lambda *a: LimitsDialog(logic.limits, self.app.change_limits).open())
+        card.add_widget(btn)
+        self.body.add_widget(card)
 
         # Categorías
         self.body.add_widget(spacer(dp(4)))
@@ -461,12 +544,12 @@ class MenuScreen(Screen):
         logic = self.app.logic
         self.body.add_widget(muted_label(_("«Ver receta» muestra ingredientes y pasos. "
                                            "«Cambiar» elige otro plato de la misma categoría.")))
+        self._build_total()
         for idx, dish in enumerate(logic.menu):
-            card = Card(size_hint_y=None, spacing=dp(8))
-            card.bind(minimum_height=card.setter("height"))
+            card = auto_card(spacing=dp(8))
             card.add_widget(AutoLabel(text=dish["nombre"], bold=True, font_size=sp(17)))
             n_ing = len(dish.get("ingredientes", []))
-            card.add_widget(tag_row(recipe_tags(dish)
+            card.add_widget(tag_row(dish_tags(dish)
                                     + [(_("{n} ingredientes").format(n=n_ing), "plain")]))
             row = BoxLayout(size_hint_y=None, height=dp(42), spacing=dp(8))
             swap = RoundButton(text=_("Cambiar"), variant="ghost", height=dp(40), font_size=sp(14))
@@ -478,13 +561,32 @@ class MenuScreen(Screen):
             card.add_widget(row)
             self.body.add_widget(card)
 
+    def _build_total(self):
+        """Tarjeta con la suma de kcal y macros del menú y cómo queda frente al límite."""
+        logic = self.app.logic
+        total, missing = nutrition.menu_total(logic.menu)
+        if not total:
+            return
+        card = auto_card(spacing=dp(8))
+        card.add_widget(title_label(_("Total: una ración de cada plato"), size=16))
+        card.add_widget(macro_row(total))
+        limit = nutrition.limit_text(logic.menu, logic.limits)
+        if limit:
+            over = nutrition.over_limit(logic.menu, logic.limits)
+            card.add_widget(AutoLabel(text=limit, bold=True, font_size=sp(14),
+                                      color=C.DANGER if over else C.GREEN))
+        if missing:
+            card.add_widget(muted_label(nutrition.missing_text(missing)))
+        card.add_widget(muted_label(_(nutrition.NOTE), size=12))
+        self.body.add_widget(card)
+
     def reroll(self, index):
         if self.app.logic.reroll(index):
             self.refresh()
             Toast.show(_("Plato cambiado"))
         else:
             show_info(_("Sin alternativas"),
-                      _("No hay más recetas de esta categoría con el filtro actual."))
+                      _("No hay más recetas de esta categoría con el filtro y los límites actuales."))
 
     def _build_shopping(self):
         """Crea la lista de la compra. Los cambios posteriores los aplica _update_shopping."""
@@ -495,8 +597,7 @@ class MenuScreen(Screen):
         self._summary = muted_label("")
         self._btn_hide = RoundButton(variant="secondary", height=dp(42), font_size=sp(14))
         self._btn_hide.bind(on_release=lambda *a: self._toggle_hide())
-        self._card = Card(size_hint_y=None, spacing=dp(2), padding=[dp(14), dp(8)])
-        self._card.bind(minimum_height=self._card.setter("height"))
+        self._card = auto_card(spacing=dp(2), padding=[dp(14), dp(8)])
         self._all_done = muted_label(_("Ya lo tienes todo."))
         self._btn_clear = RoundButton(text=_("Desmarcar todo"), variant="flat", height=dp(42))
         self._btn_clear.bind(on_release=lambda *a: self._uncheck_all())
@@ -596,8 +697,19 @@ class RecipeScreen(Screen):
         b.add_widget(title_label(recipe["nombre"], size=22))
         b.add_widget(tag_row(recipe_tags(recipe, include_category=False)))
 
-        ings = Card(size_hint_y=None, spacing=dp(6))
-        ings.bind(minimum_height=ings.setter("height"))
+        values = nutrition.serving(recipe)
+        if values:
+            card = auto_card(spacing=dp(8))
+            card.add_widget(title_label(_("Por ración"), size=17))
+            card.add_widget(macro_row(values))
+            if nutrition.servings_text(recipe):
+                card.add_widget(muted_label(nutrition.servings_text(recipe)))
+            card.add_widget(muted_label(f"{_(nutrition.NOTE)} {_(nutrition.SOURCE)}", size=12))
+            b.add_widget(card)
+        else:
+            b.add_widget(muted_label(_("Sin datos de kcal para esta receta.")))
+
+        ings = auto_card(spacing=dp(6))
         ings.add_widget(title_label(_("Ingredientes"), size=17))
         for ing in recipe.get("ingredientes", []):
             row = BoxLayout(size_hint_y=None, height=dp(30), spacing=dp(8))
@@ -607,8 +719,7 @@ class RecipeScreen(Screen):
             ings.add_widget(row)
         b.add_widget(ings)
 
-        elab = Card(size_hint_y=None, spacing=dp(10))
-        elab.bind(minimum_height=elab.setter("height"))
+        elab = auto_card(spacing=dp(10))
         elab.add_widget(title_label(_("Elaboración"), size=17))
         text = recipe.get("elaboracion", "").strip() or _("Sin elaboración registrada.")
         for paragraph in (p for p in text.split("\n") if p.strip()):
@@ -616,8 +727,7 @@ class RecipeScreen(Screen):
         b.add_widget(elab)
 
         url = functions.recipe_origin(recipe)[1]
-        origin = Card(size_hint_y=None, spacing=dp(2))
-        origin.bind(minimum_height=origin.setter("height"))
+        origin = auto_card(spacing=dp(2))
         origin.add_widget(AutoLabel(text=_("Origen: {name}").format(name=functions.origin_label(recipe)),
                                     bold=True))
         if url:
@@ -698,10 +808,9 @@ class BrowseScreen(Screen):
             self.body.add_widget(empty_state(_("No hay recetas que coincidan."), LOGO))
             return
         for r in results[:150]:
-            card = Card(size_hint_y=None, spacing=dp(6), padding=[dp(14), dp(12)])
-            card.bind(minimum_height=card.setter("height"))
+            card = auto_card(spacing=dp(6), padding=[dp(14), dp(12)])
             card.add_widget(AutoLabel(text=r["nombre"], bold=True, font_size=sp(16)))
-            card.add_widget(tag_row(recipe_tags(r)))
+            card.add_widget(tag_row(dish_tags(r)))
             card.bind(on_touch_up=lambda w, t, rec=r: self._tap(w, t, rec))
             self.body.add_widget(card)
 
@@ -955,7 +1064,12 @@ class CocinaApp(App):
 
     # --- acciones ---------------------------------------------------------------
     def change_filter(self, value):
-        adjusted = self.logic.set_filter(value)
+        self._planner_changed(self.logic.set_filter(value))
+
+    def change_limits(self, limits):
+        self._planner_changed(self.logic.set_limits(limits))
+
+    def _planner_changed(self, adjusted):
         self.logic.save_state()
         self.planner.build()
         if adjusted:
@@ -972,6 +1086,12 @@ class CocinaApp(App):
             self.menu_screen.tab = "Platos"
             self.menu_screen.tabs.select("Platos")
             self.open_menu()
+            total, _missing = nutrition.menu_total(self.logic.menu)
+            if nutrition.over_limit(self.logic.menu, self.logic.limits):
+                show_info(_("No cabe en el límite"),
+                          _("Ninguna combinación de los platos que has pedido cabe en {limit} kcal. "
+                            "Este es el menú con menos: {total} kcal. Pide menos platos o sube el límite.").format(
+                              limit=self.logic.limits["dia"], total=total["kcal"]))
         if self.logic.menu and self.logic.checked:
             confirm(_("¿Nuevo menú?"), _("Se sustituirá el menú actual y su lista de la compra."),
                     do, yes_text=_("Generar"), variant="primary")
