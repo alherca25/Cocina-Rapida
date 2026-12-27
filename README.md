@@ -10,7 +10,7 @@
 ![Kivy](https://img.shields.io/badge/Kivy-2.3-1E5A8A)
 ![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-desktop-0078D6?logo=windows&logoColor=white)
-![Versión](https://img.shields.io/badge/versión-1.4.1-C8553D)
+![Versión](https://img.shields.io/badge/versión-1.5.0-C8553D)
 
 </div>
 
@@ -56,7 +56,7 @@ Las recetas se guardan en un repositorio aparte que solo contiene datos: [**Base
 - **Mi menú:**
   - *Platos:* puedes cambiar un plato por otro al azar de la misma categoría.
   - *Compra:* la lista de la compra con un renglón por ingrediente, en orden alfabético. Lo que marcas se tacha en su sitio y se puede ocultar con **Ocultar lo comprado**.
-- **Recetario:** la ficha de cada receta y un buscador por todo el recetario.
+- **Recetario:** la ficha de cada receta, con su origen (y el enlace, si es de una web), y un buscador por todo el recetario.
 - **Sin conexión:** usa la última copia descargada o, si no hay ninguna, la copia que va dentro de la app.
 - **Compartir:** en el móvil, el menú y la lista se envían con el menú *Compartir* de Android (WhatsApp, correo…). En escritorio se exportan a PDF.
 - **Idiomas:** español e inglés, tanto la interfaz como las recetas. Usa el idioma del móvil y se puede cambiar en la app.
@@ -66,14 +66,15 @@ Las recetas se guardan en un repositorio aparte que solo contiene datos: [**Base
 
 ### Gestor de Recetas
 - Añadir, editar, mover de categoría y borrar recetas.
-- Valida el nombre, la página y las cantidades, y avisa de recetas duplicadas.
+- Origen de cada receta: el nombre y, si es de una web, su dirección. Sin origen se muestra como «Personales».
+- Valida el nombre, la dirección web y las cantidades, y avisa de recetas duplicadas.
 - Guardado seguro: nunca sobrescribe cambios hechos por otra persona y, si falla, no cambia nada.
 - En el móvil, una pantalla de bloqueo que solo deja entrar al administrador.
 
 ## Instalación
 
 ### Android
-Última versión: [v1.4.1](https://github.com/alherca25/Cocina-Rapida/releases/tag/v1.4.1) (`recetario-1.4.1-arm64-v8a-release.apk`). Se instala encima de la 1.4.0. [Cambios](CHANGELOG.md).
+Última versión: [v1.5.0](https://github.com/alherca25/Cocina-Rapida/releases/tag/v1.5.0) (`recetario-1.5.0-arm64-v8a-release.apk`). Se instala encima de la 1.4.0 y la 1.4.1. [Cambios](CHANGELOG.md).
 
 Descarga el APK del **Recetario** desde [Releases](../../releases). Ábrelo en el móvil, permitiendo «instalar apps desconocidas».
 
@@ -161,6 +162,9 @@ Las apps instaladas la detectan y se ofrecen a actualizarse. Más detalles en [d
 ### Traducciones
 La interfaz se traduce en `shared/i18n.py`. Las recetas se traducen en `BaseDatosRecetas/CocinaArguinyano.<idioma>.json`, que se mantiene con `tools/translate_db.py` (ver [docs/ANDROID.md](docs/ANDROID.md#traducciones)).
 
+### Datos nutricionales
+kcal y macronutrientes por ración, en preparación: se calculan con `tools/nutricion.py` y aún no aparecen en las apps ([docs/NUTRICION.md](docs/NUTRICION.md)). Fuente: USDA FoodData Central.
+
 ## Estructura del proyecto
 
 ```
@@ -183,9 +187,9 @@ La interfaz se traduce en `shared/i18n.py`. Las recetas se traducen en `BaseDato
 │   ├── desktop_theme.py            tema customtkinter
 │   ├── assets/                     logos e iconos
 │   └── data/                       copia de la BD para arrancar sin conexión
-├── tools/                        preparar/compilar/firmar APK, traducir recetas, iconos, capturas
+├── tools/                        preparar/compilar/firmar APK, traducir recetas, datos nutricionales, iconos, capturas
 ├── tests/                        tests de la lógica
-├── docs/                         ANDROID.md · CHECKLIST.md · INGREDIENTES.md · screenshots/
+├── docs/                         ANDROID.md · CHECKLIST.md · INGREDIENTES.md · NUTRICION.md · RACIONES.md · screenshots/
 └── .github/workflows/            CI: client.yml · manager.yml · build-apk.yml
 ```
 

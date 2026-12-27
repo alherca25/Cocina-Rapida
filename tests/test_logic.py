@@ -201,7 +201,7 @@ class ManagerLogicTests(unittest.TestCase):
         self.assertEqual(self.logic.db["Postres"][-1]["nombre"], "A2")
 
     def test_validate(self):
-        ok, errs = self.mod.validate_recipe("Plato", "12", [{"nombre": "Ajo", "cantidad": "1,5", "unidad": "uds"}])
+        ok, errs = self.mod.validate_recipe("Plato", "https://x.es/a", [{"nombre": "Ajo", "cantidad": "1,5", "unidad": "uds"}])
         self.assertEqual(errs, [])
         self.assertEqual(ok[0]["cantidad"], "1.5")
         _, errs = self.mod.validate_recipe("", "x", [{"nombre": "Ajo", "cantidad": "mucho", "unidad": ""}])

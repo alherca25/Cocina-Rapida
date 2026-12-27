@@ -124,8 +124,7 @@ class ManagerLogic:
     def update(self, old_category, index, new_category, recipe):
         self._require_loaded()
         new_db = copy.deepcopy(self.db)
-        source = new_db[old_category][index].get("fuente", "")   # el formulario no la muestra
-        recipe = functions.normalize_recipe(dict({"fuente": source}, **recipe))
+        recipe = functions.normalize_recipe(recipe)
         if new_category == old_category:
             new_db[old_category][index] = recipe
         else:
@@ -141,13 +140,13 @@ class ManagerLogic:
         self._commit(new_db, f"Eliminar receta: {name} ({category})")
 
 
-def validate_recipe(name, page, ingredients):
+def validate_recipe(name, url, ingredients):
     """Devuelve (receta_normalizada_parcial, lista_de_errores)."""
     errors = []
     if not name.strip():
         errors.append("El nombre del plato es obligatorio.")
-    if page.strip() and not page.strip().isdigit():
-        errors.append("La página debe ser un número.")
+    if url.strip() and not functions.is_web_url(url):
+        errors.append(functions.BAD_URL)
     clean = []
     for i, ing in enumerate(ingredients, 1):
         if not ing["nombre"]:
@@ -389,10 +388,13 @@ class ManagerScreen(BoxLayout):
         card.bind(minimum_height=card.setter("height"))
         card.add_widget(title_label("Datos del plato", size=15))
         self.f_name = Field(hint_text="Nombre del plato", text=recipe.get("nombre", ""))
-        self.f_page = Field(hint_text="Página del libro (opcional)", input_filter="int",
-                            text=functions.format_page(recipe.get("pagina", "")))
+        origin = functions.recipe_origin(recipe)[0] if recipe else ""
+        self.f_origin = Field(hint_text="Origen (Personales, nombre de la web...)", text=origin)
+        self.f_url = Field(hint_text="URL de la receta (opcional)", text=recipe.get("fuente", ""))
         card.add_widget(self.f_name)
-        card.add_widget(self.f_page)
+        card.add_widget(muted_label("Origen: si lo dejas vacío se pone el nombre de la web o «Personales»."))
+        card.add_widget(self.f_origin)
+        card.add_widget(self.f_url)
         filtros = recipe.get("filtros") or {}
         flt = BoxLayout(size_hint_y=None, height=dp(40), spacing=dp(10))
         self.f_veg = TickBox(active=bool(filtros.get("vegetariano")), pos_hint={"center_y": 0.5})
@@ -439,14 +441,17 @@ class ManagerScreen(BoxLayout):
 
     def collect(self):
         ings = [row.get() for row in reversed(self.ing_box.children)]
-        clean, errors = validate_recipe(self.f_name.text, self.f_page.text, ings)
-        recipe = {
+        clean, errors = validate_recipe(self.f_name.text, self.f_url.text, ings)
+        old = {}
+        if self.mode == "edit" and self.editing:
+            category, index = self.editing
+            old = self.logic.db[category][index]
+        recipe = functions.edited_recipe(old, {
             "nombre": self.f_name.text.strip(),
-            "pagina": self.f_page.text.strip(),
             "elaboracion": self.f_elab.text.strip(),
             "filtros": {"vegetariano": self.f_veg.active, "gluten_free": self.f_gf.active},
             "ingredientes": clean,
-        }
+        }, self.f_origin.text, self.f_url.text)
         return recipe, errors
 
     # --- acciones ------------------------------------------------------------

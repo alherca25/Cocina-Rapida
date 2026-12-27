@@ -270,11 +270,12 @@ class CocinaArguinyano(ctk.CTk):
                               leading=16, textColor=ink)
         story = []
         for i, r in enumerate(menu):
-            info = r.get("Tipo", "")
-            page = functions.format_page(r.get("pagina", ""))
-            if page:
-                info += f" · página {page}"
-            story += [Paragraph(escape(r["nombre"]), h1), Paragraph(escape(info), meta),
+            url = functions.recipe_origin(r)[1]
+            info = " · ".join(escape(p) for p in (r.get("Tipo", ""), functions.origin_label(r)) if p)
+            if url:
+                link = escape(url, {'"': "&quot;"})
+                info += f'<br/><link href="{link}"><u>{link}</u></link>'
+            story += [Paragraph(escape(r["nombre"]), h1), Paragraph(info, meta),
                       Paragraph("Ingredientes", h2)]
             ings = "<br/>".join("• " + escape(functions.format_ingredient(x)) for x in r["ingredientes"])
             story.append(Paragraph(ings or "Sin ingredientes.", body))

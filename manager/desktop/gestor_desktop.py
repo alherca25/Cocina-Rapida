@@ -176,15 +176,20 @@ class RecipeManager(ctk.CTk):
         self.name_entry = ctk.CTkEntry(self.form_inner, width=300)
         self.name_entry.grid(row=1, column=1, padx=10, pady=5, sticky="w")
         
-        # Page
-        self.page_lbl = ctk.CTkLabel(self.form_inner, text="Página (opcional):")
-        self.page_lbl.grid(row=2, column=0, padx=10, pady=5, sticky="e")
-        self.page_entry = ctk.CTkEntry(self.form_inner, width=100)
-        self.page_entry.grid(row=2, column=1, padx=10, pady=5, sticky="w")
+        # Origen (vacío = el nombre de la web o «Personales»)
+        self.origin_lbl = ctk.CTkLabel(self.form_inner, text="Origen (opcional):")
+        self.origin_lbl.grid(row=2, column=0, padx=10, pady=5, sticky="e")
+        self.origin_entry = ctk.CTkEntry(self.form_inner, width=300)
+        self.origin_entry.grid(row=2, column=1, padx=10, pady=5, sticky="w")
+
+        self.url_lbl = ctk.CTkLabel(self.form_inner, text="URL (opcional):")
+        self.url_lbl.grid(row=3, column=0, padx=10, pady=5, sticky="e")
+        self.url_entry = ctk.CTkEntry(self.form_inner, width=400)
+        self.url_entry.grid(row=3, column=1, padx=10, pady=5, sticky="w")
         
         # Filters
         self.filters_frame = ctk.CTkFrame(self.form_inner, fg_color="transparent")
-        self.filters_frame.grid(row=3, column=0, columnspan=2, pady=10)
+        self.filters_frame.grid(row=4, column=0, columnspan=2, pady=10)
         
         self.veg_var = ctk.BooleanVar()
         self.gf_var = ctk.BooleanVar()
@@ -197,22 +202,22 @@ class RecipeManager(ctk.CTk):
         
         # Elaboration
         self.elab_lbl = ctk.CTkLabel(self.form_inner, text="Elaboración:")
-        self.elab_lbl.grid(row=4, column=0, padx=10, pady=5, sticky="ne")
+        self.elab_lbl.grid(row=5, column=0, padx=10, pady=5, sticky="ne")
         self.elab_text = ctk.CTkTextbox(self.form_inner, width=400, height=150)
-        self.elab_text.grid(row=4, column=1, padx=10, pady=5, sticky="w")
+        self.elab_text.grid(row=5, column=1, padx=10, pady=5, sticky="w")
         
         # Ingredients Section
         self.ings_lbl = ctk.CTkLabel(self.form_inner, text="Ingredientes", font=(T.FONT, 16, "bold"))
-        self.ings_lbl.grid(row=5, column=0, columnspan=2, pady=(20,5))
+        self.ings_lbl.grid(row=6, column=0, columnspan=2, pady=(20,5))
         
         self.ings_container = ctk.CTkFrame(self.form_inner, fg_color="transparent")
-        self.ings_container.grid(row=6, column=0, columnspan=2, sticky="ew", padx=10)
+        self.ings_container.grid(row=7, column=0, columnspan=2, sticky="ew", padx=10)
         self.ings_container.grid_columnconfigure(0, weight=1)
         
         self.ingredient_rows = []
         
         self.add_ing_btn = T.secondary_button(self.form_inner, text="+ Añadir Ingrediente", command=self.add_ingredient_row)
-        self.add_ing_btn.grid(row=7, column=0, columnspan=2, pady=10)
+        self.add_ing_btn.grid(row=8, column=0, columnspan=2, pady=10)
         
         # Action Buttons Frame
         self.actions_frame = ctk.CTkFrame(self, fg_color="transparent")
@@ -253,7 +258,8 @@ class RecipeManager(ctk.CTk):
 
     def clear_form(self):
         self.name_entry.delete(0, 'end')
-        self.page_entry.delete(0, 'end')
+        self.origin_entry.delete(0, 'end')
+        self.url_entry.delete(0, 'end')
         self.elab_text.delete("1.0", 'end')
         self.veg_var.set(False)
         self.gf_var.set(False)
@@ -300,7 +306,8 @@ class RecipeManager(ctk.CTk):
         self.form_cat.set(self.cat_select.get())
         self.form_cat.configure(state="disabled")
         self.name_entry.insert(0, recipe.get("nombre", ""))
-        self.page_entry.insert(0, functions.format_page(recipe.get("pagina", "")))
+        self.origin_entry.insert(0, functions.recipe_origin(recipe)[0])
+        self.url_entry.insert(0, recipe.get("fuente", ""))
         self.elab_text.insert("1.0", recipe.get("elaboracion", ""))
         
         filtros = recipe.get("filtros", {})
@@ -319,12 +326,13 @@ class RecipeManager(ctk.CTk):
             cat = self.cat_select.get()
 
         name = self.name_entry.get().strip()
-        page = self.page_entry.get().strip()
+        origin = self.origin_entry.get().strip()
+        url = self.url_entry.get().strip()
         errors = []
         if not name:
             errors.append("El nombre del plato no puede estar vacío.")
-        if page and not page.isdigit():
-            errors.append("La página debe ser un número.")
+        if url and not functions.is_web_url(url):
+            errors.append(functions.BAD_URL)
         ings = []
         for row in self.ingredient_rows:
             data = row.get_data()
@@ -349,7 +357,6 @@ class RecipeManager(ctk.CTk):
 
         recipe = {
             "nombre": name,
-            "pagina": page,
             "elaboracion": self.elab_text.get("1.0", "end").strip(),
             "filtros": {"vegetariano": bool(self.veg_var.get()), "gluten_free": bool(self.gf_var.get())},
             "ingredientes": ings,
@@ -357,14 +364,13 @@ class RecipeManager(ctk.CTk):
 
         backup = json.loads(json.dumps(self.db))
         if self.mode == "add":
-            self.db.setdefault(cat, []).append(functions.normalize_recipe(recipe))
+            self.db.setdefault(cat, []).append(functions.edited_recipe({}, recipe, origin, url))
         else:
             if self.current_edit_index < 0 or cat not in self.db:
                 messagebox.showerror("Error", "No hay una receta seleccionada para editar.")
                 return
-            # La fuente no se ve en el formulario: se conserva la que tuviera la receta.
-            recipe["fuente"] = self.db[cat][self.current_edit_index].get("fuente", "")
-            self.db[cat][self.current_edit_index] = functions.normalize_recipe(recipe)
+            old = self.db[cat][self.current_edit_index]
+            self.db[cat][self.current_edit_index] = functions.edited_recipe(old, recipe, origin, url)
 
         if not self.save_db():
             self.db = backup          # no dejar en memoria un cambio que no se guardó

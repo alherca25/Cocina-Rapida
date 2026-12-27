@@ -12,6 +12,7 @@ import random
 import ssl
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 import ingredients
@@ -29,6 +30,12 @@ FILTERS = ["Todo", "Vegetariano", "Gluten Free"]
 UNITS = ["uds", "g", "mL", "cuch"]
 DEFAULT_CATEGORIES = ["Sopas", "Cremas", "Verduras", "Legumbres", "Huevos", "Arroces",
                       "Pastas", "Carnes", "Pescados", "Postres", "Panes"]
+
+# Origen de las recetas (ver recipe_origin).
+BOOK_ORIGIN = "Recetas Arguiñano"
+PERSONAL_ORIGIN = "Personales"
+BAD_URL = "La URL debe ser una dirección completa (https://...)."
+SITE_NAMES = {"bonviveur.com": "Bon Viveur"}   # webs con nombre propio; de las demás se muestra el dominio
 
 HTTP_TIMEOUT = 20
 
@@ -225,7 +232,11 @@ def github_put_json(token, data, sha, message, repo=DB_REPO, path=DB_PATH, branc
 # ---------------------------------------------------------------------------
 def normalize_recipe(recipe):
     """Devuelve una copia con el formato canónico (filtros anidados, strings, ingredientes
-    con nombre y unidad unificados). "fuente" (URL de origen) sólo aparece si la hay."""
+    con nombre y unidad unificados).
+
+    Campos que sólo aparecen si tienen valor: "fuente" (URL de origen), "origen" (nombre del
+    origen, si no es el que se deduce: ver recipe_origin), "raciones" y "nutricion" (por ración;
+    los calcula tools/nutricion.py)."""
     filtros = dict(recipe.get("filtros") or {})
     for key in ("vegetariano", "gluten_free"):  # formato antiguo del gestor móvil
         if key in recipe and key not in filtros:
@@ -244,7 +255,70 @@ def normalize_recipe(recipe):
     source = str(recipe.get("fuente") or "").strip()
     if source:
         out["fuente"] = source
+    origin = str(recipe.get("origen") or "").strip()
+    if origin:
+        out["origen"] = origin
+    servings = parse_quantity(recipe.get("raciones"))
+    if servings and servings >= 1:
+        out["raciones"] = int(servings)
+    if isinstance(recipe.get("nutricion"), dict) and recipe["nutricion"]:
+        out["nutricion"] = dict(recipe["nutricion"])
     return out
+
+
+def is_web_url(url):
+    """True si es una dirección http(s) completa, la única que se abre en el navegador."""
+    try:
+        parts = urllib.parse.urlsplit(str(url or "").strip())
+    except ValueError:
+        return False
+    return (parts.scheme.lower() in ("http", "https") and "." in (parts.hostname or "")
+            and not any(c.isspace() for c in str(url).strip()))
+
+
+def recipe_origin(recipe):
+    """Origen de una receta: (nombre, url). La url es "" si no hay página que abrir.
+
+    El nombre sale del campo "origen" si lo tiene; ahí irá más adelante el de la persona que
+    pidió la receta. Si no, se deduce, y así las recetas antiguas no necesitan cambios: la web
+    de "fuente", el libro si tiene "pagina", o «Personales».
+    """
+    source = str(recipe.get("fuente") or "").strip()
+    url = source if is_web_url(source) else ""
+    name = str(recipe.get("origen") or "").strip()
+    if not name and url:
+        host = urllib.parse.urlsplit(url).hostname.lower().removeprefix("www.")
+        name = SITE_NAMES.get(host, host)
+    if not name:
+        name = source or (BOOK_ORIGIN if format_page(recipe.get("pagina", "")) else PERSONAL_ORIGIN)
+    return name, url
+
+
+def origin_label(recipe):
+    """Nombre del origen tal como se muestra (sólo «Personales» se traduce)."""
+    name = recipe_origin(recipe)[0]
+    return _("Personales") if name == PERSONAL_ORIGIN else name
+
+
+def edited_recipe(old, form, origin, url):
+    """Receta que guarda el Gestor: lo escrito en el formulario más lo que no se ve en él.
+
+    `old` es la receta antes de editarla ({} si es nueva). "origen" sólo se guarda si no es el
+    que se deduce de la receta. Si cambian los ingredientes, los datos nutricionales dejan de
+    valer y se quitan hasta volver a calcularlos.
+    """
+    old, origin, url = old or {}, origin.strip(), url.strip()
+    recipe = dict(old, **form)
+    recipe["fuente"] = url
+    automatic = {recipe_origin(dict(recipe, origen=""))[0]}
+    if url != str(old.get("fuente") or "").strip():
+        # Ha cambiado la web: el nombre de la anterior, si no se ha tocado, tampoco vale.
+        automatic.add(recipe_origin({"fuente": old.get("fuente", "")})[0])
+    recipe["origen"] = "" if origin in automatic else origin
+    recipe = normalize_recipe(recipe)
+    if recipe["ingredientes"] != normalize_recipe(old)["ingredientes"]:
+        recipe.pop("nutricion", None)
+    return recipe
 
 
 def filter_recipes(recipes_list, active_filter):
@@ -401,11 +475,10 @@ def menu_to_text(dishes, title="Menú"):
     for d in dishes:
         lines.append(f"* {d.get('nombre', '')}")
         meta = _(d.get("Tipo", "")) if d.get("Tipo") else ""
-        page = format_page(d.get("pagina", ""))
-        if page:
-            meta += " · " + _("pág. {page}").format(page=page)
-        if meta:
-            lines.append(f"  {meta}")
+        lines.append("  " + " · ".join(p for p in (meta, origin_label(d)) if p))
+        url = recipe_origin(d)[1]
+        if url:
+            lines.append(f"  {url}")
         lines.append("  " + _("Ingredientes") + ":")
         lines += [f"   - {format_ingredient(i)}" for i in d.get("ingredientes", [])]
         elab = str(d.get("elaboracion", "")).strip()

@@ -58,6 +58,7 @@ Las versiones de depuración (`debug`) y las `release` tienen firmas distintas. 
    ```powershell
    gh release create v1.3.1 apk\recetario-1.3.1-arm64-v8a-release.apk --title "Cocina Rápida 1.3.1" --notes "Qué hay de nuevo..."
    ```
+   Adjunta solo el APK del Recetario: el del Gestor no se publica.
    También se puede hacer desde la web: *Releases → Draft a new release*.
 
 **Cómo se actualiza la app:**

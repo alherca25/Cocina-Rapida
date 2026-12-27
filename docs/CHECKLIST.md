@@ -32,7 +32,7 @@ Leyenda: `[x]` hecho y probado · `[ ]` pendiente
 ## Gestor (manager)
 - [x] **Pantalla de bloqueo:** sólo entra un token cuyo usuario tenga permiso de escritura sobre `BaseDatosRecetas`, comprobado en cada arranque; «Salir» borra el token.
 - [x] Guardado seguro: no guarda sin BD cargada; usa `sha` (no pisa cambios ajenos); si falla, no cambia nada.
-- [x] Validación (nombre, página, cantidades, duplicados); permite mover una receta de categoría; pide confirmación al borrar.
+- [x] Validación (nombre, dirección web, cantidades, duplicados); permite mover una receta de categoría; pide confirmación al borrar.
 - [x] Probado en el móvil con un token real.
 - [x] Escritorio: escritura atómica; no pisa la receta equivocada tras editar.
 
@@ -41,6 +41,7 @@ Leyenda: `[x]` hecho y probado · `[ ]` pendiente
 - [x] 31 recetas nuevas (sin página: no son del libro). Total: 126 recetas, 43 vegetarianas, 59 sin gluten.
 - [x] Ingredientes y unidades unificados, etiquetas revisadas y 28 recetas más: 154 recetas, 64 vegetarianas, 35 sin gluten ([INGREDIENTES.md](INGREDIENTES.md)).
 - [ ] Publicar en `BaseDatosRecetas` los dos JSON de `shared/data/`, que van por delante de la BD.
+- [ ] Confirmar las raciones de 90 recetas ([RACIONES.md](RACIONES.md)) y pasar los datos nutricionales a la base ([NUTRICION.md](NUTRICION.md)). Antes, actualizar el Gestor.
 
 ## Pendiente
 - [x] Probar ambos APK en un móvil real: instalados y funcionando.

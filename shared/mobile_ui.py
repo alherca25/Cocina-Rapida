@@ -13,11 +13,13 @@ from kivy.graphics import Color, InstructionGroup, Line, RoundedRectangle
 from kivy.metrics import dp, sp
 from kivy.properties import BooleanProperty, ListProperty, NumericProperty, StringProperty
 from kivy.uix.anchorlayout import AnchorLayout
+from kivy.uix.behaviors import ButtonBehavior
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.button import Button
 from kivy.uix.image import Image
 from kivy.uix.label import Label
 from kivy.uix.modalview import ModalView
+from kivy.uix.stacklayout import StackLayout
 from kivy.uix.textinput import TextInput
 from kivy.uix.togglebutton import ToggleButton
 from kivy.uix.widget import Widget
@@ -433,7 +435,7 @@ class Busy(ModalView):
 
 
 class Tag(_Rounded, Label):
-    """Etiqueta pequeña tipo «píldora» (Vegetariano, Sin gluten, pág. 12...)."""
+    """Etiqueta pequeña tipo «píldora» (Vegetariano, Sin gluten, el origen...)."""
     STYLES = {
         "green": (C.GREEN_SOFT, C.GREEN),
         "peach": (C.PEACH, C.INK),
@@ -450,16 +452,35 @@ class Tag(_Rounded, Label):
 
 
 def tag_row(tags):
-    """Fila de etiquetas: tags = [(texto, estilo), ...]."""
-    row = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(24), spacing=dp(6))
+    """Etiquetas seguidas, que pasan a otra línea si no caben: tags = [(texto, estilo), ...]."""
+    row = StackLayout(size_hint_y=None, height=dp(24), spacing=dp(6))
+    row.bind(minimum_height=row.setter("height"))
     for text, style in tags:
         row.add_widget(Tag(text, style))
-    row.add_widget(Widget())
     return row
 
 
+class LinkLabel(ButtonBehavior, AutoLabel):
+    """Dirección web que se abre en el navegador al tocarla."""
+
+    def __init__(self, url, **kwargs):
+        super().__init__(text=url, color=C.BLUE, underline=True, font_size=sp(14),
+                         padding=[0, dp(12)], **kwargs)
+        self.url = url
+
+    def on_release(self):
+        import webbrowser
+        try:
+            opened = webbrowser.open(self.url)
+        except Exception as exc:
+            print(f"No se pudo abrir {self.url}: {exc}")
+            opened = False
+        if opened is False:
+            Toast.show(_("No se pudo abrir la página."))
+
+
 def recipe_tags(recipe, include_category=True):
-    from functions import format_page
+    from functions import origin_label
     tags = []
     if include_category and recipe.get("Tipo"):
         tags.append((_(recipe["Tipo"]), "peach"))
@@ -468,9 +489,8 @@ def recipe_tags(recipe, include_category=True):
         tags.append((_("Vegetariano"), "green"))
     if filtros.get("gluten_free"):
         tags.append((_("Sin gluten"), "green"))
-    page = format_page(recipe.get("pagina", ""))
-    if page:
-        tags.append((_("pág. {page}").format(page=page), "plain"))
+    origin = origin_label(recipe)
+    tags.append((origin if len(origin) <= 32 else origin[:31] + "…", "plain"))
     return tags
 
 

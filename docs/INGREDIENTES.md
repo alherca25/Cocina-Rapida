@@ -130,7 +130,7 @@ Sin carne, pescado, marisco ni caldos hechos con ellos; sí huevo, leche y miel.
 
 ## Recetas nuevas
 
-28 recetas redactadas con palabras propias a partir de Bonviveur. La app muestra la dirección de origen al final de cada una; en la base va en el campo `fuente`.
+28 recetas redactadas con palabras propias a partir de Bonviveur. La app muestra al final de cada una su origen y la dirección, que se puede pulsar; en la base va en el campo `fuente`.
 
 | Categoría | Receta | Etiquetas |
 |---|---|---|

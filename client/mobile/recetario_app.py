@@ -20,7 +20,7 @@ import threading
 import time
 from datetime import datetime
 
-__version__ = "1.4.1"
+__version__ = "1.5.0"
 
 from kivy.app import App
 from kivy.clock import Clock
@@ -41,7 +41,7 @@ import recipe_translation  # noqa: E402
 import updater  # noqa: E402
 from i18n import _  # noqa: E402
 from mobile_ui import (AppBar, AutoLabel, Busy, C, Card, Chip, Dialog, Field,  # noqa: E402
-                       RoundButton, Stepper, TabBar, TickBox, Toast, asset_path, confirm,
+                       LinkLabel, RoundButton, Stepper, TabBar, TickBox, Toast, asset_path, confirm,
                        empty_state, muted_label, recipe_tags, setup_window, share_text,
                        show_info, spacer, tag_row, title_label, user_dir)
 
@@ -614,8 +614,16 @@ class RecipeScreen(Screen):
         for paragraph in (p for p in text.split("\n") if p.strip()):
             elab.add_widget(AutoLabel(text=paragraph.strip(), font_size=sp(15), line_height=1.25))
         b.add_widget(elab)
-        if recipe.get("fuente"):
-            b.add_widget(muted_label(_("Fuente: {url}").format(url=recipe["fuente"])))
+
+        url = functions.recipe_origin(recipe)[1]
+        origin = Card(size_hint_y=None, spacing=dp(2))
+        origin.bind(minimum_height=origin.setter("height"))
+        origin.add_widget(AutoLabel(text=_("Origen: {name}").format(name=functions.origin_label(recipe)),
+                                    bold=True))
+        if url:
+            origin.add_widget(LinkLabel(url))
+            origin.add_widget(muted_label(_("Toca la dirección para abrir la página.")))
+        b.add_widget(origin)
         self.scroll.scroll_y = 1
 
     def share(self):

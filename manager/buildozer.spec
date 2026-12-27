@@ -7,7 +7,7 @@ package.name = recipemanager
 package.domain = org.alherca25
 source.dir = .
 source.include_exts = py,png,json
-version = 1.2.0
+version = 1.3.0
 
 # Python fijado a 3.11: ver buildozer_interface.spec.
 requirements = python3==3.11.9,hostpython3==3.11.9,kivy==2.3.1,certifi
@@ -19,6 +19,7 @@ orientation = portrait
 fullscreen = 0
 
 android.permissions = INTERNET
+android.release_artifact = apk
 # Solo arm64 (todos los móviles actuales). Con dos arquitecturas p4a recrea su venv
 # encima del anterior y deja pip roto (ImportError: open_rich_spinner).
 android.archs = arm64-v8a
