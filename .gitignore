@@ -10,7 +10,9 @@ apk/
 .buildozer/
 bin/
 
-# Secretos: token de GitHub del gestor
+# Secretos: clave de firma con su contraseña (claves/) y token de GitHub del gestor
+/claves/
+*.jks
 token.txt
 
 # Caché de Python

@@ -43,8 +43,8 @@ Se crea **una sola vez**:
 bash "/mnt/c/Disco D/GitHub/Cocina-Rapida/tools/create_keystore.sh" client
 ```
 - Pide una contraseña.
-- Guarda la clave en `~/.cocina_keys/client.jks` y los datos que necesita `wsl_build.sh` en `~/.cocina_keys/client.env`.
-- Hace una copia de seguridad en `C:\Users\<tú>\CocinaRapida-claves\`.
+- Guarda la clave en `claves/client.jks` y los datos que necesita `wsl_build.sh` en `claves/client.env`, dentro del proyecto. `claves/` está excluida en `.gitignore`.
+- No hace copia de seguridad: copia tú los dos archivos fuera del PC (USB, gestor de contraseñas…).
 
 > ⚠️ **No pierdas la clave ni la contraseña, y no las subas a GitHub.** Sin ellas no se pueden publicar actualizaciones, y cada usuario tendría que desinstalar y volver a instalar la app.
 

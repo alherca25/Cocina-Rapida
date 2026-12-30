@@ -34,7 +34,7 @@ android.gradle_dependencies = androidx.core:core:1.12.0
 p4a.hook = build_hooks/p4a_hook.py
 
 # «buildozer android release» genera un APK (no un AAB de Google Play), firmado con
-# la clave de ~/.cocina_keys (tools/create_keystore.sh).
+# la clave de claves/ (tools/create_keystore.sh).
 android.release_artifact = apk
 
 # Solo arm64 (todos los móviles actuales). Con dos arquitecturas p4a recrea su venv

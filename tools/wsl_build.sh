@@ -7,7 +7,7 @@
 #   bash "/mnt/c/Disco D/GitHub/Cocina-Rapida/tools/wsl_build.sh" manager          # Gestor (debug)
 #
 # Antes, en Windows:  python tools/stage_android.py
-# «release» firma con la clave de ~/.cocina_keys/<app>.env (crearla una vez con
+# «release» firma con la clave de <repo>/claves/<app>.jks (crearla una vez con
 # tools/create_keystore.sh). El APK se copia a <repo>/apk/ y el log queda en ~/cocina_build/<app>.log
 set -o pipefail
 APP="${1:?Uso: wsl_build.sh client|manager [debug|release]}"
@@ -25,15 +25,17 @@ if [ "$MODE" != "debug" ] && [ "$MODE" != "release" ]; then
   exit 1
 fi
 if [ "$MODE" = "release" ]; then
-  KEYS="$HOME/.cocina_keys/$APP.env"
-  if [ ! -f "$KEYS" ]; then
-    echo "Falta la clave de firma ($KEYS). Créala una vez con:" >&2
+  KEYS="$REPO/claves/$APP"
+  if [ ! -f "$KEYS.env" ] || [ ! -f "$KEYS.jks" ]; then
+    echo "Falta la clave de firma ($KEYS.jks y .env). Créala una vez con:" >&2
     echo "  bash \"$REPO/tools/create_keystore.sh\" $APP" >&2
     exit 1
   fi
   # Exporta P4A_RELEASE_KEYSTORE, _KEYSTORE_PASSWD, _KEYALIAS y _KEYALIAS_PASSWD.
   # shellcheck disable=SC1090
-  set -a; . "$KEYS"; set +a
+  set -a; . "$KEYS.env"; set +a
+  export P4A_RELEASE_KEYSTORE="$KEYS.jks"  # la de esta carpeta, aunque el .env guarde una ruta anterior
+  export LC_ALL=C.UTF-8  # Java necesita UTF-8 para abrir rutas con ñ o tildes
 fi
 
 # Se compila en el disco de Linux (mucho más rápido que /mnt/c), conservando la caché.
